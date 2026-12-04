@@ -1,0 +1,68 @@
+{
+  "config": { "maxFixAttempts": 5 },
+  "features": {
+    "F01": {
+      "name": "Fundação: plataforma, harness e contas",
+      "state": "NOT_STARTED",
+      "status": "não iniciada",
+      "attempt": 0,
+      "lastEvaluationReport": null,
+      "lastEvaluatedCommit": null,
+      "updatedAt": "2026-12-04T22:40:15Z"
+    },
+    "F02": {
+      "name": "Eventos e vitrine",
+      "state": "NOT_STARTED",
+      "status": "não iniciada",
+      "attempt": 0,
+      "lastEvaluationReport": null,
+      "lastEvaluatedCommit": null,
+      "updatedAt": "2026-12-04T22:40:15Z"
+    },
+    "F03": {
+      "name": "Compra de ingressos e gateway simulado",
+      "state": "NOT_STARTED",
+      "status": "não iniciada",
+      "attempt": 0,
+      "lastEvaluationReport": null,
+      "lastEvaluatedCommit": null,
+      "updatedAt": "2026-12-04T22:40:15Z"
+    },
+    "F04": {
+      "name": "API de parceiros",
+      "state": "NOT_STARTED",
+      "status": "não iniciada",
+      "attempt": 0,
+      "lastEvaluationReport": null,
+      "lastEvaluatedCommit": null,
+      "updatedAt": "2026-12-04T22:40:15Z"
+    },
+    "F05": {
+      "name": "Check-in",
+      "state": "NOT_STARTED",
+      "status": "não iniciada",
+      "attempt": 0,
+      "lastEvaluationReport": null,
+      "lastEvaluatedCommit": null,
+      "updatedAt": "2026-12-04T22:40:15Z"
+    },
+    "F06": {
+      "name": "Painel do evento",
+      "state": "NOT_STARTED",
+      "status": "não iniciada",
+      "attempt": 0,
+      "lastEvaluationReport": null,
+      "lastEvaluatedCommit": null,
+      "updatedAt": "2026-12-04T22:40:15Z"
+    },
+    "F07": {
+      "name": "Cancelamento de evento",
+      "state": "NOT_STARTED",
+      "status": "não iniciada",
+      "attempt": 0,
+      "lastEvaluationReport": null,
+      "lastEvaluatedCommit": null,
+      "updatedAt": "2026-12-04T22:40:15Z"
+    }
+  }
+}

@@ -55,7 +55,7 @@ documentados no README e na seção 11 deste arquivo.
 |---|---|
 | Brief e regras do desafio | `REGRAS_DESAFIO.md` |
 | Este arquivo / ponteiro para ferramentas | `AGENTS.md` / `CLAUDE.md` (importa este arquivo) |
-| README da entrega | `README.md` (escrito no fechamento, seção 12) |
+| README da entrega | `README.md` (criado na F01 com como rodar, endereços e credenciais; completado no fechamento, seção 12) |
 | PRD | `docs/PRD.md` |
 | Arquivo de estado | `docs/progress.json` |
 | Pasta de cada feature | `docs/F<NN>-<nome-kebab>/` |
