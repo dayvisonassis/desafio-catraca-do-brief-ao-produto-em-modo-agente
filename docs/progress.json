@@ -12,12 +12,12 @@
     },
     "F02": {
       "name": "Eventos e vitrine",
-      "state": "NOT_STARTED",
-      "status": "não iniciada",
+      "state": "PENDING_EVALUATION",
+      "status": "aguardando avaliação",
       "attempt": 0,
       "lastEvaluationReport": null,
       "lastEvaluatedCommit": null,
-      "updatedAt": "2026-12-04T22:40:15Z"
+      "updatedAt": "2026-12-05T17:47:13Z"
     },
     "F03": {
       "name": "Compra de ingressos e gateway simulado",
