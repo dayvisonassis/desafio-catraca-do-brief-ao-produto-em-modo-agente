@@ -1,8 +1,10 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { SessionUser } from '../auth/types.ts';
+import type { Queryable } from '../db/pool.ts';
 import { sendPage } from '../web/layout.ts';
 import { notFoundPage } from '../web/pages/errors.ts';
-import { managementPage, myEventsPage, newEventPage, noticeText } from './pages.ts';
+import { renderManagementPage } from './management.ts';
+import { myEventsPage, newEventPage, noticeText } from './pages.ts';
 import { findOwnedEvent, listEventsByOrganizer } from './repository.ts';
 import { createEvent, type EventRefusal, publishEvent, updateEvent } from './service.ts';
 import { EVENT_MESSAGES, type EventFormErrors, type EventFormValues, parseEventForm, readEventForm } from './validation.ts';
@@ -12,9 +14,10 @@ type IdParams = { Params: { id: string } };
 
 /**
  * Organizador da sessão. A guarda global de `/organizador` (F01) já recusou visitante e
- * participante antes do roteamento; aqui só se obtém o usuário com o tipo certo.
+ * participante antes do roteamento; aqui só se obtém o usuário com o tipo certo. Também usado
+ * pelas rotas das features seguintes na página de gestão (F05 em diante).
  */
-function currentOrganizer(request: FastifyRequest): SessionUser {
+export function currentOrganizer(request: FastifyRequest): SessionUser {
   const { user } = request;
   if (!user || user.role !== 'organizer') {
     throw new Error('Rota da área de organizador sem sessão de organizador (guarda não aplicada)');
@@ -23,26 +26,29 @@ function currentOrganizer(request: FastifyRequest): SessionUser {
 }
 
 /** Evento alheio, inexistente ou com id mal formado: a mesma resposta, sem nenhum dado do evento. */
-function sendEventNotFound(request: FastifyRequest, reply: FastifyReply): FastifyReply {
+export function sendEventNotFound(request: FastifyRequest, reply: FastifyReply): FastifyReply {
   return sendPage(reply, notFoundPage(request.user, EVENT_MESSAGES.notFound), 404);
 }
 
 /** Resposta para a recusa de uma ação sobre um evento existente do organizador. */
-function sendRefusal(
+async function sendRefusal(
+  db: Queryable,
   request: FastifyRequest,
   reply: FastifyReply,
   user: SessionUser,
   refusal: EventRefusal,
   values?: EventFormValues,
-): FastifyReply {
+): Promise<FastifyReply> {
   switch (refusal.reason) {
     case 'not_found':
       return sendEventNotFound(request, reply);
-    case 'cancelled':
-      return sendPage(reply, managementPage({ user, event: refusal.event, error: EVENT_MESSAGES.cancelled }), 409);
+    case 'cancelled': {
+      const page = await renderManagementPage(db, { user, event: refusal.event, error: EVENT_MESSAGES.cancelled });
+      return sendPage(reply, page, 409);
+    }
     case 'capacity': {
       const errors: EventFormErrors = { lotacao: refusal.message };
-      return sendPage(reply, managementPage({ user, event: refusal.event, values, errors }), 422);
+      return sendPage(reply, await renderManagementPage(db, { user, event: refusal.event, values, errors }), 422);
     }
   }
 }
@@ -74,7 +80,7 @@ export async function eventRoutes(app: FastifyInstance): Promise<void> {
     const event = await findOwnedEvent(app.db, request.params.id, user.id);
     if (!event) return sendEventNotFound(request, reply);
     const notice = noticeText((request.query as Body).aviso);
-    return sendPage(reply, managementPage({ user, event, notice }));
+    return sendPage(reply, await renderManagementPage(app.db, { user, event, notice }));
   });
 
   app.post<IdParams>('/organizador/eventos/:id/editar', async (request, reply) => {
@@ -86,19 +92,22 @@ export async function eventRoutes(app: FastifyInstance): Promise<void> {
       // Dono e estado vêm antes dos erros de campo: evento alheio nunca revela nada.
       const event = await findOwnedEvent(app.db, request.params.id, user.id);
       if (!event) return sendEventNotFound(request, reply);
-      if (event.status === 'cancelled') return sendRefusal(request, reply, user, { ok: false, reason: 'cancelled', event });
-      return sendPage(reply, managementPage({ user, event, values: parsed.values, errors: parsed.errors }), 422);
+      if (event.status === 'cancelled') {
+        return sendRefusal(app.db, request, reply, user, { ok: false, reason: 'cancelled', event });
+      }
+      const page = await renderManagementPage(app.db, { user, event, values: parsed.values, errors: parsed.errors });
+      return sendPage(reply, page, 422);
     }
 
     const result = await updateEvent(app.db, user.id, request.params.id, parsed.value);
-    if (!result.ok) return sendRefusal(request, reply, user, result, readEventForm(body));
+    if (!result.ok) return sendRefusal(app.db, request, reply, user, result, readEventForm(body));
     return reply.redirect(`/organizador/eventos/${result.event.id}?aviso=salvo`, 303);
   });
 
   app.post<IdParams>('/organizador/eventos/:id/publicar', async (request, reply) => {
     const user = currentOrganizer(request);
     const result = await publishEvent(app.db, user.id, request.params.id);
-    if (!result.ok) return sendRefusal(request, reply, user, result);
+    if (!result.ok) return sendRefusal(app.db, request, reply, user, result);
     const target = `/organizador/eventos/${result.event.id}`;
     return reply.redirect(result.changed ? `${target}?aviso=publicado` : target, 303);
   });
