@@ -1,0 +1,10 @@
+evento publicado (lotação 10, preço 123,45): evt_dxl26yqustsmnurh
+$ buy ana@example.com 4000000000000001
+{"ticketId":"tkt_s55uxhvivay6xk2k","code":"CQ3W4RDQ","status":"pending"}
+202 0.011691
+keys -> code,status,ticketId
+ticketId começa por tkt_ e é texto: string true
+code com 8 caracteres de ABCDEFGHJKLMNPQRSTUVWXYZ23456789: 1 (CQ3W4RDQ)
+$ psql "select status, channel, user_id is null, buyer_email, price_cents from tickets where id = 'tkt_s55uxhvivay6xk2k'"
+pending|api|t|ana@example.com|12345
+(segunda medição de tempo, outra compra 0003) {"ticketId":"tkt_zom2ky5uowbqh3h2","code":"MJL4QU7W","status":"pending"} 202 0.013980 

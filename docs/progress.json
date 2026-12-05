@@ -30,12 +30,12 @@
     },
     "F04": {
       "name": "API de parceiros",
-      "state": "PENDING_EVALUATION",
-      "status": "aguardando avaliação",
+      "state": "CLEAN",
+      "status": "concluída",
       "attempt": 1,
-      "lastEvaluationReport": "docs/F04-api-de-parceiros/avaliacoes/2026-12-05T2059Z-caa337d.md",
-      "lastEvaluatedCommit": "caa337d8fa92be3d4adde0ed77f4a08dbba71505",
-      "updatedAt": "2026-12-05T21:19:29Z"
+      "lastEvaluationReport": "docs/F04-api-de-parceiros/avaliacoes/2026-12-05T2120Z-68c5323.md",
+      "lastEvaluatedCommit": "68c5323dc8af97efee69a45739f7cdf68888495c",
+      "updatedAt": "2026-12-05T21:31:06Z"
     },
     "F05": {
       "name": "Check-in",

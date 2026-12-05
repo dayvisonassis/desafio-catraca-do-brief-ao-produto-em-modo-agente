@@ -1,0 +1,9 @@
+Depois de npm run down + npm run up (19-down-up.txt), sem nenhum outro passo:
+$ psql "select count(*) from partner_keys" -> 1
+GET /api/partner/events com $KEY -> 200
+buy ana@example.com 4000000000000001 no $EV=evt_afgiz62sskgku2u3 -> {"ticketId":"tkt_o4qbqqwnp34jm5px","code":"UX3TJNZL","status":"pending"} 202 0.013801 
+consulta de $T=tkt_xpolioxwxcnmv5jy (comprado antes do down) -> {"ticketId":"tkt_xpolioxwxcnmv5jy","code":"8V9896TN","eventId":"evt_afgiz62sskgku2u3","status":"confirmed","checkedIn":false} 200 
+--- X-Api-Key: outra-chave ---
+GET /api/partner/events -> HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | {"error":"unauthorized"}
+POST /api/partner/events/$EV/purchases -> HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | {"error":"unauthorized"}
+GET /api/partner/tickets/$T -> HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | {"error":"unauthorized"}

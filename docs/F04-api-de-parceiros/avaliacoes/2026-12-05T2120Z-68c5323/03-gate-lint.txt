@@ -1,0 +1,80 @@
+
+> catraca@1.0.0 gates
+> node scripts/runGate.mjs lint
+
+node.exe :  Network catraca-f04-gates-36848_default Creating 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network catrac...fault Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network catraca-f04-gates-36848_default Creating 
+ Network catraca-f04-gates-36848_default Created 
+ Network catraca-f04-gates-36848_default Created 
+ Container catraca-f04-gates-36848-db-test-1 Creating 
+ Container catraca-f04-gates-36848-db-test-1 Created 
+ Container catraca-f04-gates-36848-db-test-1 Starting 
+ Container catraca-f04-gates-36848-db-test-1 Started 
+ Image catraca-f04-gates:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 637B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 103B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.17kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+#6 DONE 0.0s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [4/5] RUN npm ci --no-audit --no-fund
+#8 CACHED
+
+#9 [3/5] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:8020356d4fe3ba090f75db4c4e9c77bdef2d944e044a9e52c8740f9265d58796 0.0s done
+#11 exporting config sha256:def2db71bb261866cce981e0185966f9116cb662a44831c3366b12c269304f28
+#11 exporting config sha256:def2db71bb261866cce981e0185966f9116cb662a44831c3366b12c269304f28 0.0s done
+#11 exporting attestation manifest sha256:32f01eac7a0f5b808a48fe011b56fbe4ccec6048050b8ea5ba284bb61a30a9f9 0.0s done
+#11 exporting manifest list sha256:ef165eb997fcca4468c11de7a936bed278518ad043d9a60994ef4e1d2532bc9b 0.0s done
+#11 naming to docker.io/library/catraca-f04-gates:local
+#11 naming to docker.io/library/catraca-f04-gates:local done
+#11 unpacking to docker.io/library/catraca-f04-gates:local 0.0s done
+#11 DONE 0.2s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image catraca-f04-gates:local Built 
+ Container catraca-f04-gates-36848-db-test-1 Waiting 
+ Container catraca-f04-gates-36848-db-test-1 Healthy 
+ Container catraca-f04-gates-36848-gates-run-392ca8000b86 Creating 
+ Container catraca-f04-gates-36848-gates-run-392ca8000b86 Created 
+
+=== [lint] Lint (ESLint, zero warnings) ===
+
+Resumo dos gates:
+  ✓ lint
+
+[avaliador] $ npm run gates -- lint  ->  exit=0, 12 s

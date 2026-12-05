@@ -1,0 +1,125 @@
+$ npm run down
+
+> catraca@1.0.0 down
+> node scripts/down.mjs
+
+node.exe :  Container catraca-f04-app-1 Stopping 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container catraca-f04-app-1 Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container catraca-f04-app-1 Stopped 
+ Container catraca-f04-app-1 Removing 
+ Container catraca-f04-app-1 Removed 
+ Container catraca-f04-db-1 Stopping 
+ Container catraca-f04-db-1 Stopped 
+ Container catraca-f04-db-1 Removing 
+ Container catraca-f04-db-1 Removed 
+ Network catraca-f04_default Removing 
+ Network catraca-f04_default Removed 
+Catraca derrubada.
+exit=0
+$ docker ps --filter label=com.docker.compose.project=catraca-f04
+(fim da lista)
+$ curl http://localhost:3104/healthz (depois do down)
+sem resposta: Impossível conectar-se ao servidor remoto
+$ npm run up (CATRACA_PORT=3104)
+
+> catraca@1.0.0 up
+> node scripts/up.mjs
+
+node.exe :  Image catraca-f04-app Building 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image catraca-f04-app Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+#1 [internal] load local bake definitions
+#1 reading from stdin 611B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B done
+#2 DONE 0.0s
+
+#3 [auth] library/node:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/node:24-alpine
+#4 DONE 1.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context:
+#5 transferring context: 103B done
+#5 DONE 0.2s
+
+#6 [internal] load build context
+#6 transferring context: 5.17kB 0.0s done
+#6 DONE 0.0s
+
+#7 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#7 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+#7 DONE 0.0s
+
+#8 [2/5] WORKDIR /app
+#8 CACHED
+
+#9 [3/5] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [4/5] RUN npm ci --no-audit --no-fund
+#10 CACHED
+
+#11 [5/5] COPY . .
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:8fa8b71a1b493af436b9078b204242a96db634de60ffab9fc439b736af49ff58 done
+#12 exporting config sha256:bf14915b1ad8a8f9bba37039c864ca7275d02cebb275cb73086502dbcccdf06e done
+#12 exporting attestation manifest sha256:981fd1351a64cda59c6e446784ba267f927cbd271bd0196736c4f1f7798df82a
+#12 exporting attestation manifest sha256:981fd1351a64cda59c6e446784ba267f927cbd271bd0196736c4f1f7798df82a 0.0s done
+#12 exporting manifest list sha256:f2725c710f2aec4cdd0c9496f4ec085dcacb32b02db653ca591b3be95d89dd7a 0.0s done
+#12 naming to docker.io/library/catraca-f04-app:latest done
+#12 unpacking to docker.io/library/catraca-f04-app:latest 0.0s done
+#12 DONE 0.2s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image catraca-f04-app Built 
+ Network catraca-f04_default Creating 
+ Network catraca-f04_default Creating 
+ Network catraca-f04_default Created 
+ Network catraca-f04_default Created 
+ Container catraca-f04-db-1 Creating 
+ Container catraca-f04-db-1 Created 
+ Container catraca-f04-app-1 Creating 
+ Container catraca-f04-app-1 Created 
+ Container catraca-f04-db-1 Starting 
+ Container catraca-f04-db-1 Started 
+ Container catraca-f04-db-1 Waiting 
+ Container catraca-f04-db-1 Healthy 
+ Container catraca-f04-app-1 Starting 
+ Container catraca-f04-app-1 Started 
+ Container catraca-f04-db-1 Waiting 
+ Container catraca-f04-app-1 Waiting 
+ Container catraca-f04-db-1 Healthy 
+ Container catraca-f04-app-1 Healthy 
+
+Catraca no ar.
+  $WEB  http://localhost:3104
+  $API  http://localhost:3104
+
+Contas da seed (senha catraca123):
+  Organizador A  organizador.a@catraca.local
+  Organizador B  organizador.b@catraca.local
+  Participante   participante@catraca.local
+
+Chave de parceiro (X-Api-Key): catr…
+
+Para derrubar: npm run down
+
+exit=0

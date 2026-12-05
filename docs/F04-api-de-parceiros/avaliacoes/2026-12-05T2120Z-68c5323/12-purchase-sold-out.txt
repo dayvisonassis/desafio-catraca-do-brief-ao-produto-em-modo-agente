@@ -1,0 +1,6 @@
+evento publicado de lotação 1: evt_bhivr22o5lwszddp
+buy a@example.com 4000000000000003 -> {"ticketId":"tkt_uly62rr4muptibje","code":"MVN7XGYU","status":"pending"} 202 0.013508 
+buy b@example.com 4000000000000001 -> HTTP/1.1 409 Conflict | content-type: application/json; charset=utf-8 | {"error":"sold_out"}
+$ psql "select count(*) from tickets where event_id = '$EV'" -> 1
+mesmo evento, -d '{"buyerEmail":"b@example.com","cardNumber":"123"}' -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+listagem: {"id":"evt_bhivr22o5lwszddp","name":"Aval2 F04 Esgotado 27375","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":0}
