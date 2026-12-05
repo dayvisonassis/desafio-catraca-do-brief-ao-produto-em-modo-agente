@@ -1,7 +1,11 @@
 import type { SessionUser } from '../auth/types.ts';
 import type { EventRecord } from '../events/types.ts';
+import { formatDateTime } from '../lib/datetime.ts';
 import { html, type SafeHtml } from '../lib/html.ts';
+import { formatBRL } from '../lib/money.ts';
 import { layout } from '../web/layout.ts';
+import type { UserTicket } from './repository.ts';
+import { TICKET_STATUS_LABELS } from './types.ts';
 
 /** Textos fixos da compra (spec, seção 5). */
 export const PURCHASE_MESSAGES = {
@@ -12,7 +16,19 @@ export const PURCHASE_MESSAGES = {
   loginToBuy: 'Entrar para comprar',
   cardLabel: 'Número do cartão',
   buy: 'Comprar ingresso',
+  noTickets: 'Você ainda não tem ingressos.',
 } as const;
+
+/** Avisos de "Meus ingressos" depois do redirecionamento (`?aviso=<chave>`); outros são ignorados. */
+export const MY_TICKETS_NOTICES = {
+  compra: 'Compra registrada. Aguardando o pagamento.',
+} as const;
+
+export function myTicketsNotice(value: unknown): string | undefined {
+  return typeof value === 'string' && Object.hasOwn(MY_TICKETS_NOTICES, value)
+    ? MY_TICKETS_NOTICES[value as keyof typeof MY_TICKETS_NOTICES]
+    : undefined;
+}
 
 export interface PurchaseAreaOptions {
   /** Mensagem de recusa do cartão, junto do campo (ou acima da área, se o formulário não aparece). */
@@ -63,6 +79,29 @@ ${content}
 /** Marca de evento esgotado no item da vitrine. */
 export function soldOutBadge(): SafeHtml {
   return html`<span class="sold-out">${PURCHASE_MESSAGES.soldOut}</span>`;
+}
+
+/**
+ * "Meus ingressos" (R09): os ingressos da conta, do mais recente ao mais antigo, cada um com o nome
+ * e a data do evento, o rótulo exato do status, o código e o valor pago.
+ */
+export function myTicketsPage(user: SessionUser, tickets: UserTicket[], notice?: string): string {
+  const list =
+    tickets.length === 0
+      ? html`<p>${PURCHASE_MESSAGES.noTickets}</p>`
+      : html`<ul class="tickets">
+${tickets.map(
+  (ticket) => html`<li class="ticket"><span class="event">${ticket.eventName}</span> <span class="date">${formatDateTime(ticket.eventStartsAt)}</span>
+<span class="status">${TICKET_STATUS_LABELS[ticket.status]}</span> Código: <span class="code">${ticket.code}</span>
+Valor pago: <span class="price">${formatBRL(ticket.priceCents)}</span></li>
+`,
+)}</ul>`;
+  return layout({
+    title: 'Meus ingressos',
+    user,
+    body: html`${notice ? html`<p class="notice">${notice}</p>` : ''}
+${list}`,
+  });
 }
 
 /** Falha inesperada ao gravar a compra (a transação foi desfeita). */

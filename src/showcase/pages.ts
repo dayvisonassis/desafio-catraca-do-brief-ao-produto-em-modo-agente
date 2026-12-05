@@ -6,12 +6,16 @@ import { formatBRL } from '../lib/money.ts';
 import { layout } from '../web/layout.ts';
 
 /** Conteúdo que a F03 acrescenta a um evento à venda (compra ou "Ingressos esgotados"). */
-export type EventExtra = (event: EventRecord) => SafeHtml | string;
+export type EventExtra<E extends EventRecord = EventRecord> = (event: E) => SafeHtml | string;
 
 const NOTHING: EventExtra = () => '';
 
 /** Vitrine: eventos à venda (publicados e não cancelados), na ordem recebida. */
-export function showcasePage(user: SessionUser | null, events: EventRecord[], extra: EventExtra = NOTHING): string {
+export function showcasePage<E extends EventRecord>(
+  user: SessionUser | null,
+  events: E[],
+  extra: EventExtra<E> = NOTHING,
+): string {
   const body =
     events.length === 0
       ? html`<p>Nenhum evento à venda no momento.</p>`

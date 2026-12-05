@@ -1,12 +1,13 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import { requireParticipant } from '../auth/guards.ts';
+import { requireParticipant, requireUser } from '../auth/guards.ts';
 import type { SessionUser } from '../auth/types.ts';
 import { publicEventPage } from '../showcase/pages.ts';
 import { sendPage } from '../web/layout.ts';
 import { notFoundPage } from '../web/pages/errors.ts';
 import { CARD_MESSAGE } from './card.ts';
-import { PURCHASE_MESSAGES, purchaseArea, purchaseFailedPage } from './pages.ts';
+import { myTicketsNotice, myTicketsPage, PURCHASE_MESSAGES, purchaseArea, purchaseFailedPage } from './pages.ts';
 import { type PurchaseResult, purchaseTicket } from './purchase.ts';
+import { listTicketsByUser } from './repository.ts';
 import { findOnSaleEventWithSeats } from './seats.ts';
 
 type Body = Record<string, unknown>;
@@ -70,5 +71,15 @@ export async function ticketRoutes(app: FastifyInstance, { delayFactor }: Ticket
     }
     // Sem vaga: "Ingressos esgotados" como resposta à tentativa, mesmo que uma vaga se libere agora.
     return sendPage(reply, publicEventPage(user, event, purchaseArea(user, event, 0), event.availableSeats), 409);
+  });
+
+  // Qualquer sessão; o organizador não compra, então vê a lista vazia. Compras da API (sem conta)
+  // não aparecem para ninguém.
+  app.get('/meus-ingressos', { preHandler: requireUser }, async (request, reply) => {
+    const { user } = request;
+    if (!user) throw new Error('"Meus ingressos" sem sessão (guarda não aplicada)');
+    const tickets = await listTicketsByUser(app.db, user.id);
+    const notice = myTicketsNotice((request.query as Body).aviso);
+    return sendPage(reply, myTicketsPage(user, tickets, notice));
   });
 }

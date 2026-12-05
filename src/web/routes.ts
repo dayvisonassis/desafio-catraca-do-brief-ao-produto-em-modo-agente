@@ -1,9 +1,6 @@
 import type { FastifyInstance } from 'fastify';
-import { requireUser } from '../auth/guards.ts';
-import { html } from '../lib/html.ts';
-import { layout, sendPage } from './layout.ts';
 
-/** Health check e páginas-base. As features seguintes substituem o conteúdo provisório. */
+/** Health check. ("Meus ingressos" é da F03, em `src/tickets/routes.ts`.) */
 export async function webRoutes(app: FastifyInstance): Promise<void> {
   app.get('/healthz', async (_request, reply) => {
     try {
@@ -13,12 +10,4 @@ export async function webRoutes(app: FastifyInstance): Promise<void> {
       return reply.code(503).send({ status: 'unavailable' });
     }
   });
-
-  // "Meus ingressos" provisório (F03 substitui).
-  app.get('/meus-ingressos', { preHandler: requireUser }, async (request, reply) =>
-    sendPage(
-      reply,
-      layout({ title: 'Meus ingressos', user: request.user, body: html`<p>Você ainda não tem ingressos.</p>` }),
-    ),
-  );
 }
