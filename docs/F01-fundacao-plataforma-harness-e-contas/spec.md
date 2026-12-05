@@ -183,8 +183,8 @@ HTML 404 "Página não encontrada"; em `/api/*`, `404` `{"error":"not_found"}`.
 
 | Field | Type | Required | Validation | Description |
 |---|---|---|---|---|
-| `nome` | string | Yes | 1 a 100 caracteres depois do `trim` | Nome exibido |
-| `email` | string | Yes | e-mail válido, até 254 caracteres; guardado em minúsculas | Login |
+| `nome` | string | Yes | 1 a 100 caracteres depois do `trim`, sem caracteres de controle | Nome exibido |
+| `email` | string | Yes | e-mail válido, até 254 caracteres, sem caracteres de controle; guardado em minúsculas | Login |
 | `senha` | string | Yes | mínimo 6 caracteres | Senha |
 | `next` | string | No | `safeNext` | Para onde voltar depois |
 
@@ -198,10 +198,15 @@ criada tem papel `participant`; qualquer outro campo enviado (ex.: `role=organiz
 
 | Code | HTTP Status | Description |
 |---|---|---|
-| campo `nome` | 422 | "Informe seu nome" |
-| campo `email` | 422 | "Informe um e-mail válido" |
+| campo `nome` vazio ou com caractere de controle | 422 | "Informe seu nome" |
+| campo `nome` com mais de 100 caracteres | 422 | "O nome pode ter até 100 caracteres" |
+| campo `email` inválido ou com caractere de controle | 422 | "Informe um e-mail válido" |
 | campo `senha` | 422 | "A senha precisa ter pelo menos 6 caracteres" |
 | e-mail repetido | 409 | "Este e-mail já está cadastrado" (comparação sem diferenciar maiúsculas) |
+
+> Decisão registrada depois da avaliação da F01 (2026-12-05): a mensagem própria para nome com
+> mais de 100 caracteres e a recusa de caracteres de controle (o byte NUL derrubava o cadastro)
+> foram adaptações da implementação; o usuário aprovou registrá-las aqui como parte da spec.
 
 ### Endpoint: Login
 - **Method:** GET e POST · **Path:** `/entrar` · **Authentication:** nenhuma

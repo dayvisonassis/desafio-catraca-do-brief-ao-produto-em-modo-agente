@@ -46,6 +46,18 @@ ou `e2e` — decisões da spec da F01 e do `AGENTS.md`.
 - sem `any` explícito (`@typescript-eslint/no-explicit-any`); sem atribuição que nunca é lida
   (`no-useless-assignment`).
 
+## Exceções aprovadas
+
+Toda exceção a um gate (allowlist, baseline, desativação inline) é decisão humana. As aprovadas:
+
+| Gate | Onde | Exceção | Por quê | Aprovação |
+|---|---|---|---|---|
+| `lint` | `src/auth/validation.ts` (`CONTROL_CHARS`) | `eslint-disable-next-line no-control-regex` | A regra pega caracteres de controle postos por engano numa regex; aqui a regex existe justamente para detectá-los e recusar o byte NUL e outros controles no nome e no e-mail (sem ela, o Postgres respondia 500) | Usuário, 2026-12-05, depois da avaliação da F01 |
+| `lint` | `src/lib/redirect.ts` (`CONTROL_CHARS`) | `eslint-disable-next-line no-control-regex` | Mesma razão: recusar `next` com caracteres de controle, que o navegador descarta (`/\t/evil.com` viraria `//evil.com`, um redirecionamento aberto) | Usuário, 2026-12-05, depois da avaliação da F01 |
+
+Uma exceção nova entra nesta tabela só depois de aprovada; até lá, a feature que a introduziu não
+fica CLEAN.
+
 ## Perfil de testes
 
 ### Suítes
