@@ -1,13 +1,17 @@
 import type { Queryable } from '../db/pool.ts';
+import { occupiedSeats } from '../tickets/seats.ts';
+
+/** Mensagem da recusa de lotação menor que as vagas ocupadas (R03), com o número de ocupadas. */
+export function capacityBelowOccupiedMessage(occupied: number): string {
+  return `A lotação não pode ficar menor que as vagas ocupadas (${occupied})`;
+}
 
 /**
  * Ponto de validação da lotação na edição (R03), chamado por `updateEvent` com a linha do evento
- * já travada. Devolve a mensagem de recusa, ou `null` se a nova lotação é aceita.
- *
- * F02: ainda não existem ingressos, então nenhuma lotação válida (≥ 1) fica abaixo das vagas
- * ocupadas. A F03 substitui este corpo pela contagem de vagas ocupadas (pendentes + confirmados)
- * e pela mensagem "A lotação não pode ficar menor que as vagas ocupadas (N)".
+ * já travada: conta as vagas ocupadas (pendentes + confirmados) e recusa lotação menor que elas.
+ * Devolve a mensagem de recusa, ou `null` se a nova lotação é aceita (igual ou maior).
  */
-export async function capacityEditError(_db: Queryable, _eventId: string, _capacity: number): Promise<string | null> {
-  return null;
+export async function capacityEditError(db: Queryable, eventId: string, capacity: number): Promise<string | null> {
+  const occupied = await occupiedSeats(db, eventId);
+  return capacity < occupied ? capacityBelowOccupiedMessage(occupied) : null;
 }
