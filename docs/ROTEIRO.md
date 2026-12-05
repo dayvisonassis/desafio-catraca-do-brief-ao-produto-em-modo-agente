@@ -52,8 +52,9 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 - [x] Spec, plano e contrato e commit na `main` — 20 critérios em 5 superfícies; worker no processo do app; `CATRACA_GATEWAY_DELAY_FACTOR` só no comando do gate de integração
 - [x] Implementação (agente implementador novo, `implement-feature`): serviço único de compra, vaga atômica (R05–R07), gateway assíncrono por prazo (R08), código e "Meus ingressos" (R09), lotação × ocupadas e preço por compra (R03) — estágios `ea93957`, `960c79e`, `4c6e2b6`; "aguardando avaliação" (`4996c0c`); gates com 145 unitários e 174 de integração
 - [x] Teste de concorrência da R07 nos gates (`purchaseConcurrency.test.ts`: 5 rodadas de 30 compras / lotação 5 → 5 × 303 e 25 × 409; sem o `FOR UPDATE`, reprova)
-- [ ] Avaliação em contexto novo → CLEAN
-- [ ] `npm run gates` verde na `main` e push
+- [x] Avaliação em contexto novo → `avaliacoes/2026-12-05T1907Z-9f7a27b.md`: **CLEAN, 51 de 51** (`50fb59e`); achado de folga apertada no "confirmado em até 5 s" (atraso rápido até 4,5 s + varredura de 200 ms)
+- [x] Ajuste de folga (agente implementador novo): atraso rápido de 2 a 4 s e varredura de 100 ms (`5087146`, PRD e `AGENTS.md` em `8100e05`) → nova avaliação `avaliacoes/2026-12-05T1933Z-8100e05.md`: **CLEAN, 51 de 51**, 0001 confirmado em até 3,65 s (`29d0153`)
+- [x] `npm run gates` verde na `main` (rodado pelo avaliador em `8100e05`: 145 unitários, 174 de integração) e push
 
 ## Fase 5 — Wave 4 (paralela): F04 API de parceiros + F05 Check-in
 
