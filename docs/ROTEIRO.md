@@ -49,7 +49,7 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 
 ## Fase 4 — Wave 3: F03 Compra de ingressos e gateway simulado
 
-- [ ] Spec, plano e contrato e commit na `main`
+- [x] Spec, plano e contrato e commit na `main` — 20 critérios em 5 superfícies; worker no processo do app; `CATRACA_GATEWAY_DELAY_FACTOR` só no comando do gate de integração
 - [ ] Implementação: serviço único de compra, vaga atômica (R05–R07), gateway assíncrono por prazo (R08), código e "Meus ingressos" (R09), lotação × ocupadas e preço por compra (R03)
 - [ ] Teste de concorrência da R07 nos gates (30 compras / lotação 5, repetido em eventos novos)
 - [ ] Avaliação em contexto novo → CLEAN
