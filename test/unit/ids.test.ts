@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { newId, type RandomSource } from '../../src/lib/ids.ts';
+import { isId, newId, type RandomSource } from '../../src/lib/ids.ts';
 
 /** Fonte determinística: devolve os bytes dados e anota o tamanho que cada chamada pediu. */
 function fixedSource(bytes: number[]): { source: RandomSource; requested: number[] } {
@@ -45,5 +45,36 @@ describe('newId', () => {
     }
 
     assert.equal(ids.size, 10_000);
+  });
+});
+
+describe('isId', () => {
+  test('aceita o prefixo seguido de 16 caracteres do alfabeto de newId', () => {
+    assert.equal(isId('evt', 'evt_abcdefghijklmnop'), true);
+    assert.equal(isId('evt', 'evt_7a2345677a7a7a7a'), true);
+  });
+
+  test('recusa outro prefixo e o prefixo sem o sublinhado', () => {
+    assert.equal(isId('evt', 'usr_abcdefghijklmnop'), false);
+    assert.equal(isId('evt', 'evtabcdefghijklmnopq'), false);
+  });
+
+  test('recusa parte aleatória com 15 ou 17 caracteres, ou vazia', () => {
+    assert.equal(isId('evt', 'evt_abcdefghijklmno'), false);
+    assert.equal(isId('evt', 'evt_abcdefghijklmnopq'), false);
+    assert.equal(isId('evt', 'evt_'), false);
+    assert.equal(isId('evt', ''), false);
+  });
+
+  test('recusa caracteres fora de a-z e 2-7 (maiúscula, 0, 1, 8, 9, sublinhado, NUL)', () => {
+    for (const bad of ['A', '0', '1', '8', '9', '_', '\u0000']) {
+      assert.equal(isId('evt', `evt_abcdefghijklmno${bad}`), false, `caractere ${JSON.stringify(bad)}`);
+    }
+  });
+
+  test('recusa valor que não é string', () => {
+    for (const value of [undefined, null, 123, ['evt_abcdefghijklmnop']]) {
+      assert.equal(isId('evt', value), false, `valor ${JSON.stringify(value)}`);
+    }
   });
 });

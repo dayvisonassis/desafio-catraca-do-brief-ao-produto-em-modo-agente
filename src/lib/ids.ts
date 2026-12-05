@@ -14,3 +14,15 @@ export function newId(prefix: string, random: RandomSource = randomBytes): strin
   }
   return `${prefix}_${suffix}`;
 }
+
+const ID_SUFFIX = /^[a-z2-7]{16}$/;
+
+/**
+ * Confere se `value` tem o formato de `newId(prefix)`. Ids vindos da URL passam por aqui antes de
+ * chegar ao banco: um byte NUL ou texto qualquer vira "não encontrado", nunca erro 500.
+ */
+export function isId(prefix: string, value: unknown): value is string {
+  if (typeof value !== 'string') return false;
+  const head = `${prefix}_`;
+  return value.startsWith(head) && ID_SUFFIX.test(value.slice(head.length));
+}
