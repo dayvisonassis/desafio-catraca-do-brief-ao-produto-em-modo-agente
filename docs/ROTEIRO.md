@@ -32,9 +32,9 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 - [x] Estágio 4c — README inicial e `AGENTS.md` atualizado (comandos, endereços, credenciais) (`43c7afb`)
 - [x] Estágio 4d — conferência do harness: clone limpo + `up`, `down` sem sobras, nova subida, gates com a stack no ar e parada, porta configurável
 - [x] Verificação final do `implement-feature` e `progress.json` → "aguardando avaliação"
-- [ ] Avaliação por agente de contexto novo (`evaluator`) → relatório em `docs/F01-.../avaliacoes/`
-- [ ] Correção e nova avaliação até o relatório mais recente aprovar tudo (CLEAN)
-- [ ] Push
+- [x] Avaliação por agente de contexto novo (`evaluator`) → relatório `avaliacoes/2026-12-05T0144Z-5bc7dbc.md`: **CLEAN, 64 de 64 itens** (`8a38433`)
+- [x] Correção e nova avaliação até o relatório mais recente aprovar tudo (CLEAN) — não foi preciso: aprovada na primeira avaliação
+- [x] Push
 
 ## Fase 3 — Wave 2: F02 Eventos e vitrine
 
@@ -81,7 +81,7 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 - [ ] README completo: como rodar, endereços, credenciais, mapa dos artefatos, links dos PRs da wave paralela, decisões (stack, R07, gateway assíncrono, isolamento da avaliação), regras de entrega
 - [ ] `AGENTS.md` atualizado (pastas reais das features, endereços e credenciais)
 - [ ] Commit e push
-- [ ] `git clone` do GitHub numa pasta vazia e Fluxo do avaliador inteiro (passos 1 a 18), seguindo só o README
+- [ ] `git clone` do GitHub numa pasta vazia e Fluxo do avaliador inteiro (passos 1 a 18), seguindo só o README — **dentro do WSL (Ubuntu)**, porque a máquina do avaliador é Linux ou macOS e as avaliações das features rodam no Windows
 - [ ] Rajada do passo 15 repetida várias vezes em eventos novos
 - [ ] Relatórios imutáveis: cada um aparece num único commit (`git log --format="%h %ad" --date=iso -- <relatório>`)
 - [ ] `docs/progress.json`: as 7 features "concluída", com o caminho do relatório mais recente existente
