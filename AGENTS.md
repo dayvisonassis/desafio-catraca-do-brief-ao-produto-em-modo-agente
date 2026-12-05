@@ -23,6 +23,10 @@ corretor, orquestrador). Leia este arquivo inteiro antes de agir.
 - **Ambiente de desenvolvimento:** a máquina do avaliador tem só Linux ou macOS, Docker, Git e
   Node.js LTS. Qualquer runtime além do Node roda em container. Quem desenvolve no Windows usa o WSL
   (exigência do desafio).
+- **Nota da máquina de desenvolvimento atual (Windows + Git Bash):** no Git Bash, `cd` falha por
+  causa de um hook do `fnm`; rode `npm`/`node` pela PowerShell (que já abre na raiz do projeto) ou
+  use caminhos absolutos com `git -C <caminho>`. Repasse esta nota a todo subagente que rodar
+  comandos.
 
 ## 2. Comandos
 
@@ -262,6 +266,13 @@ as outras. Todo contrato que toca estes pontos tem critério para eles, e os tes
     ("Confirmados", "Pendentes", "Check-ins", "Vagas disponíveis", "Receita", "Estornados"), campos e
     códigos da API e dinheiro como "R$ 350,00" na interface (com espaço comum: o `Intl.NumberFormat`
     gera um espaço não separável) e `priceCents` inteiro na API.
+13. **Erros da API de parceiros e o parser do Fastify (F04).** O Fastify interpreta o corpo JSON
+    antes de rodar `preHandler`: um JSON malformado sem `X-Api-Key` viraria erro de corpo antes do
+    `401`, invertendo a ordem do contrato (401 → 422 → 404 → 409). Verifique a chave num hook
+    `onRequest` das rotas da API (roda antes do parse) e trate o erro de parse da rota de compra
+    como `422` `{"error":"invalid_request"}`. Hoje o handler global (`src/app.ts`) responde `404`
+    `not_found` para rota inexistente e, para outros 4xx em `/api`, mantém o status com
+    `{"error":"invalid_request"}` — a F04 precisa garantir o `422` exato.
 
 ## 7. Requisitos de processo
 
