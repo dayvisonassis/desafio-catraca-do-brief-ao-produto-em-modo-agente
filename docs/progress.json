@@ -39,12 +39,12 @@
     },
     "F05": {
       "name": "Check-in",
-      "state": "NOT_STARTED",
-      "status": "não iniciada",
+      "state": "CLEAN",
+      "status": "concluída",
       "attempt": 0,
-      "lastEvaluationReport": null,
-      "lastEvaluatedCommit": null,
-      "updatedAt": "2026-12-04T22:40:15Z"
+      "lastEvaluationReport": "docs/F05-check-in/avaliacoes/2026-12-05T2056Z-e7e3c65.md",
+      "lastEvaluatedCommit": "e7e3c65d8025b8e58e18aac47358741d0d7d9138",
+      "updatedAt": "2026-12-05T21:07:01Z"
     },
     "F06": {
       "name": "Painel do evento",

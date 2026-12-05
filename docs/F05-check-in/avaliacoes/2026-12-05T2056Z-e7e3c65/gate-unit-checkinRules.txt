@@ -1,0 +1,102 @@
+
+> catraca@1.0.0 gates
+> node scripts/runGate.mjs test-unit test/unit/checkinRules.test.ts
+
+node.exe :  Network catraca-f05-gates-32524_default Creating 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network catrac...fault Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network catraca-f05-gates-32524_default Creating 
+ Network catraca-f05-gates-32524_default Created 
+ Network catraca-f05-gates-32524_default Created 
+ Container catraca-f05-gates-32524-db-test-1 Creating 
+ Container catraca-f05-gates-32524-db-test-1 Created 
+ Container catraca-f05-gates-32524-db-test-1 Starting 
+ Container catraca-f05-gates-32524-db-test-1 Started 
+ Image catraca-f05-gates:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 637B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 103B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.10kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+#6 DONE 0.0s
+
+#7 [3/5] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [4/5] RUN npm ci --no-audit --no-fund
+#8 CACHED
+
+#9 [2/5] WORKDIR /app
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:6a3720b42f0cd6036467d2a2cef8fa7811bf5dc9df1cf11ab6500b27cdc516d5 0.0s done
+#11 exporting config sha256:26c83f1103a7199a0032f3a0277fc790efbd7c546a8436887aa8fa54502b0af6
+#11 exporting config sha256:26c83f1103a7199a0032f3a0277fc790efbd7c546a8436887aa8fa54502b0af6 0.0s done
+#11 exporting attestation manifest sha256:39d5e36d66d67e94f881ad19fca969cfb96a7c3cd50e49d2ca5779a93cd012e8 0.0s done
+#11 exporting manifest list sha256:641b2c4281eaba4aa3b3f76a7e083160e860190618a6cddfc9a397cadf4626ff 0.0s done
+#11 naming to docker.io/library/catraca-f05-gates:local
+#11 naming to docker.io/library/catraca-f05-gates:local done
+#11 unpacking to docker.io/library/catraca-f05-gates:local 0.0s done
+#11 DONE 0.2s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image catraca-f05-gates:local Built 
+ Container catraca-f05-gates-32524-db-test-1 Waiting 
+ Container catraca-f05-gates-32524-db-test-1 Healthy 
+ Container catraca-f05-gates-32524-gates-run-5d76eb3b14e3 Creating 
+ Container catraca-f05-gates-32524-gates-run-5d76eb3b14e3 Created 
+
+=== [test-unit] Testes unitários (node:test) ===
+▶ CHECKIN_MESSAGES
+  ✔ CHECKIN_MESSAGES traz os textos exatos da R10 e o do código vazio (5.492993ms)
+✔ CHECKIN_MESSAGES (8.020292ms)
+▶ normalizeTicketCode
+  ✔ normalizeTicketCode tira os espaços das pontas e passa para maiúsculas (0.527002ms)
+  ✔ normalizeTicketCode devolve vazio para só espaços e para valor que não é texto (0.671069ms)
+  ✔ normalizeTicketCode mantém os espaços do meio (só as pontas são tiradas) (0.252856ms)
+✔ normalizeTicketCode (2.357992ms)
+▶ decideCheckin
+  ✔ decideCheckin segue a ordem da R10 em todas as combinações (0.985956ms)
+  ✔ código inexistente vem antes de evento cancelado (0.363003ms)
+  ✔ evento cancelado vem antes de ingresso não confirmado e de ingresso já utilizado (0.425483ms)
+  ✔ não confirmado vem antes de já utilizado (0.246546ms)
+  ✔ confirmado sem check-in em evento publicado libera a entrada (0.182427ms)
+✔ decideCheckin (5.342436ms)
+ℹ tests 9
+ℹ suites 3
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 292.759904
+
+Resumo dos gates:
+  ✓ test-unit
+EXIT=0

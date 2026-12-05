@@ -342,7 +342,7 @@ describe('GET /organizador/eventos/:id', () => {
     assert.ok(!main.includes('>Publicar</button>'), 'sem botão Publicar');
   });
 
-  test('em evento cancelado mostra "Estado: Cancelado" e os dados só para leitura, sem formulário', async () => {
+  test('em evento cancelado mostra "Estado: Cancelado" e os dados só para leitura, sem formulário de edição nem de publicação', async () => {
     const id = await createEvent(organizerCookie, validForm());
     await setStatus(id, 'cancelled');
 
@@ -351,7 +351,9 @@ describe('GET /organizador/eventos/:id', () => {
     assert.equal(response.status, 200);
     const main = mainOf(response.text);
     assert.ok(main.includes('Estado: <strong class="status">Cancelado</strong>'), 'estado Cancelado');
-    assert.ok(!main.includes('<form'), 'nenhum formulário');
+    // A seção de check-in (F05) continua com o seu formulário; edição e publicação somem.
+    assert.ok(!main.includes(`action="/organizador/eventos/${id}/editar"`), 'nenhum formulário de edição');
+    assert.ok(!main.includes(`action="/organizador/eventos/${id}/publicar"`), 'nenhum formulário de publicação');
     assert.ok(!main.includes('Salvar alterações') && !main.includes('>Publicar<'), 'sem Salvar alterações nem Publicar');
     for (const value of ['<dd>10/03/2030 20:30</dd>', '<dd>Bar do Zé</dd>', '<dd>2</dd>', '<dd>R$ 100,00</dd>']) {
       assert.ok(main.includes(value), `dado ${value}`);

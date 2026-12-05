@@ -1,0 +1,89 @@
+
+> catraca@1.0.0 gates
+> node scripts/runGate.mjs test-integration test/integration/checkinConcurrency.test.ts
+
+node.exe :  Network catraca-f05-gates-21256_default Creating 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network catrac...fault Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network catraca-f05-gates-21256_default Creating 
+ Network catraca-f05-gates-21256_default Created 
+ Network catraca-f05-gates-21256_default Created 
+ Container catraca-f05-gates-21256-db-test-1 Creating 
+ Container catraca-f05-gates-21256-db-test-1 Created 
+ Container catraca-f05-gates-21256-db-test-1 Starting 
+ Container catraca-f05-gates-21256-db-test-1 Started 
+ Image catraca-f05-gates:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 637B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 103B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.10kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+#6 DONE 0.0s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [4/5] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:2696373ee7d52b380d4cc3061f278dda3a26e02f19e5c21292e5d3e92a3cd65f 0.0s done
+#11 exporting config sha256:68ad5ad97fb9675d93af4c90f6b4e4926e871c0ecaa46f6df8ec084ae0cfb788 0.0s done
+#11 exporting attestation manifest sha256:e5aae5fe344cca9bf372e51203bc54f21f9e7bda4671e2ef3d3994e14dcc130b 0.0s done
+#11 exporting manifest list sha256:d866c320068176f88e65a0cc4245a5029e66156387e045a208ddab487fb93c10 0.0s done
+#11 naming to docker.io/library/catraca-f05-gates:local done
+#11 unpacking to docker.io/library/catraca-f05-gates:local 0.0s done
+#11 DONE 0.2s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image catraca-f05-gates:local Built 
+ Container catraca-f05-gates-21256-db-test-1 Waiting 
+ Container catraca-f05-gates-21256-db-test-1 Healthy 
+ Container catraca-f05-gates-21256-gates-run-6aee845317a0 Creating 
+ Container catraca-f05-gates-21256-gates-run-6aee845317a0 Created 
+
+=== [test-integration] Testes de integração (node:test, Postgres real) ===
+▶ POST /organizador/eventos/:id/checkin com leituras simultâneas
+  ✔ duas leituras simultâneas do mesmo código liberam uma só entrada, em vários ingressos (1012.328189ms)
+  ✔ dez leituras simultâneas do mesmo código liberam uma só entrada (805.941956ms)
+✔ POST /organizador/eventos/:id/checkin com leituras simultâneas (2287.333928ms)
+ℹ tests 2
+ℹ suites 1
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2771.442823
+
+Resumo dos gates:
+  ✓ test-integration
+EXIT=0
