@@ -21,8 +21,8 @@ label { display: grid; gap: 0.25rem; }
 ul.events { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
 li.event { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0.5rem 0; border-bottom: 1px solid #eee; }
 section { margin-top: 1.5rem; }
-dl.details { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
-dl.details dd { margin: 0; }
+dl.details, dl.dashboard-numbers { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+dl.details dd, dl.dashboard-numbers dd { margin: 0; }
 `;
 
 export interface PageOptions {

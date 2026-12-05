@@ -112,6 +112,7 @@ harness e estão marcadas **provisórias** para o time confirmar.
 | `http.ts` — `request(baseUrl, path, options)`, `sessionCookieFrom(response)` | Requisições HTTP reais com formulário, JSON ou corpo cru, cookie, e **sem seguir redirecionamentos** (`status` e `location` ficam visíveis) |
 | `auth.ts` — `createUser(db, { role })`, `loginCookie(baseUrl, email, senha)`, `uniqueEmail()` | Contas próprias do teste (organizador só se cria assim, direto no banco) e login pelo formulário `/entrar`, devolvendo o cabeçalho `Cookie` |
 | `partner.ts` — `partnerRequest(baseUrl, path, { key, json, body, headers, cookie })`, `createPublishedEvent(baseUrl, organizerCookie, { capacity, price, startsAt, publish })`, `PARTNER_KEY` (F04) | Requisições à API de parceiros com `X-Api-Key` (a chave da seed por padrão; `key: null` não envia o cabeçalho; o arquivo roda `seed(pool)` antes) e eventos criados (e publicados, por padrão) pelos formulários do organizador |
+| `dashboard.ts` — `readDashboard(html)` (F06) | Lê a seção "Painel" (`id="painel"`) de uma página de gestão: os pares `{ label, metric, value }` dos `<dt>`/`<dd data-metric>`, na ordem da página; `[]` quando a página não tem o painel (ex.: a 404 de evento alheio). As asserções comparam com os rótulos e valores literais do brief |
 
 Teste-semente do harness: `test/integration/harness.test.ts` (infraestrutura, não feature).
 
