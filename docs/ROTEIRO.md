@@ -59,7 +59,8 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 ## Fase 5 — Wave 4 (paralela): F04 API de parceiros + F05 Check-in
 
 - [x] Specs das duas features (`spec-writer` em modo batch, um sub-agente por feature, com auto-accept) e commit na `main` — F04: 18 critérios em 5 superfícies, teste de concorrência pela API; F05: 16 critérios em 3 superfícies, check-in atômico
-- [ ] Uma worktree e uma branch por feature (`feat/F04-…`, `feat/F05-…`), criadas a partir da `main` atualizada
+- [x] Uma worktree e uma branch por feature: `../catraca-F04` (`feat/F04-api-de-parceiros`, porta 3104) e `../catraca-F05` (`feat/F05-check-in`, porta 3105), criadas de `92bc246`
+- [ ] **Retomar aqui:** dois agentes implementadores foram lançados ao mesmo tempo, um por worktree, com `implement-feature` (commit por estágio + push da branch). Na nova sessão: conferir `git -C ../catraca-F04 log` e `git -C ../catraca-F05 log`; se algum não terminou, relançar `implement-feature` na worktree (pula estágios já commitados); depois avaliação em contexto novo em cada branch, PRs e merge
 - [ ] Implementação **ao mesmo tempo** nas duas branches, com o primeiro commit de cada uma feito cedo (sem rebase, amend nem force-push)
 - [ ] Avaliação de cada feature na própria branch, em contexto novo → CLEAN
 - [ ] Um PR por feature no GitHub, mergeado com `gh pr merge --merge`; conflitos resolvidos (o `progress.json` sempre conflita)
