@@ -1,0 +1,103 @@
+
+> catraca@1.0.0 gates
+> node scripts/runGate.mjs test-integration test/integration/checkin.test.ts
+
+node.exe :  Network catraca-f05-gates-54488_default Creating 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network catrac...fault Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network catraca-f05-gates-54488_default Creating 
+ Network catraca-f05-gates-54488_default Created 
+ Network catraca-f05-gates-54488_default Created 
+ Container catraca-f05-gates-54488-db-test-1 Creating 
+ Container catraca-f05-gates-54488-db-test-1 Created 
+ Container catraca-f05-gates-54488-db-test-1 Starting 
+ Container catraca-f05-gates-54488-db-test-1 Started 
+ Image catraca-f05-gates:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 637B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 103B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.10kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+#6 DONE 0.0s
+
+#7 [3/5] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [2/5] WORKDIR /app
+#8 CACHED
+
+#9 [4/5] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:5b5660ddd7d5b6c91e3bd853e343591bddd16a55969ca7394f5a4daf4882a9e4 0.0s done
+#11 exporting config sha256:c0d5cac99b7e5f5a79ffea92b87d398530443eb199d03d20e874ca924aaf5e75 0.0s done
+#11 exporting attestation manifest sha256:81ef4fd010677f4338691be0e422abbb29d93b5c459d55bf07645f28d4dfcd86 0.0s done
+#11 exporting manifest list sha256:427ae29fc0e9cf9921a5b06cfad3778cf157898a54bb2551756f9028159941ac 0.0s done
+#11 naming to docker.io/library/catraca-f05-gates:local done
+#11 unpacking to docker.io/library/catraca-f05-gates:local done
+#11 DONE 0.2s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image catraca-f05-gates:local Built 
+ Container catraca-f05-gates-54488-db-test-1 Waiting 
+ Container catraca-f05-gates-54488-db-test-1 Healthy 
+ Container catraca-f05-gates-54488-gates-run-bc3bf777bc51 Creating 
+ Container catraca-f05-gates-54488-gates-run-bc3bf777bc51 Created 
+
+=== [test-integration] Testes de integração (node:test, Postgres real) ===
+▶ seção Check-in na página de gestão
+  ✔ a gestão do dono tem a seção Check-in com o campo e o botão, em rascunho, publicado e cancelado (73.069006ms)
+✔ seção Check-in na página de gestão (566.107578ms)
+▶ GET /organizador/eventos/:id/checkin
+  ✔ GET …/checkin leva o dono à gestão e responde 404 para evento alheio ou id mal formado (51.261161ms)
+✔ GET /organizador/eventos/:id/checkin (51.673994ms)
+▶ POST /organizador/eventos/:id/checkin
+  ✔ ingresso confirmado sem check-in resulta em Entrada liberada e o campo volta limpo (AC-F05-01) (291.149249ms)
+  ✔ o mesmo código de novo resulta em Ingresso já utilizado (AC-F05-02) (205.781188ms)
+  ✔ ingresso pendente e ingresso recusado resultam em Ingresso não confirmado (AC-F05-03) (168.393361ms)
+  ✔ ZZZZZZZZ e códigos fora do formato resultam em Ingresso inválido para este evento, nunca 500 (AC-F05-04) (204.684226ms)
+  ✔ código confirmado de outro evento é inválido e não registra check-in em nenhum evento (AC-F05-05) (355.341397ms)
+  ✔ código com espaços nas pontas e em minúsculas é reconhecido (AC-F05-07) (150.235256ms)
+  ✔ código vazio ou só com espaços responde Informe o código do ingresso e nada é registrado (155.63745ms)
+  ✔ ingresso vendido pelo canal API e confirmado resulta em Entrada liberada (145.57585ms)
+  ✔ em evento cancelado vale a ordem da R10: Evento cancelado antes de não confirmado e de já utilizado (AC-F05-06) (730.084291ms)
+  ✔ XF-10 (F03 → F05): ingressos comprados na vitrine chegam ao check-in com o status do pagamento (297.051089ms)
+✔ POST /organizador/eventos/:id/checkin (2705.256106ms)
+ℹ tests 12
+ℹ suites 3
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3842.029128
+
+Resumo dos gates:
+  ✓ test-integration
+EXIT=0
