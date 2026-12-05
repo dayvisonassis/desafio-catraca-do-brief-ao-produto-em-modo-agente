@@ -77,9 +77,9 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 ## Fase 7 — Wave 6: F07 Cancelamento de evento
 
 - [x] Spec, plano e contrato (`spec-writer`, auto-accept) e commit na `main` — 17 critérios; transação com a trava do evento; confirmação na própria página; cenário E3 dos passos 12 a 14 para os XF-15 a XF-19
-- [ ] Implementação: cancelamento irreversível, estornados/cancelados em até 10 s, resposta tardia do gateway ignorada (R11)
-- [ ] Avaliação em contexto novo → CLEAN (inclui os encontros com API, check-in e painel)
-- [ ] `npm run gates` verde na `main` e push
+- [x] Implementação (agente implementador novo): cancelamento numa transação com a trava do evento (pendentes → cancelados, depois confirmados → estornados), resposta tardia do gateway ignorada (R11), testes sem janela de tempo — `18d412d`, `2f5b21b`, `037f2e6`; "aguardando avaliação" (`ceb82e9`)
+- [x] Avaliação em contexto novo → `avaliacoes/2026-12-05T2317Z-ceb82e9.md`: **CLEAN, 44 de 44** (`c55252c`); cenário E3 com tempos reais: T6 confirmado em 3,94 s, cancelado aos 9 s, T6 estornado e T5 cancelado, painel ⟨0; 0; 0; 0; R$ 0,00; 1⟩
+- [x] `npm run gates` verde na `main` (rodado pelo implementador duas vezes e pelo avaliador em `ceb82e9`: 182 unitários, 264 de integração) e push
 
 ## Fase 8 — Fechamento e entrega
 
