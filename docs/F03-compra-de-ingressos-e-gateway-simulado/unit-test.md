@@ -21,9 +21,18 @@ Sem piso de cobertura.
   fontes fixas nos testes. O único teste que usa o padrão de `decidePayment` troca `Math.random` com
   `mock.method` do `node:test` e o restaura no `afterEach` (C1). O padrão de `newTicketCode`
   (`randomBytes`) não tem teste: seria aleatoriedade real (V3), e o formato vale para qualquer byte.
-- Valores esperados calculados à mão a partir da spec (alfabeto da seção 3; faixas de 2000–4500 ms e
-  30000–40000 ms; fator 0,05 → 100–225 ms e 1500–2000 ms; varredura de 200 ms com mínimo de 20 ms;
-  mensagens da seção 5), nunca pelo próprio código.
+- Valores esperados calculados à mão a partir da spec (alfabeto da seção 3; faixas de 2000–4000 ms e
+  30000–40000 ms; fator 0,05 → 100–200 ms e 1500–2000 ms; varredura de 100 ms com mínimo de 20 ms;
+  mensagens da seção 5), nunca pelo próprio código. As faixas rápidas e a varredura são as da revisão
+  da spec de 2026-12-05 (seção 3, "Decisão registrada depois da avaliação da F03"); antes, 2000–4500 ms,
+  100–225 ms com o fator 0,05 e varredura de 200 ms (ver "Despacho de correção" abaixo).
+- **Despacho de correção (2026-12-05, depois da avaliação CLEAN):** o código de `src/tickets/gateway.ts`
+  mudou de propósito (atraso rápido de 2 a 4 s, `spanMs` 2000; varredura de 100 ms) e quatro testes de
+  `test/unit/gateway.test.ts` ficaram vermelhos por fixarem os valores antigos. Reescritos à spec nova,
+  como um lote: atraso rápido (sorteio 0 / 0,5 / ~1 → 2000 / 3000 / 4000 ms), fator 0,05 (rápido ~1 →
+  200 ms), `Math.random` → 0,5 (3000 ms) e varredura (fator 1 e sem fator → 100; 0,5 → 50; 0,4 → 40, no
+  lugar de 0,2, que agora daria exatamente o mínimo de 20 e não mostraria a escala). Os outros quatro
+  testes do arquivo e os demais arquivos ficaram como estavam.
 - Lotes (`batch_size` 8, uma seleção pode ter mais de um arquivo): lote 1 = `card` (6) + `ticketCodes`
   (4, menor que 5, junto ao anterior); lote 2 = `gateway` (8) + `seats` (4, junto ao anterior); lote 3 =
   `config` (10); lote 4 = 2 testes de `config` escritos depois de o implementador apertar a leitura do
@@ -70,17 +79,18 @@ Sem piso de cobertura.
 | Unidade | Cenário | Dublês | Resultado esperado | Teste |
 |---|---|---|---|---|
 | `decidePayment` | finais 0001, 0002, 0003, 0004, 0009 e `…1001` | sorteio fixo 0,5 | approved, declined, approved, declined, declined, declined | segue o final do cartão: 0001 e 0003 aprovam, 0002, 0004 e qualquer outro recusam |
-| `decidePayment` | finais 0001, 0002, 0009; sorteio 0, 0,5 e 0,999999 | sorteio fixo | 2000, 3250, 4500 ms | sorteia o atraso rápido (finais 0001, 0002 e outro) entre 2000 e 4500 ms |
+| `decidePayment` | finais 0001, 0002, 0009; sorteio 0, 0,5 e 0,999999 | sorteio fixo | 2000, 3000, 4000 ms | sorteia o atraso rápido (finais 0001, 0002 e outro) entre 2000 e 4000 ms |
 | `decidePayment` | finais 0003, 0004; sorteio 0, 0,5 e 0,999999 | sorteio fixo | 30000, 35000, 40000 ms | sorteia o atraso lento (finais 0003 e 0004) entre 30000 e 40000 ms |
-| `decidePayment` | fator 0,05; sorteio 0 e 0,999999 | sorteio fixo | rápido 100 e 225 ms; lento 1500 e 2000 ms | multiplica o atraso pelo fator: com 0.05, rápido de 100 a 225 ms e lento de 1500 a 2000 ms |
-| `decidePayment` | sem sorteio nem fator | `Math.random` → 0,5 (`mock.method`) | `{ approved, 3250 }` | sem sorteio nem fator, usa Math.random e o fator 1 |
+| `decidePayment` | fator 0,05; sorteio 0 e 0,999999 | sorteio fixo | rápido 100 e 200 ms; lento 1500 e 2000 ms | multiplica o atraso pelo fator: com 0.05, rápido de 100 a 200 ms e lento de 1500 a 2000 ms |
+| `decidePayment` | sem sorteio nem fator | `Math.random` → 0,5 (`mock.method`) | `{ approved, 3000 }` | sem sorteio nem fator, usa Math.random e o fator 1 |
 | `decidePayment` | `  4000000000000003 ` | sorteio fixo 0 | `{ approved, 30000 }` | ignora espaços nas pontas do cartão ao ler o final |
-| `sweepIntervalMs` | fator 1, sem fator, 0,5, 0,2 | nenhum | 200, 200, 100, 40 | é 200 ms no fator 1 (e sem fator) e escala com o fator |
+| `sweepIntervalMs` | fator 1, sem fator, 0,5, 0,4 | nenhum | 100, 100, 50, 40 | é 100 ms no fator 1 (e sem fator) e escala com o fator |
 | `sweepIntervalMs` | fator 0,05, 0,01, 0,001 | nenhum | 20 nos três | nunca fica abaixo de 20 ms |
 
 ### Notes
 - O arredondamento do atraso (`Math.round`) é decisão do código, não da spec: com o sorteio 0,999999 o
-  rápido dá 4500 ms e o lento 40000 ms, os extremos das faixas da spec.
+  rápido dá 4000 ms (3999,998 arredondado) e o lento 40000 ms, os extremos das faixas da spec; com o
+  fator 0,05, o rápido dá 200 ms (199,9999 arredondado).
 
 ## `src/tickets/seats.ts` (`availableSeats`) — `test/unit/seats.test.ts`
 
@@ -153,3 +163,12 @@ Sem piso de cobertura.
   inteira abaixo: os 12 de `config` passaram.
 - Suíte inteira final: `npm run gates -- lint test-unit` → lint ✓; 145 executados, 145 passaram, 0
   falharam, 29 suítes, `duration_ms` 677.
+- Despacho de correção (2026-12-05; 4 testes de `gateway` reescritos à spec revista, um lote): como
+  chegaram (`npm run gates`, código já com 2 a 4 s e 100 ms): `test-unit` 145 executados, 141 passaram,
+  4 falharam — exatamente os quatro, `ERR_ASSERTION`. Verde (`npm run gates -- test-unit test/unit/gateway.test.ts`):
+  8 executados, 8 passaram, testes de 0,3 a 3,3 ms, `duration_ms` 278. Vermelho (mesma seleção;
+  `equal`/`deepEqual` → `notEqual`/`notDeepEqual` na asserção de 4000 ms, de 200 ms, de `delayMs: 3000`
+  e de `sweepIntervalMs(1)` = 100): 8 executados, 4 passaram, 4 falharam — exatamente os do lote,
+  `ERR_ASSERTION` nas linhas 28, 42, 50 e 60. Restaurado da cópia fora do repositório: 8 executados, 8
+  passaram, `duration_ms` 204. Suíte inteira: `npm run gates -- test-unit` → 145 executados, 145
+  passaram, 0 falharam, 29 suítes, `duration_ms` 1000.

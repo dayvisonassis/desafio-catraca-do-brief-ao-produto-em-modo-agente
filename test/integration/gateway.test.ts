@@ -1,6 +1,6 @@
 // Integração do worker de pagamentos do gateway simulado (GATEWAY-01): o app real sobe com o worker
 // (`buildApp`, `onReady`/`onClose`), as compras entram por HTTP e o status é lido do Postgres dos
-// gates. O gate roda com CATRACA_GATEWAY_DELAY_FACTOR=0.05: rápido 100 a 225 ms, lento 1,5 a 2 s,
+// gates. O gate roda com CATRACA_GATEWAY_DELAY_FACTOR=0.05: rápido 100 a 200 ms, lento 1,5 a 2 s,
 // varredura a cada 20 ms. Os prazos reais (5 s, 30 a 40 s, 45 s) não são provados aqui (spec, seção 7).
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';

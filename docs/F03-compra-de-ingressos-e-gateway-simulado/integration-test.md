@@ -126,8 +126,11 @@ nenhum teste de crescimento e nenhum resultado registrado.
   `buy`, `mustBuy`, `ticketsByCard`, `waitUntil`, `settledStatuses`, `openSession` e `listen` — sem
   `assert` (lançam `Error` no que é preparo), para que a inversão das rodadas vermelhas não os alcance.
 - **Esperas pelo worker:** consulta repetida a cada 25 ms com limite de 10 s (`waitUntil`), nunca uma
-  pausa fixa (spec, seção 7). Com o fator 0,05 (rápido 100–225 ms, lento 1,5–2 s), a ordem "rápido
-  resolvido, lento ainda pendente" é uma diferença de pelo menos ~1,2 s.
+  pausa fixa (spec, seção 7). Com o fator 0,05 (rápido 100–200 ms desde a revisão da spec de
+  2026-12-05, antes 100–225 ms; lento 1,5–2 s), a ordem "rápido resolvido, lento ainda pendente" é uma
+  diferença de pelo menos ~1,3 s. Depois da revisão, a suíte inteira passou sem mudança nos testes
+  (`npm run gates -- test-integration`: 174 executados, 174 passaram); só o comentário de cabeçalho de
+  `test/integration/gateway.test.ts` foi atualizado.
 - **Reinício (AC-F03-12):** o `describe` do reinício roda depois do outro ter fechado o app e o pool
   (`ctx.close()`), então nenhum worker está no ar quando o app 1 fecha; o app 1 e o app 2 são montados
   com `buildApp({ pool })` (worker ligado pelo padrão `paymentWorker: true`), como o `server.ts` faz, e o

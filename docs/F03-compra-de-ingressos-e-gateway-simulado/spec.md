@@ -68,7 +68,7 @@ graph TD
     SVC --> GW["src/tickets/gateway.ts (decisão e prazo)"]
     SVC --> CODES["src/tickets/codes.ts"]
     SVC -->|"BEGIN; evento FOR UPDATE; conta; INSERT"| DB[("Postgres: events, tickets, payments")]
-    WK["src/tickets/worker.ts (no processo do app)"] -->|"a cada 200 ms: pagamentos vencidos"| DB
+    WK["src/tickets/worker.ts (no processo do app)"] -->|"a cada 100 ms: pagamentos vencidos"| DB
     SR["src/showcase/routes.ts"] --> SEATS["src/tickets/seats.ts"]
     SEATS --> DB
     EDIT["F02 updateEvent"] --> OCC["src/events/occupancy.ts"]
@@ -88,21 +88,37 @@ graph TD
 |---|---|---|---|
 | Vaga atômica (R07) | Uma transação: `SELECT … FROM events WHERE id = $1 FOR UPDATE`, conta pendentes + confirmados, recusa se não há vaga, insere ingresso e pagamento, `COMMIT`. Em `READ COMMITTED`, quem pega a trava em seguida conta o que o anterior gravou | `UPDATE` condicional de um contador; isolamento serializável com nova tentativa | Compras do mesmo evento esperam em fila na trava (milissegundos cada); em troca, nenhum contador paralelo que possa divergir dos ingressos, e a mesma trava serve à edição de lotação (F02), ao gateway e ao cancelamento (F07) |
 | Gateway simulado | O resultado e o prazo são decididos na compra pelo final do cartão (`approved`/`declined`, atraso sorteado) e gravados em `payments.due_at`; o worker aplica o resultado quando o prazo vence | Chamar uma rotina de gateway no vencimento | Nada que se possa chamar de "externo" no modo padrão; em troca, cada pagamento tem o seu prazo próprio no banco, independente dos outros, e nenhum `setTimeout` em memória |
-| Onde roda o worker | No processo do app, ligado ao Fastify: começa no `onReady`, para no `onClose`; a cada 200 ms lê os pagamentos vencidos (decisão do usuário) | Container `worker` separado | Uma falha grave do worker derruba o app junto; em troca, nenhum serviço novo no compose, `down` encerra tudo como antes e os testes de integração ganham o worker ao subir o app |
+| Onde roda o worker | No processo do app, ligado ao Fastify: começa no `onReady`, para no `onClose`; a cada 100 ms lê os pagamentos vencidos (decisão do usuário) | Container `worker` separado | Uma falha grave do worker derruba o app junto; em troca, nenhum serviço novo no compose, `down` encerra tudo como antes e os testes de integração ganham o worker ao subir o app |
 | Sobrevivência a `down`/`up` | Pagamento pendente fica na tabela com `processed_at` nulo; ao subir, o worker resolve os vencidos na primeira volta | Reagendar em memória na subida | Depois de um `up` tardio o ingresso pode resolver depois do prazo nominal; em troca, nunca fica pendente para sempre ocupando vaga |
 | Transição só a partir de `pending` | O worker, numa transação por pagamento: trava o evento, marca o pagamento processado (`WHERE processed_at IS NULL`), aplica `UPDATE tickets … WHERE status = 'pending'` só se o evento não está cancelado | Atualizar o ingresso direto | Uma consulta a mais por pagamento; em troca, resposta tardia não muda ingresso cancelado ou estornado (R11), e a ordem de travas é sempre evento → pagamento → ingresso (sem deadlock com compra, edição e cancelamento) |
-| Prazos do gateway | Rápido: 2000 + sorteio × 2500 ms (2 a 4,5 s); lento: 30000 + sorteio × 10000 ms (30 a 40 s); varredura a cada 200 ms | Faixa inteira de 2 a 5 s | Sobra folga para "confirmado em até 5 s depois da resposta" e "resolvido antes de 45 s", contando a varredura |
+| Prazos do gateway | Rápido: 2000 + sorteio × 2000 ms (2 a 4 s); lento: 30000 + sorteio × 10000 ms (30 a 40 s); varredura a cada 100 ms (revisto depois da avaliação; ver a nota abaixo) | Faixa inteira de 2 a 5 s | Sobra folga para "confirmado em até 5 s depois da resposta" (pior caso ~4,1 s mais a transação) e "resolvido antes de 45 s", contando a varredura |
 | Atrasos nos testes | `CATRACA_GATEWAY_DELAY_FACTOR` multiplica atrasos e intervalo de varredura (mínimo 20 ms); padrão 1; o compose do `up` não a repassa; o comando do gate `test-integration` a define com `0.05` (decisão do usuário) | Opção só nos testes, sem variável | Os testes de integração não provam os prazos reais (as faixas ficam nos testes unitários e na verificação em tempo de execução); em troca, a suíte não espera 40 s por teste |
 | Código do ingresso | 8 caracteres de `ABCDEFGHJKLMNPQRSTUVWXYZ23456789` (sem `0`, `O`, `1`, `I`), 5 bits por byte aleatório; índice único; nova tentativa em colisão | UUID curto, sequencial | 32⁸ ≈ 10¹² combinações; colisão rara e tratada |
 | Cartão | Exatamente 16 dígitos depois do `trim` (`^\d{16}$`), a mesma regra na vitrine e na API; guarda-se só o final (`card_last4`) | Aceitar espaços e hífens | Quem digita "4000 0000 0000 0001" recebe a mensagem; em troca, uma só regra nos dois canais e nenhum número completo no banco |
 | Recusas da compra, em ordem | cartão inválido → evento indisponível → sem vaga | Evento antes do cartão | A mesma ordem do contrato da API (422 → 404 → 409), que a F04 mapeia sem lógica própria |
 | Vagas na página pública | A página pública mostra "Vagas disponíveis: N" e "Meus ingressos" mostra "Valor pago" | Só no painel (F06) e na API (F04) | Dois textos a mais; em troca, R05 e R03 ficam observáveis na interface já nesta feature |
 
+**Decisão registrada depois da avaliação da F03 (2026-12-05).** A avaliação
+`avaliacoes/2026-12-05T1907Z-9f7a27b.md` aprovou a feature, mas apontou que, com o atraso rápido de até
+4,5 s e a varredura a cada 200 ms, a regra "final `0001` confirmado em até 5 s depois da resposta da
+compra" (`AGENTS.md`, seção 5.4) ficava com só ~0,3 s de folga para a transação do worker e a leitura
+do status. Para ampliar a folga, o orquestrador decidiu:
+- atraso rápido (finais `0001`, `0002` e outro) de **2 a 4 s**: `FAST_DELAY = { minMs: 2000, spanMs: 2000 }`
+  (antes `spanMs: 2500`, 2 a 4,5 s);
+- varredura do worker a cada **100 ms** no modo padrão: `SWEEP_INTERVAL_MS = 100` (antes 200 ms); com o
+  fator, continua `max(20, round(100 × fator))`, nunca abaixo de 20 ms;
+- o lento (finais `0003` e `0004`, 30 a 40 s) não muda.
+
+O pior caso do final `0001` passa a ~4,1 s (4 s de atraso + até 100 ms de varredura) mais a transação,
+~0,9 s abaixo dos 5 s; a faixa continua dentro dos 2 a 5 s do brief. Com o fator `0.05` dos testes: rápido
+100 a 200 ms, lento 1,5 a 2 s, varredura 20 ms (100 × 0,05 = 5 ms, elevado ao mínimo). O contrato não
+muda: ele já pede os prazos do brief (5 s, 30 s, 45 s), não as faixas internas.
+
 ### Assumptions
 
 - Decisões do usuário nesta spec (2026-12-05): worker no processo do app; atraso encurtado só pela
   variável `CATRACA_GATEWAY_DELAY_FACTOR`, definida apenas no comando do gate `test-integration`.
-- Fator nos testes: `0.05` (rápido 100 a 225 ms, lento 1,5 a 2 s, varredura 20 ms): a janela "pendente"
+- Fator nos testes: `0.05` (rápido 100 a 200 ms, lento 1,5 a 2 s, varredura 20 ms): a janela "pendente"
   dura mais que uma requisição de teste, e a suíte não fica lenta. Fator fora de `(0, 1]` faz o app
   falhar ao subir, com mensagem que nomeia a variável.
 - A compra pela vitrine é só de participante. Visitante que envia a compra vai ao login com
@@ -250,11 +266,11 @@ Lotação igual ou maior → aceita. Preço novo vale só para compras feitas de
 
 | Final do cartão | `outcome` | Atraso (fator 1) | Status final |
 |---|---|---|---|
-| `0001` | `approved` | 2000 a 4500 ms | confirmado |
-| `0002` | `declined` | 2000 a 4500 ms | recusado |
+| `0001` | `approved` | 2000 a 4000 ms | confirmado |
+| `0002` | `declined` | 2000 a 4000 ms | recusado |
 | `0003` | `approved` | 30000 a 40000 ms | confirmado |
 | `0004` | `declined` | 30000 a 40000 ms | recusado |
-| outro | `declined` | 2000 a 4500 ms | recusado |
+| outro | `declined` | 2000 a 4000 ms | recusado |
 
 ## 6. Data Model
 
@@ -392,8 +408,9 @@ inteiras. Esperas pelo worker são por consulta repetida com limite de tempo, nu
 | `isValidCardNumber aceita exatamente 16 dígitos` | `4000000000000001`, com espaços nas pontas | `true` |
 | `isValidCardNumber recusa 15, 17, letras, espaços no meio e vazio` | `123`, 15 e 17 dígitos, `4000 0000 0000 0001`, `""` | `false` |
 | `decidePayment segue o final do cartão` | 0001, 0002, 0003, 0004, 0009 | outcome da tabela |
-| `decidePayment sorteia rápido entre 2000 e 4500 ms e lento entre 30000 e 40000 ms` | sorteio 0 e ~1 | 2000/4500 e 30000/40000 |
-| `decidePayment multiplica pelo fator` | fator 0.05 | 100 a 225 e 1500 a 2000 ms |
+| `decidePayment sorteia rápido entre 2000 e 4000 ms e lento entre 30000 e 40000 ms` | sorteio 0 e ~1 | 2000/4000 e 30000/40000 |
+| `decidePayment multiplica pelo fator` | fator 0.05 | 100 a 200 e 1500 a 2000 ms |
+| `sweepIntervalMs é 100 ms no fator 1 e nunca abaixo de 20 ms` | fator 1, sem fator, 0.5, 0.05 | 100, 100, 50, 20 |
 | `availableSeats é lotação menos ocupadas, zero se cancelado, nunca negativo` | 2/1, 2/2, 5/7, cancelado | 1, 0, 0, 0 |
 | `readGatewayDelayFactor usa 1 sem a variável e recusa fora de (0, 1]` | ausente, `0.05`, `0`, `2`, `abc` | 1, 0.05, erro |
 | `compra na vitrine nasce pendente e vai a Meus ingressos com o aviso` | participante, `4000000000000003` | 303 `/meus-ingressos?aviso=compra`; aviso; item com evento, "pendente", código de 8; banco `pending`, `web`, `price_cents` |

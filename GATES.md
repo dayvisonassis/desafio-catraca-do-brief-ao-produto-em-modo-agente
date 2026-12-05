@@ -37,9 +37,9 @@ morta à força, `npm run down` remove os projetos de gates que tenham sobrado.
 
 **Variável de atraso do gateway (F03).** `CATRACA_GATEWAY_DELAY_FACTOR` multiplica os atrasos do
 gateway de pagamento simulado e o intervalo de varredura do worker de pagamentos (mínimo de 20 ms).
-- Sem ela (ou vazia), o fator é 1: os tempos do brief (`0001`/`0002`/outro final em 2 a 4,5 s;
-  `0003`/`0004` em 30 a 40 s; varredura a cada 200 ms).
-- **Só o comando do gate `test-integration` a define**, com `0.05` (rápido 100 a 225 ms, lento 1,5 a
+- Sem ela (ou vazia), o fator é 1: os tempos do brief (`0001`/`0002`/outro final em 2 a 4 s;
+  `0003`/`0004` em 30 a 40 s; varredura a cada 100 ms).
+- **Só o comando do gate `test-integration` a define**, com `0.05` (rápido 100 a 200 ms, lento 1,5 a
   2 s, varredura 20 ms), em `scripts/check.mjs`; os outros gates rodam com ela removida do ambiente,
   e um valor do host não entra no container dos gates.
 - O `npm run up`, o `docker-compose.yml` e nenhum arquivo versionado da stack a definem: a stack do

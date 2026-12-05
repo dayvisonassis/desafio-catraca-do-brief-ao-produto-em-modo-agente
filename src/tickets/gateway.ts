@@ -18,13 +18,13 @@ interface DelayRange {
   spanMs: number;
 }
 
-/** Rápido: 2 a 4,5 s (folga para "confirmado em até 5 s", contando a varredura). */
-export const FAST_DELAY: Readonly<DelayRange> = { minMs: 2000, spanMs: 2500 };
+/** Rápido: 2 a 4 s (folga de ~0,9 s para "confirmado em até 5 s", contando a varredura de 100 ms). */
+export const FAST_DELAY: Readonly<DelayRange> = { minMs: 2000, spanMs: 2000 };
 /** Lento: 30 a 40 s. */
 export const SLOW_DELAY: Readonly<DelayRange> = { minMs: 30_000, spanMs: 10_000 };
 
 /** Intervalo da varredura do worker no modo padrão, e o mínimo com qualquer fator. */
-export const SWEEP_INTERVAL_MS = 200;
+export const SWEEP_INTERVAL_MS = 100;
 export const MIN_SWEEP_INTERVAL_MS = 20;
 
 const TABLE: Readonly<Record<string, { outcome: PaymentOutcome; range: Readonly<DelayRange> }>> = {
@@ -47,7 +47,7 @@ export function decidePayment(cardNumber: string, random: RandomFraction = Math.
   return { outcome, delayMs };
 }
 
-/** Intervalo entre as voltas do worker: 200 ms vezes o fator, nunca abaixo de 20 ms. */
+/** Intervalo entre as voltas do worker: 100 ms vezes o fator, nunca abaixo de 20 ms. */
 export function sweepIntervalMs(factor = 1): number {
   return Math.max(MIN_SWEEP_INTERVAL_MS, Math.round(SWEEP_INTERVAL_MS * factor));
 }
