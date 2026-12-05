@@ -3,6 +3,7 @@ import formbody from '@fastify/formbody';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { organizerAreaGuard } from './auth/guards.ts';
 import { authRoutes } from './auth/routes.ts';
+import { cancellationRoutes } from './cancellation/routes.ts';
 import { SESSION_COOKIE, resolveSession } from './auth/sessions.ts';
 import type { SessionUser } from './auth/types.ts';
 import { checkinRoutes } from './checkin/routes.ts';
@@ -99,6 +100,7 @@ export async function buildApp({
   await app.register(authRoutes);
   await app.register(eventRoutes);
   await app.register(checkinRoutes);
+  await app.register(cancellationRoutes);
   await app.register(showcaseRoutes);
   await app.register(ticketRoutes, { delayFactor: gatewayDelayFactor });
   await app.register(partnerRoutes, { delayFactor: gatewayDelayFactor });

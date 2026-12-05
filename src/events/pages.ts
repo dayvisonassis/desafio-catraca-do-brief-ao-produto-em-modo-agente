@@ -1,4 +1,5 @@
 import type { SessionUser } from '../auth/types.ts';
+import { CANCELLATION_MESSAGES } from '../cancellation/rules.ts';
 import { formatDateTime, toDateTimeLocalValue } from '../lib/datetime.ts';
 import { html, type SafeHtml } from '../lib/html.ts';
 import { formatBRL, formatPriceInput } from '../lib/money.ts';
@@ -11,6 +12,8 @@ export const EVENT_NOTICES = {
   criado: 'Evento criado como rascunho.',
   salvo: 'Alterações salvas.',
   publicado: 'Evento publicado.',
+  /** Texto exato do PRD (F07), sem ponto final. */
+  cancelado: CANCELLATION_MESSAGES.done,
 } as const;
 
 export type EventNotice = keyof typeof EVENT_NOTICES;
@@ -100,7 +103,7 @@ export interface ManagementPageOptions {
   errors?: EventFormErrors;
   /** Aviso de sucesso (depois de um redirecionamento). */
   notice?: string;
-  /** Mensagem de recusa de uma ação (ex.: evento cancelado). */
+  /** Mensagem de recusa de uma ação (ex.: evento cancelado, cancelar o que não está publicado). */
   error?: string;
   /** Seções das features seguintes, nesta ordem: check-in (F05), painel (F06), cancelamento (F07). */
   sections?: SafeHtml[];
