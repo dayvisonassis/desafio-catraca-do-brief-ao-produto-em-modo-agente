@@ -178,6 +178,9 @@ describe('cancelamento × worker de pagamentos (R11)', () => {
     const l1Api = await partnerRequest(ctx.baseUrl, `/api/partner/tickets/${l1.id}`);
     assert.equal(l1Api.status, 200);
     assert.deepEqual(l1Api.json(), { ticketId: l1.id, code: l1.code, eventId: event.id, status: 'cancelled', checkedIn: false });
+    const l2Api = await partnerRequest(ctx.baseUrl, `/api/partner/tickets/${l2.id}`);
+    assert.equal(l2Api.status, 200);
+    assert.deepEqual(l2Api.json(), { ticketId: l2.id, code: l2.code, eventId: event.id, status: 'cancelled', checkedIn: false });
     assert.deepEqual(await loadPanel(event.id), panelOf(0, 0, 0, 0, 'R$ 0,00', 1));
   });
 

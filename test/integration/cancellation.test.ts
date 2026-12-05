@@ -270,6 +270,9 @@ describe('seção Cancelamento e confirmação (CANCEL-01)', () => {
     assert.doesNotMatch(page.text, NO_DIALOG);
     assert.equal((await eventRow(event.id)).status, 'published');
     assert.equal(await statusOf(sold.code), 'confirmed');
+    const showcase = await request(ctx.baseUrl, '/');
+    assert.equal(showcase.status, 200);
+    assert.ok(showcase.text.includes(event.form.nome), 'a vitrine do visitante continua mostrando o evento');
   });
 
   test('Confirmar cancelamento cancela o evento: 303 com aviso, Estado Cancelado e sem edição, publicação nem novo cancelamento (AC-F07-01, AC-F07-03)', async () => {
