@@ -1,0 +1,29 @@
+XF-07 / api-purchase-xf07 — navegador real (playwright-cli 0.1.13, sessão "f04eval", Chrome headless), como P.
+
+Preparo (antes de t0):
+- A cria e publica "Avaliacao F04 XF07 14786" (evt_ohermqui2guheqen), lotação 2, preço 100,00.
+- Navegador: /entrar -> e-mail participante@catraca.local, senha catraca123, "Entrar" -> URL http://localhost:3104/ (Vitrine).
+- Navegador: /eventos/evt_ohermqui2guheqen mostrava "Vagas disponíveis: 2", campo "Número do cartão" e botão "Comprar ingresso".
+- Preenche 4000000000000001 e clica "Comprar ingresso" -> /meus-ingressos?aviso=compra,
+  "Compra registrada. Aguardando o pagamento.", item "Avaliacao F04 XF07 14786 05/01/2027 21:00 pendente Código: DWAB33SK Valor pago: R$ 100,00".
+  (1 vaga ocupada pela vitrine)
+
+Lado da API (script do avaliador, ver 14-xf07-xf08-api.txt): t0 = 2026-12-05T21:06:56.222Z
+  (resposta 202 pending da compra t2@example.com 4000000000000004, $T2 = tkt_7tatw6q7lizmpzhe);
+  listagem availableSeats 0 em t0+0,00 s; t3@example.com 4000000000000001 -> 409 {"error":"sold_out"} em t0+0,02 s.
+
+Leituras do navegador (relógio UTC do host):
+- 21:07:02.631 (t0 + 6,4 s) goto http://localhost:3104/ ; texto do item da vitrine com o link /eventos/evt_ohermqui2guheqen:
+  "Avaliacao F04 XF07 14786\n05/01/2027 21:00\nTeatro Avalia%E7%E3o\nR$ 100,00\nIngressos esgotados"
+  captura: 14-xf07-vitrine.png (só a área visível; o item fica abaixo da dobra — o texto acima é a leitura do DOM)
+- 21:07:05.642 (t0 + 9,4 s) goto http://localhost:3104/eventos/evt_ohermqui2guheqen ; innerText de <main>:
+  "Avaliacao F04 XF07 14786\nData e hora de início\n05/01/2027 21:00\nLocal\nTeatro Avalia%E7%E3o\nPreço\nR$ 100,00\n\nVagas disponíveis: 0\n\nIngressos\n\nIngressos esgotados"
+  existe form[action*=comprar]? -> "false"  (sem formulário de compra; "Ingressos esgotados" no lugar)
+  captura: 14-xf07-pagina-evento.png
+- 21:07:10.544 (t0 + 14,3 s) fim das leituras do navegador; a consulta de $T2 em t0+14,33 s ainda "pending".
+
+Todas as leituras antes de t0 + 30 s, com $T2 "pending" (ver 14-xf07-xf08-api.txt).
+
+Nota: "Teatro Avalia%E7%E3o" é artefato do cliente do avaliador (o curl do Git Bash mandou o local em
+Latin-1 no formulário de criação), não do produto; os nomes dos eventos desta avaliação foram escritos
+sem acento a partir daí.

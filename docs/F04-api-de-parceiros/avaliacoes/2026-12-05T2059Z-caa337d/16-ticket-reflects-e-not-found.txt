@@ -1,0 +1,12 @@
+ingresso da API tkt_awph7omrvtka5zaf (cartão 4000000000000001): {"ticketId":"tkt_awph7omrvtka5zaf","code":"XZPER2QW","eventId":"evt_hkxobdoiw4chtghm","status":"confirmed","checkedIn":false} 200 
+psql update tickets set status = 'refunded', checked_in = true where id = 'tkt_awph7omrvtka5zaf' -> UPDATE 1
+consulta: {"ticketId":"tkt_awph7omrvtka5zaf","code":"XZPER2QW","eventId":"evt_hkxobdoiw4chtghm","status":"refunded","checkedIn":true} 200 
+psql update tickets set status = 'cancelled', checked_in = false where id = 'tkt_awph7omrvtka5zaf' -> UPDATE 1
+consulta: {"ticketId":"tkt_awph7omrvtka5zaf","code":"XZPER2QW","eventId":"evt_hkxobdoiw4chtghm","status":"cancelled","checkedIn":false} 200 
+evento: evt_bluritqy4y3rjbzh; publicar: 303 http://localhost:3104/organizador/eventos/evt_bluritqy4y3rjbzh?aviso=publicado
+buy recusa@example.com 4000000000000002 -> {"ticketId":"tkt_jafq2vbkozp7tjxl","code":"LXAC5ENN","status":"pending"} 202 0.011228  [21:05:26.613]
+consulta logo depois: {"ticketId":"tkt_jafq2vbkozp7tjxl","code":"LXAC5ENN","eventId":"evt_bluritqy4y3rjbzh","status":"pending","checkedIn":false} 200 
+consulta passados 5 s [21:05:31.990]: {"ticketId":"tkt_jafq2vbkozp7tjxl","code":"LXAC5ENN","eventId":"evt_bluritqy4y3rjbzh","status":"declined","checkedIn":false} 200 
+--- api-ticket-not-found
+GET /api/partner/tickets/tkt_aaaaaaaaaaaaaaaa -> HTTP/1.1 404 Not Found | content-type: application/json; charset=utf-8 | {"error":"ticket_not_found"}
+GET /api/partner/tickets/qualquer -> HTTP/1.1 404 Not Found | content-type: application/json; charset=utf-8 | {"error":"ticket_not_found"}

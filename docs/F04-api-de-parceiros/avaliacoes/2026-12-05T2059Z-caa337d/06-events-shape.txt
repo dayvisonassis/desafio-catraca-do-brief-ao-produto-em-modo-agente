@@ -1,0 +1,9 @@
+nome=Avaliacao F04 Shape 9384 EV=evt_dafa2y3srpujtpjm inicio=2027-01-05T21:00 lotacao=2 preco=100,00
+publicar: 303 http://localhost:3104/organizador/eventos/evt_dafa2y3srpujtpjm?aviso=publicado
+$ curl -s -i -H "X-Api-Key: $KEY" "$API/api/partner/events"
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+primeiro caractere do corpo: [
+keys (linhas distintas, com contagem):
+     11 availableSeats,id,name,priceCents,startsAt
+objeto do evento: {"id":"evt_dafa2y3srpujtpjm","name":"Avaliacao F04 Shape 9384","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":2}

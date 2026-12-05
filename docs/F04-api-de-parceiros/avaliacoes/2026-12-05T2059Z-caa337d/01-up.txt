@@ -1,0 +1,38 @@
+Primeira subida da stack desta avaliação (a stack da worktree estava parada; porta 3104 respondia 000).
+
+PS> Set-Location '<worktree catraca-F04>'; $env:CATRACA_PORT='3104'; Remove-Item Env:CATRACA_GATEWAY_DELAY_FACTOR; npm run up
+(últimas 30 linhas)
+ Network catraca-f04_default Created
+ Container catraca-f04-db-1 Creating
+ Container catraca-f04-db-1 Created
+ Container catraca-f04-app-1 Creating
+ Container catraca-f04-app-1 Created
+ Container catraca-f04-db-1 Starting
+ Container catraca-f04-db-1 Started
+ Container catraca-f04-db-1 Waiting
+ Container catraca-f04-db-1 Healthy
+ Container catraca-f04-app-1 Starting
+ Container catraca-f04-app-1 Started
+ Container catraca-f04-app-1 Waiting
+ Container catraca-f04-db-1 Waiting
+ Container catraca-f04-db-1 Healthy
+ Container catraca-f04-app-1 Healthy
+
+Catraca no ar.
+  $WEB  http://localhost:3104
+  $API  http://localhost:3104
+
+Contas da seed (senha catraca123):
+  Organizador A  organizador.a@catraca.local
+  Organizador B  organizador.b@catraca.local
+  Participante   participante@catraca.local
+
+Chave de parceiro (X-Api-Key): catraca-parceiro-local
+
+Para derrubar: npm run down
+
+EXIT=0
+
+Login das contas da seed por curl (POST /entrar, email + senha=catraca123):
+  A (organizador.a@catraca.local) -> 303
+  P (participante@catraca.local)  -> 303

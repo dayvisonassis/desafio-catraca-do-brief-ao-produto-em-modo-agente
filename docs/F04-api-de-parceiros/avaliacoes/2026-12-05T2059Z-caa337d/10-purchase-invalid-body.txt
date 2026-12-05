@@ -1,0 +1,16 @@
+evento: evt_n62vpujpjpsurgki (publicado, lotacao 10); publicar: 303 http://localhost:3104/organizador/eventos/evt_n62vpujpjpsurgki?aviso=publicado
+tickets antes: 0
+json {"cardNumber":"4000000000000001"} | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+json {"buyerEmail":"ana@example.com"} | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+json {"buyerEmail":"ana","cardNumber":"4000000000000001"} | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+json {"buyerEmail":"ana@example.com","cardNumber":"123"} | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+json {"buyerEmail":"ana@example.com","cardNumber":4000000000000001} | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+json {"buyerEmail":null,"cardNumber":"4000000000000001"} | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+json {} | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+json [] | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+json {"buyerEmail": | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+json sem corpo (Content-Type: application/json, sem -d) | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+sem corpo e sem Content-Type | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+form-urlencoded buyerEmail=ana%40example.com&cardNumber=4000000000000001 | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+tickets depois: 0
+evento inexistente evt_aaaaaaaaaaaaaaaa + cardNumber 123 | HTTP/1.1 422 Unprocessable Entity | {"error":"invalid_request"}
