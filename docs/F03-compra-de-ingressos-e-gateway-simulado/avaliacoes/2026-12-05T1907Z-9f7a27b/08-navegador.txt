@@ -1,0 +1,74 @@
+Navegador real: playwright-cli 0.1.13 (Chrome headless). Sessões: part (P = participante@catraca.local),
+org (A = organizador.a@catraca.local), vis (visitante, sem cookies), nova (conta criada em /cadastro), q (outra conta).
+Eventos criados por A para os fluxos de interface (curl, POST /organizador/eventos + /publicar):
+  Compra    evt_cppociyvvwil5u7k  AV1907 UI Compra 1614     lotação 2, R$ 100,00
+  Vagas     evt_ncsfmnkyxdshdrmt  AV1907 UI Vagas 1614      lotação 2, R$ 100,00
+  Esgota    evt_exvxwq5ltbxai2gi  AV1907 UI Esgota 1614     lotação 1, R$ 100,00
+  Visitante evt_qhcrar3gngfog7jj  AV1907 UI Visitante 1614  lotação 2, R$ 100,00
+  Lotacao   evt_zjmjeznamdcymgn7  AV1907 UI Lotacao 1614    lotação 2, R$ 100,00
+  XF02      evt_3ygnpgy7urax6xdq  AV1907 UI XF02 1614       lotação 5, R$ 100,00
+
+=== purchase-pending (sessão part)
+login em /entrar como P → http://localhost:3000/ ("Vitrine — Catraca")
+goto /eventos/evt_cppociyvvwil5u7k → título "AV1907 UI Compra 1614 — Catraca"; main.innerText:
+  "AV1907 UI Compra 1614\nData e hora de início\n25/02/2027 20:00\nLocal\nSala AV\nPreço\nR$ 100,00\n\nVagas disponíveis: 2\n\nIngressos\nNúmero do cartão\nComprar ingresso"   [ui-01]
+fill input[name=cartao] "4000000000000001"; click "Comprar ingresso" → http://localhost:3000/meus-ingressos?aviso=compra ("Meus ingressos — Catraca")
+  main.innerText (início): "Meus ingressos\n\nCompra registrada. Aguardando o pagamento.\n\nAV1907 UI Compra 1614 25/02/2027 20:00 pendente Código: MF2EDPTD Valor pago: R$ 100,00\n…"   [ui-02]
+
+=== seats-occupancy (sessão part, evento Vagas)
+1ª tentativa (um comando playwright-cli por passo, ~1 s cada): compra 0002 → "pendente" CÓDIGO 9TQQFFU9; a página pública só
+  carregou 2,9 s depois da compra e já mostrava "Vagas disponíveis: 2" (o gateway já tinha recusado); 5 s depois: "recusado".
+  Leitura tardia demais para o "logo depois" — refeita num único script (abaixo).
+2ª tentativa (playwright-cli run-code, um script):
+  before: "Vagas disponíveis: 2"
+  compra 4000000000000002 → /meus-ingressos: "AV1907 UI Vagas 1614 25/02/2027 20:00 pendente Código: CKA26UJ5 Valor pago: R$ 100,00"
+  página pública 53 ms depois da compra: "Vagas disponíveis: 1"   [ui-03]
+  "Meus ingressos" 5063 ms depois: "AV1907 UI Vagas 1614 25/02/2027 20:00 recusado Código: CKA26UJ5 Valor pago: R$ 100,00"   [ui-04]
+  página pública 5174 ms depois: "Vagas disponíveis: 2"   [ui-05]
+
+=== purchase-sold-out (sessão part, evento Esgota, lotação 1; playwright-cli run-code com duas abas)
+aba 1 (antes): "…Vagas disponíveis: 1\n\nIngressos\nNúmero do cartão\nComprar ingresso"   [ui-06]
+aba 2: compra 4000000000000001 → http://localhost:3000/meus-ingressos?aviso=compra | "AV1907 UI Esgota 1614 25/02/2027 20:00 pendente Código: TYZQKDBQ Valor pago: R$ 100,00"
+aba 2, vitrine "/": item "AV1907 UI Esgota 1614\n25/02/2027 20:00\nSala AV\nR$ 100,00\nIngressos esgotados"   [ui-07]
+aba 2, página pública recarregada: "…Vagas disponíveis: 0\n\nIngressos\n\nIngressos esgotados"; formulários de compra: 0   [ui-08]
+aba 1 (carregada antes, ainda com 1 formulário de compra): cartão 4000000000000001 → "Comprar ingresso" → resposta HTTP 409
+  em http://localhost:3000/eventos/evt_exvxwq5ltbxai2gi/comprar; main: "…Vagas disponíveis: 0\n\nIngressos\n\nIngressos esgotados"; formulários de compra: 0   [ui-09]
+sessão vis (cookie-list → "No cookies found"): /eventos/evt_exvxwq5ltbxai2gi → "…Vagas disponíveis: 0\n\nIngressos\n\nIngressos esgotados"; formulários de compra ou de login: 0   [ui-10]
+$ psql "select count(*) from tickets where event_id = 'evt_exvxwq5ltbxai2gi'" → 1
+
+=== purchase-visitor-login (sessão vis, evento Visitante)
+página pública: "…Vagas disponíveis: 2\n\nIngressos\nEntrar para comprar"   [ui-11]
+click "Entrar para comprar" → http://localhost:3000/entrar?next=%2Feventos%2Fevt_qhcrar3gngfog7jj ("Entrar — Catraca")   [ui-12]
+entrar como participante@catraca.local / catraca123 → http://localhost:3000/eventos/evt_qhcrar3gngfog7jj; campo "Número do cartão": 1; botão "Comprar ingresso": 1   [ui-13]
+(cookies da sessão vis limpos depois)
+
+=== purchase-organizer (sessão org)
+login como A → http://localhost:3000/organizador
+/eventos/evt_cppociyvvwil5u7k: "…Vagas disponíveis: 1\n\nIngressos\n\nCompras são feitas com uma conta de participante."; formulários de compra: 0; input cartao: 0   [ui-14]
+
+=== capacity-below-occupied (sessão org, evento Lotacao com 2 ocupadas: P comprou 0003 e 0001 por curl → 303, 303)
+$ psql "select capacity, price_cents, ocupadas" → 2|10000|2
+gestão /organizador/eventos/evt_zjmjeznamdcymgn7 ("Estado: Publicado"): Lotação 1 → "Salvar alterações" → .../editar; junto do campo:
+  rótulo "Lotação" || <span class="field-error">A lotação não pode ficar menor que as vagas ocupadas (2)</span>   [ui-15]
+$ psql "select capacity from events where id = 'evt_zjmjeznamdcymgn7'" → 2
+Lotação 3 → "Salvar alterações" → ...?aviso=salvo, "Alterações salvas.", campo lotacao = "3"   [ui-16]
+$ psql "select capacity, price_cents …" → 3|10000
+
+=== price-per-purchase (mesmo evento)
+gestão: Preço "100,00" → "150,00" (Lotação 3) → "Salvar alterações" → ?aviso=salvo, "Alterações salvas.", preco = "150,00"   [ui-17]
+$ psql "select capacity, price_cents …" → 3|15000
+sessão part: página pública "…Preço\nR$ 150,00\n\nVagas disponíveis: 1…"; compra 4000000000000001 → Meus ingressos, itens do evento:
+  "AV1907 UI Lotacao 1614 25/02/2027 20:00 pendente Código: YPBQWGQF Valor pago: R$ 150,00"
+  "AV1907 UI Lotacao 1614 25/02/2027 20:00 confirmado Código: UR9TFY7A Valor pago: R$ 100,00"
+  "AV1907 UI Lotacao 1614 25/02/2027 20:00 pendente Código: 7GKAZAU4 Valor pago: R$ 100,00"   [ui-18]
+$ psql "select price_cents, code from tickets where event_id = 'evt_zjmjeznamdcymgn7' order by created_at" → 10000|7GKAZAU4, 10000|UR9TFY7A, 15000|YPBQWGQF
+
+=== mytickets-xf02 (sessão nova)
+/cadastro ("Criar conta — Catraca"): Pessoa XF02 AV1907, av1907-xf02-1796498214293@avaliacao.local → http://localhost:3000/
+compra do evento XF02 com 4000000000000001 → Meus ingressos: "Compra registrada. Aguardando o pagamento.\n\nAV1907 UI XF02 1614 25/02/2027 20:00 pendente Código: 47QKX6LG Valor pago: R$ 100,00"   [ui-19]
+recarregando a cada ~200 ms: 18 recarregamentos, "confirmado" 4349 ms depois da resposta da compra:
+  "AV1907 UI XF02 1614 25/02/2027 20:00 confirmado Código: 47QKX6LG Valor pago: R$ 100,00"   [ui-20]
+$ psql (updated_at − created_at, due_at − created_at, dono) → confirmed|4.267|4.109|av1907-xf02-1796498214293@avaliacao.local
+"Sair" e entrar com outra conta (av1907-q-060952@avaliacao.local) → Meus ingressos só com SR2Y9CYR e K3RW977V; vê o código 47QKX6LG? false; vê "AV1907 UI XF02"? false   [ui-21]
+
+Console do navegador: o único erro foi "Failed to load resource: 404 @ http://localhost:3000/favicon.ico" (sem favicon; nenhum critério).

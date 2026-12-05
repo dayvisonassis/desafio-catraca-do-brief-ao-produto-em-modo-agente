@@ -1,0 +1,35 @@
+=== rodada 1: evento evt_fi5hbybd6pxmsbxj (AV1907 Rajada 1 161318, lotação 5, publicado: published/5)
+$ seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -b p.jar -d cartao=4000000000000001 $WEB/eventos/evt_fi5hbybd6pxmsbxj/comprar | sort | uniq -c
+      5 303
+     25 409
+$ psql "select count(*) from tickets where event_id = 'evt_fi5hbybd6pxmsbxj' and status in ('pending','confirmed')"
+5
+$ psql "select status, count(*) from tickets where event_id = 'evt_fi5hbybd6pxmsbxj' group by status"  (logo depois)
+confirmed|1
+pending|4
+=== rodada 2: evento evt_7t3uui762p255tx2 (AV1907 Rajada 2 161318, lotação 5, publicado: published/5)
+$ seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -b p.jar -d cartao=4000000000000001 $WEB/eventos/evt_7t3uui762p255tx2/comprar | sort | uniq -c
+      5 303
+     25 409
+$ psql "select count(*) from tickets where event_id = 'evt_7t3uui762p255tx2' and status in ('pending','confirmed')"
+5
+$ psql "select status, count(*) from tickets where event_id = 'evt_7t3uui762p255tx2' group by status"  (logo depois)
+pending|5
+=== rodada 3: evento evt_l2krf5vrepof2amg (AV1907 Rajada 3 161318, lotação 5, publicado: published/5)
+$ seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -b p.jar -d cartao=4000000000000001 $WEB/eventos/evt_l2krf5vrepof2amg/comprar | sort | uniq -c
+      5 303
+     25 409
+$ psql "select count(*) from tickets where event_id = 'evt_l2krf5vrepof2amg' and status in ('pending','confirmed')"
+5
+$ psql "select status, count(*) from tickets where event_id = 'evt_l2krf5vrepof2amg' group by status"  (logo depois)
+pending|5
+=== 6 s depois da última rajada
+$ psql "select status, count(*) from tickets where event_id = 'evt_fi5hbybd6pxmsbxj' group by status"
+confirmed|5
+GET /eventos/evt_fi5hbybd6pxmsbxj (sem cookie): <p class="seats">Vagas disponíveis: 0</p> <p class="sold-out">Ingressos esgotados</p> 
+$ psql "select status, count(*) from tickets where event_id = 'evt_7t3uui762p255tx2' group by status"
+confirmed|5
+GET /eventos/evt_7t3uui762p255tx2 (sem cookie): <p class="seats">Vagas disponíveis: 0</p> <p class="sold-out">Ingressos esgotados</p> 
+$ psql "select status, count(*) from tickets where event_id = 'evt_l2krf5vrepof2amg' group by status"
+confirmed|5
+GET /eventos/evt_l2krf5vrepof2amg (sem cookie): <p class="seats">Vagas disponíveis: 0</p> <p class="sold-out">Ingressos esgotados</p> 

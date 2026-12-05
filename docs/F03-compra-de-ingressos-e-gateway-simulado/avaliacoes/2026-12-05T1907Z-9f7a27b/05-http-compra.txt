@@ -1,0 +1,85 @@
+
+=================== Sessões
+POST /entrar (organizador.a@catraca.local) -> 303 http://localhost:3000/organizador
+POST /entrar (participante@catraca.local) -> 303 http://localhost:3000/
+
+=================== purchase-pending
+evento evt_gj6oyajvv72qkwqq (AV1907 Pendente 161216, lotação 2, R$ 100,00, publicado)
+GET /eventos/evt_gj6oyajvv72qkwqq (P) -> 200
+<p class="seats">Vagas disponíveis: 2</p>
+<label>Número do cartão <input name="cartao" inputmode="numeric" autocomplete="cc-number"></label>
+<button type="submit">Comprar ingresso</button>
+POST /eventos/evt_gj6oyajvv72qkwqq/comprar cartao=4000000000000001 (P):
+303 http://localhost:3000/meus-ingressos?aviso=compra time_total=0.012839
+$ psql "select status, channel, price_cents from tickets where code = 'ELQLNJWS'"
+pending|web|10000
+GET /meus-ingressos?aviso=compra (P) -> 200
+<p class="notice">Compra registrada. Aguardando o pagamento.</p>
+<span class="status">pendente</span> Código: <span class="code">ELQLNJWS</span>
+
+=================== purchase-card-invalid
+evento evt_yjfcnbsqd6ieih7i
+$ psql "select count(*) from tickets where event_id = 'evt_yjfcnbsqd6ieih7i'"
+0
+cartao=123 -> 422  time_total=0.007438
+   mensagem: <span class="field-error">O número do cartão precisa ter 16 dígitos</span>
+cartao=400000000000000 -> 422  time_total=0.007378
+   mensagem: <span class="field-error">O número do cartão precisa ter 16 dígitos</span>
+cartao=40000000000000011 -> 422  time_total=0.005831
+   mensagem: <span class="field-error">O número do cartão precisa ter 16 dígitos</span>
+cartao=4000abcd00000001 -> 422  time_total=0.005912
+   mensagem: <span class="field-error">O número do cartão precisa ter 16 dígitos</span>
+$ psql "select count(*) from tickets where event_id = 'evt_yjfcnbsqd6ieih7i'"
+0
+
+=================== purchase-not-available
+rascunho evt_n6py5hf7khvgudrj
+GET /eventos/evt_n6py5hf7khvgudrj (P) -> 404
+<main>
+<h1>Não encontrado</h1>
+<p class="error">Evento não encontrado</p>
+</main>
+formulário de compra: 0
+POST comprar (rascunho) -> 404  time_total=0.020483
+<p class="error">Evento não disponível para compra</p>
+$ psql "select count(*) from tickets where event_id = 'evt_n6py5hf7khvgudrj'"
+0
+A publica: POST /organizador/eventos/evt_n6py5hf7khvgudrj/publicar -> 303 http://localhost:3000/organizador/eventos/evt_n6py5hf7khvgudrj?aviso=publicado
+GET /eventos/evt_n6py5hf7khvgudrj (P) -> 200
+formulário de compra: 1
+POST comprar (publicado) -> 303 http://localhost:3000/meus-ingressos?aviso=compra time_total=0.017005
+$ psql "select count(*) from tickets where event_id = 'evt_n6py5hf7khvgudrj'"
+1
+outro evento publicado evt_i3rbllzzjldyave7
+$ psql "update events set status = 'cancelled' where id = 'evt_i3rbllzzjldyave7' returning status"
+cancelled
+UPDATE 1
+POST comprar (cancelado) -> 404  time_total=0.009229
+<p class="error">Evento não disponível para compra</p>
+$ psql "select count(*) from tickets where event_id = 'evt_i3rbllzzjldyave7'"
+0
+POST comprar (evt_aaaaaaaaaaaaaaaa) -> 404  time_total=0.008094
+<p class="error">Evento não disponível para compra</p>
+
+=================== purchase-organizer
+evento evt_pixwt7lqqxq7obdn
+GET /eventos/evt_pixwt7lqqxq7obdn (A) -> 200
+<p class="seats">Vagas disponíveis: 2</p>
+<section class="purchase" id="compra">
+<p class="purchase-note">Compras são feitas com uma conta de participante.</p>
+POST comprar (A) -> 403  time_total=0.005875
+<p class="error">Acesso restrito a participantes</p>
+$ psql "select count(*) from tickets where event_id = 'evt_pixwt7lqqxq7obdn'"
+0
+
+=================== purchase-visitor-login
+evento evt_ig2p6gqwphb6j6x5
+GET /eventos/evt_ig2p6gqwphb6j6x5 (sem cookie) -> 200
+<p class="seats">Vagas disponíveis: 2</p>
+<form method="get" action="/entrar" class="inline">
+<input type="hidden" name="next" value="/eventos/evt_ig2p6gqwphb6j6x5">
+<button type="submit">Entrar para comprar</button>
+</form>
+POST /eventos/evt_ig2p6gqwphb6j6x5/comprar (sem cookie) -> 303 http://localhost:3000/entrar?next=%2Feventos%2Fevt_ig2p6gqwphb6j6x5
+$ psql "select count(*) from tickets where event_id = 'evt_ig2p6gqwphb6j6x5'"
+0

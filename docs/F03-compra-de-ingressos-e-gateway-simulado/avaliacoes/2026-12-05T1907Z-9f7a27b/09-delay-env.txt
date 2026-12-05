@@ -1,0 +1,32 @@
+﻿$ docker compose config | Select-String CATRACA_GATEWAY_DELAY_FACTOR
+linhas encontradas: 0 (config com 55 linhas, EXIT=0)
+$ docker compose config | Select-String -Pattern "environment:" -Context 0,6
+
+>     environment:
+        DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+        PORT: "3000"
+      networks:
+        default: null
+      build:
+        context: 
+C:\angular\MBA\desafio-catraca-do-brief-ao-produto-em-modo-agente\desafio-catraca-do-brief-ao-produto-em-modo-agente
+>     environment:
+        POSTGRES_DB: catraca
+        POSTGRES_PASSWORD: catraca
+        POSTGRES_USER: catraca
+      image: postgres:16-alpine
+      networks:
+        default: null
+
+
+
+$ docker compose exec -T app printenv CATRACA_GATEWAY_DELAY_FACTOR
+saída: [] EXIT=1
+$ git grep -n CATRACA_GATEWAY_DELAY_FACTOR -- docker-compose.yml docker-compose.gates.yml Dockerfile scripts package.json GATES.md
+GATES.md:36:| 4 | `test-integration` | `CATRACA_GATEWAY_DELAY_FACTOR=0.05 node --test --test-reporter=spec --test-concurrency=1 <test/integration/**/*.test.ts>` | Teste de integração falhando (o de concorrência da R07 incluído), ou suíte vazia |
+GATES.md:38:**Variável de atraso do gateway (F03).** `CATRACA_GATEWAY_DELAY_FACTOR` multiplica os atrasos do
+GATES.md:96:  (definida pelo compose dos gates) e `CATRACA_GATEWAY_DELAY_FACTOR=0.05` (definida pelo comando do
+GATES.md:127:  `CATRACA_GATEWAY_DELAY_FACTOR=0.05` (ver "Gates") e esperam o worker por consulta repetida com
+scripts/check.mjs:7:// CATRACA_GATEWAY_DELAY_FACTOR (F03) encurta os atrasos do gateway simulado e a varredura do worker
+scripts/check.mjs:14:const GATEWAY_DELAY_FACTOR_VAR = 'CATRACA_GATEWAY_DELAY_FACTOR';
+

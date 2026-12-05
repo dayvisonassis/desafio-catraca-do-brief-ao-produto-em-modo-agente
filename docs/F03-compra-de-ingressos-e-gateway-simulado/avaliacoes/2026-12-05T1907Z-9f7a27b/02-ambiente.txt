@@ -1,0 +1,69 @@
+﻿docker --version -> Docker version 29.9.3, build 5457199
+docker compose version -> Docker Compose version v5.7.0
+node --version (PowerShell) -> v22.15.0
+git --version -> git version 2.56.1.windows.2
+playwright-cli --version -> 0.1.13
+git rev-parse HEAD -> 9f7a27ba82594c86bc89a65be9ede11e13d6f465; branch main; git status --porcelain no início: (vazio)
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select * from schema_migrations order by 1"
+001_accounts.sql|2026-12-05 00:47:09.971867+00
+002_events.sql|2026-12-05 17:33:21.819894+00
+003_tickets.sql|2026-12-05 19:00:38.953358+00
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "\d tickets"  (colunas)
+Table "public.tickets"
+   Column    |           Type           | Collation | Nullable |           Default            
+-------------+--------------------------+-----------+----------+------------------------------
+ id          | text                     |           | not null | 
+ code        | character(8)             |           | not null | 
+ event_id    | text                     |           | not null | 
+ user_id     | text                     |           |          | 
+ buyer_email | character varying(254)   |           | not null | 
+ channel     | character varying(10)    |           | not null | 
+ status      | character varying(20)    |           | not null | 'pending'::character varying
+ price_cents | integer                  |           | not null | 
+ checked_in  | boolean                  |           | not null | false
+ created_at  | timestamp with time zone |           | not null | now()
+ updated_at  | timestamp with time zone |           | not null | now()
+Indexes:
+    "tickets_pkey" PRIMARY KEY, btree (id)
+    "ix_tickets_event_status" btree (event_id, status)
+    "ix_tickets_user_created_at" btree (user_id, created_at DESC) WHERE user_id IS NOT NULL
+    "ux_tickets_code" UNIQUE, btree (code)
+Check constraints:
+    "ck_tickets_channel" CHECK (channel::text = ANY (ARRAY['web'::character varying, 'api'::character varying]::text[]))
+    "ck_tickets_channel_user" CHECK ((channel::text = 'web'::text) = (user_id IS NOT NULL))
+    "ck_tickets_code" CHECK (code ~ '^[A-HJ-NP-Z2-9]{8}$'::text)
+    "ck_tickets_price_cents" CHECK (price_cents > 0)
+    "ck_tickets_status" CHECK (status::text = ANY (ARRAY['pending'::character varying, 'confirmed'::character varying, 'declined'::character varying, 'cancelled'::character varying, 'refunded'::character varying]::text[]))
+Foreign-key constraints:
+    "fk_tickets_event" FOREIGN KEY (event_id) REFERENCES events(id)
+    "fk_tickets_user" FOREIGN KEY (user_id) REFERENCES users(id)
+Referenced by:
+    TABLE "payments" CONSTRAINT "fk_payments_ticket" FOREIGN KEY (ticket_id) REFERENCES tickets(id)
+Table "public.payments"
+    Column    |           Type           | Collation | Nullable | Default 
+--------------+--------------------------+-----------+----------+---------
+ id           | text                     |           | not null | 
+ ticket_id    | text                     |           | not null | 
+ card_last4   | character(4)             |           | not null | 
+ outcome      | character varying(10)    |           | not null | 
+ due_at       | timestamp with time zone |           | not null | 
+ processed_at | timestamp with time zone |           |          | 
+ created_at   | timestamp with time zone |           | not null | now()
+Indexes:
+    "payments_pkey" PRIMARY KEY, btree (id)
+    "ix_payments_due" btree (due_at) WHERE processed_at IS NULL
+    "ux_payments_ticket_id" UNIQUE, btree (ticket_id)
+Check constraints:
+    "ck_payments_card_last4" CHECK (card_last4 ~ '^[0-9]{4}$'::text)
+    "ck_payments_outcome" CHECK (outcome::text = ANY (ARRAY['approved'::character varying, 'declined'::character varying]::text[]))
+Foreign-key constraints:
+    "fk_payments_ticket" FOREIGN KEY (ticket_id) REFERENCES tickets(id)
+GET /healthz -> {"status":"ok"} 200
+POST /entrar organizador.a@catraca.local / catraca123 -> 303 http://localhost:3000/organizador
+POST /entrar organizador.b@catraca.local / catraca123 -> 303 http://localhost:3000/organizador
+POST /entrar participante@catraca.local / catraca123 -> 303 http://localhost:3000/
+$ docker compose exec -T app printenv CATRACA_GATEWAY_DELAY_FACTOR
+[] EXIT=1
+
+$ sha256sum dos arquivos de src/ dentro do container app (depois do último npm run up) × git ls-files src do commit avaliado
+idênticos: 44 arquivos (ex.: 0b0a245c8ebc20ce7aa908f398485a39a649a92bb14ecfe31d5f7809b55e3104  src/tickets/purchase.ts)

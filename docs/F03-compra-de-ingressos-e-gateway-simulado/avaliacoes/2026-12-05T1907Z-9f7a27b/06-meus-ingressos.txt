@@ -1,0 +1,30 @@
+P = participante@catraca.local; Q = av1907-q-060952@avaliacao.local (POST /cadastro → 303)
+E1 evt_z7fwac4y5uh3qotl "AV1907 Lista1 060952" 01/03/2027 19:00 R$ 80,00; E2 evt_kvesqlxijjkjt5s6 "AV1907 Lista2 060952" 15/03/2027 21:30 R$ 120,50
+P compra AV1907 Lista1 060952 com 4000000000000001 → 303 /meus-ingressos?aviso=compra; código 8VFUGTQF
+Q compra AV1907 Lista1 060952 com 4000000000000002 → 303 /meus-ingressos?aviso=compra; código K3RW977V
+P compra AV1907 Lista2 060952 com 4000000000000003 → 303 /meus-ingressos?aviso=compra; código 54X9WP45
+Q compra AV1907 Lista2 060952 com 4000000000000001 → 303 /meus-ingressos?aviso=compra; código SR2Y9CYR
+
+GET /meus-ingressos (P) → 200; 48 itens
+  AV1907 Lista2 060952 | 15/03/2027 21:30 | pendente | Código: 54X9WP45 | Valor pago: R$ 120,50
+  AV1907 Lista1 060952 | 01/03/2027 19:00 | confirmado | Código: 8VFUGTQF | Valor pago: R$ 80,00
+  AV1907 Rascunho 161216 | 10/02/2027 20:00 | confirmado | Código: UESPUCX3 | Valor pago: R$ 100,00
+  AV1907 Pendente 161216 | 10/02/2027 20:00 | confirmado | Código: ELQLNJWS | Valor pago: R$ 100,00
+  códigos de P desta rodada, do mais recente: 54X9WP45, 8VFUGTQF; primeiros da página: 54X9WP45, 8VFUGTQF
+  algum código de Q na página de P? false
+  todos os códigos com 8 caracteres de ABCDEFGHJKLMNPQRSTUVWXYZ23456789? true (48)
+  rótulos distintos na página: pendente, confirmado, recusado, cancelado
+  "Valor pago" em todos no formato R$ n,nn? true
+  ordem da página = created_at desc no banco? true
+
+GET /meus-ingressos (Q) → 200; 2 itens
+  AV1907 Lista2 060952 | 15/03/2027 21:30 | confirmado | Código: SR2Y9CYR | Valor pago: R$ 120,50
+  AV1907 Lista1 060952 | 01/03/2027 19:00 | recusado | Código: K3RW977V | Valor pago: R$ 80,00
+  códigos de Q desta rodada, do mais recente: SR2Y9CYR, K3RW977V; primeiros da página: SR2Y9CYR, K3RW977V
+  algum código de P na página de Q? false
+  todos os códigos com 8 caracteres de ABCDEFGHJKLMNPQRSTUVWXYZ23456789? true (2)
+  rótulos distintos na página: confirmado, recusado
+  "Valor pago" em todos no formato R$ n,nn? true
+  ordem da página = created_at desc no banco? true
+
+$ psql "select count(*) = count(distinct code) from tickets" → t (64 ingressos)

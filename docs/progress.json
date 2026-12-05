@@ -21,12 +21,12 @@
     },
     "F03": {
       "name": "Compra de ingressos e gateway simulado",
-      "state": "PENDING_EVALUATION",
-      "status": "aguardando avaliação",
+      "state": "CLEAN",
+      "status": "concluída",
       "attempt": 0,
-      "lastEvaluationReport": null,
-      "lastEvaluatedCommit": null,
-      "updatedAt": "2026-12-05T19:06:33Z"
+      "lastEvaluationReport": "docs/F03-compra-de-ingressos-e-gateway-simulado/avaliacoes/2026-12-05T1907Z-9f7a27b.md",
+      "lastEvaluatedCommit": "9f7a27ba82594c86bc89a65be9ede11e13d6f465",
+      "updatedAt": "2026-12-05T19:24:00Z"
     },
     "F04": {
       "name": "API de parceiros",

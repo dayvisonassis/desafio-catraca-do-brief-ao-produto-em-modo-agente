@@ -1,0 +1,67 @@
+eventos: {"ETr":{"id":"evt_ei74iishcoupokyo","name":"AV1907 Transicoes ddbd10"},"ET":{"id":"evt_ji7uph5vxmhxhyso","name":"AV1907 Tempos ddbd10"},"EI":{"id":"evt_r5mwowd2bptdxx6e","name":"AV1907 Independente ddbd10"},"EP":{"id":"evt_vgrp67q34tfp2evu","name":"AV1907 SoPendente ddbd10"},"ES":{"id":"evt_ze7knytpsqgyxxtr","name":"AV1907 Vagas ddbd10"}}
+[0.028s] compra transicoes-0001 final 0001 → 303 /meus-ingressos?aviso=compra em 27 ms; Meus ingressos logo depois: "pendente" código UPYUPTAN
+[0.045s] compra transicoes-0002 final 0002 → 303 /meus-ingressos?aviso=compra em 10 ms; Meus ingressos logo depois: "pendente" código 78YMJLVH
+[0.061s] compra transicoes-0009 final 0009 → 303 /meus-ingressos?aviso=compra em 10 ms; Meus ingressos logo depois: "pendente" código MFDTTZZF
+[0.080s] compra transicoes-0003 final 0003 → 303 /meus-ingressos?aviso=compra em 12 ms; Meus ingressos logo depois: "pendente" código 2SUSFEJ5
+[0.099s] compra transicoes-0004 final 0004 → 303 /meus-ingressos?aviso=compra em 11 ms; Meus ingressos logo depois: "pendente" código 5BATDDQ7
+[0.116s] compra lento-0003 final 0003 → 303 /meus-ingressos?aviso=compra em 10 ms; Meus ingressos logo depois: "pendente" código 2L9MEUCY
+[0.135s] compra lento-0004 final 0004 → 303 /meus-ingressos?aviso=compra em 11 ms; Meus ingressos logo depois: "pendente" código 2ZQFQZXV
+[0.150s] compra indep-0003 final 0003 → 303 /meus-ingressos?aviso=compra em 9 ms; Meus ingressos logo depois: "pendente" código UAJGRUVU
+[0.170s] compra indep-0001 final 0001 → 303 /meus-ingressos?aviso=compra em 13 ms; Meus ingressos logo depois: "pendente" código FDYWU2Y2
+[0.188s] compra sopendente-0003 final 0003 → 303 /meus-ingressos?aviso=compra em 10 ms; Meus ingressos logo depois: "pendente" código 5UENPCX2
+[0.205s] compra vagas-0002 final 0002 → 303 /meus-ingressos?aviso=compra em 9 ms; Meus ingressos logo depois: "pendente" código PD265LCC
+[0.218s] página pública de AV1907 Vagas ddbd10 13 ms depois da compra 0002: 200 <p class="seats">Vagas disponíveis: 1</p>
+[1.904s] (1.7 s depois da compra) psql update tickets set status = 'cancelled' where code = '5UENPCX2' → cancelled|t
+UPDATE 1
+[1.915s] compra rapido1-0001 final 0001 → 303 /meus-ingressos?aviso=compra em 11 ms; Meus ingressos logo depois: "pendente" código N8CU8LP8
+[1.932s] compra rapido1-0002 final 0002 → 303 /meus-ingressos?aviso=compra em 9 ms; Meus ingressos logo depois: "pendente" código LASYR8SZ
+[1.948s] compra rapido1-0009 final 0009 → 303 /meus-ingressos?aviso=compra em 9 ms; Meus ingressos logo depois: "pendente" código 34BMKGBM
+[5.214s] 5.01 s depois da compra 0002: Meus ingressos "recusado"; página pública 200 <p class="seats">Vagas disponíveis: 2</p>
+[11.238s] compra rapido2-0001 final 0001 → 303 /meus-ingressos?aviso=compra em 9 ms; Meus ingressos logo depois: "pendente" código 3GAKQCA8
+[11.255s] compra rapido2-0002 final 0002 → 303 /meus-ingressos?aviso=compra em 11 ms; Meus ingressos logo depois: "pendente" código LFHF5GV5
+[11.269s] compra rapido2-0009 final 0009 → 303 /meus-ingressos?aviso=compra em 8 ms; Meus ingressos logo depois: "pendente" código QX7GFZG2
+[17.286s] compra rapido3-0001 final 0001 → 303 /meus-ingressos?aviso=compra em 8 ms; Meus ingressos logo depois: "pendente" código NXLTTJK4
+[17.299s] compra rapido3-0002 final 0002 → 303 /meus-ingressos?aviso=compra em 8 ms; Meus ingressos logo depois: "pendente" código GGFSZ52R
+[17.311s] compra rapido3-0009 final 0009 → 303 /meus-ingressos?aviso=compra em 7 ms; Meus ingressos logo depois: "pendente" código XNZ4BVU9
+{"label":"transicoes-0001","code":"UPYUPTAN","respMs":27,"firstStatus":"pendente","lastPendingS":2.116,"firstNonPendingS":2.233,"firstNonPending":"confirmado","at1_5s":"1.57s:pendente","at29s":"29.00s:confirmado","finalUi":"confirmado","db":"confirmed|2.218|2.028|t|web|10000","readings":404}
+{"label":"transicoes-0002","code":"78YMJLVH","respMs":10,"firstStatus":"pendente","lastPendingS":4.004,"firstNonPendingS":4.115,"firstNonPending":"recusado","at1_5s":"1.55s:pendente","at29s":"29.10s:recusado","finalUi":"recusado","db":"declined|4.028|3.831|t|web|10000","readings":404}
+{"label":"transicoes-0009","code":"MFDTTZZF","respMs":10,"firstStatus":"pendente","lastPendingS":3.771,"firstNonPendingS":3.879,"firstNonPending":"recusado","at1_5s":"1.54s:pendente","at29s":"29.08s:recusado","finalUi":"recusado","db":"declined|3.805|3.664|t|web|10000","readings":404}
+{"label":"transicoes-0003","code":"2SUSFEJ5","respMs":12,"firstStatus":"pendente","lastPendingS":37.756,"firstNonPendingS":37.866,"firstNonPending":"confirmado","at1_5s":"1.52s:pendente","at29s":"29.07s:pendente","finalUi":"confirmado","db":"confirmed|37.867|37.746|t|web|10000","readings":404}
+{"label":"transicoes-0004","code":"5BATDDQ7","respMs":11,"firstStatus":"pendente","lastPendingS":36.596,"firstNonPendingS":36.702,"firstNonPending":"recusado","at1_5s":"1.61s:pendente","at29s":"29.05s:pendente","finalUi":"recusado","db":"declined|36.636|36.501|t|web|10000","readings":404}
+{"label":"lento-0003","code":"2L9MEUCY","respMs":10,"firstStatus":"pendente","lastPendingS":38.382,"firstNonPendingS":38.502,"firstNonPending":"confirmado","at1_5s":"1.59s:pendente","at29s":"29.03s:pendente","finalUi":"confirmado","db":"confirmed|38.436|38.404|t|web|10000","readings":404}
+{"label":"lento-0004","code":"2ZQFQZXV","respMs":11,"firstStatus":"pendente","lastPendingS":31.962,"firstNonPendingS":32.082,"firstNonPending":"recusado","at1_5s":"1.58s:pendente","at29s":"29.01s:pendente","finalUi":"recusado","db":"declined|31.965|31.911|t|web|10000","readings":403}
+{"label":"indep-0003","code":"UAJGRUVU","respMs":9,"firstStatus":"pendente","lastPendingS":30.501,"firstNonPendingS":30.622,"firstNonPending":"confirmado","at1_5s":"1.56s:pendente","at29s":"29.12s:pendente","finalUi":"confirmado","db":"confirmed|30.536|30.431|t|web|10000","readings":403}
+{"label":"indep-0001","code":"FDYWU2Y2","respMs":13,"firstStatus":"pendente","lastPendingS":2.879,"firstNonPendingS":2.994,"firstNonPending":"confirmado","at1_5s":"1.54s:pendente","at29s":"29.10s:confirmado","finalUi":"confirmado","db":"confirmed|2.890|2.774|t|web|10000","readings":403}
+{"label":"sopendente-0003","code":"5UENPCX2","respMs":10,"firstStatus":"pendente","lastPendingS":1.523,"firstNonPendingS":1.723,"firstNonPending":"cancelado","at1_5s":"1.52s:pendente","at29s":"29.08s:cancelado","finalUi":"cancelado","db":"cancelled|0.000|38.469|t|web|10000","readings":403}
+{"label":"vagas-0002","code":"PD265LCC","respMs":9,"firstStatus":"pendente","lastPendingS":2.41,"firstNonPendingS":2.526,"firstNonPending":"recusado","at1_5s":"1.51s:pendente","at29s":"29.06s:recusado","finalUi":"recusado","db":"declined|2.446|2.373|t|web|10000","readings":403}
+{"label":"rapido1-0001","code":"N8CU8LP8","respMs":11,"firstStatus":"pendente","lastPendingS":2.697,"firstNonPendingS":2.818,"firstNonPending":"confirmado","at1_5s":"1.58s:pendente","at29s":"29.08s:confirmado","finalUi":"confirmado","db":"confirmed|2.766|2.599|t|web|10000","readings":388}
+{"label":"rapido1-0002","code":"LASYR8SZ","respMs":9,"firstStatus":"pendente","lastPendingS":3.249,"firstNonPendingS":3.361,"firstNonPending":"recusado","at1_5s":"1.56s:pendente","at29s":"29.06s:recusado","finalUi":"recusado","db":"declined|3.357|3.189|t|web|10000","readings":388}
+{"label":"rapido1-0009","code":"34BMKGBM","respMs":9,"firstStatus":"pendente","lastPendingS":4.256,"firstNonPendingS":4.369,"firstNonPending":"recusado","at1_5s":"1.55s:pendente","at29s":"29.05s:recusado","finalUi":"recusado","db":"declined|4.354|4.332|t|web|10000","readings":388}
+{"label":"rapido2-0001","code":"3GAKQCA8","respMs":9,"firstStatus":"pendente","lastPendingS":2.245,"firstNonPendingS":2.352,"firstNonPending":"confirmado","at1_5s":"1.56s:pendente","at29s":"29.05s:confirmado","finalUi":"confirmado","db":"confirmed|2.327|2.261|t|web|10000","readings":306}
+{"label":"rapido2-0002","code":"LFHF5GV5","respMs":11,"firstStatus":"pendente","lastPendingS":2.441,"firstNonPendingS":2.549,"firstNonPending":"recusado","at1_5s":"1.55s:pendente","at29s":"29.03s:recusado","finalUi":"recusado","db":"declined|2.516|2.372|t|web|10000","readings":305}
+{"label":"rapido2-0009","code":"QX7GFZG2","respMs":8,"firstStatus":"pendente","lastPendingS":1.979,"firstNonPendingS":2.094,"firstNonPending":"recusado","at1_5s":"1.53s:pendente","at29s":"29.01s:recusado","finalUi":"recusado","db":"declined|2.075|2.010|t|web|10000","readings":305}
+{"label":"rapido3-0001","code":"NXLTTJK4","respMs":8,"firstStatus":"pendente","lastPendingS":2.706,"firstNonPendingS":2.824,"firstNonPending":"confirmado","at1_5s":"1.59s:pendente","at29s":null,"finalUi":"confirmado","db":"confirmed|2.726|2.709|t|web|10000","readings":251}
+{"label":"rapido3-0002","code":"GGFSZ52R","respMs":8,"firstStatus":"pendente","lastPendingS":2.481,"firstNonPendingS":2.588,"firstNonPending":"recusado","at1_5s":"1.58s:pendente","at29s":null,"finalUi":"recusado","db":"declined|2.508|2.409|t|web|10000","readings":251}
+{"label":"rapido3-0009","code":"XNZ4BVU9","respMs":7,"firstStatus":"pendente","lastPendingS":3.034,"firstNonPendingS":3.152,"firstNonPending":"recusado","at1_5s":"1.57s:pendente","at29s":null,"finalUi":"recusado","db":"declined|3.106|3.074|t|web|10000","readings":251}
+
+leituras de "Meus ingressos" (a cada ~100 ms; tempo desde a resposta da compra), resumidas:
+transicoes-0001 UPYUPTAN (404 leituras): 0.098s:pendente | 2.116s:pendente | 2.233s:confirmado | 45.563s:confirmado
+transicoes-0002 78YMJLVH (404 leituras): 0.080s:pendente | 4.004s:pendente | 4.115s:recusado | 45.546s:recusado
+transicoes-0009 MFDTTZZF (404 leituras): 0.064s:pendente | 3.771s:pendente | 3.879s:recusado | 45.530s:recusado
+transicoes-0003 2SUSFEJ5 (404 leituras): 0.046s:pendente | 37.756s:pendente | 37.866s:confirmado | 45.511s:confirmado
+transicoes-0004 5BATDDQ7 (404 leituras): 0.026s:pendente | 36.596s:pendente | 36.702s:recusado | 45.492s:recusado
+lento-0003 2L9MEUCY (404 leituras): 0.009s:pendente | 38.382s:pendente | 38.502s:confirmado | 45.475s:confirmado
+lento-0004 2ZQFQZXV (403 leituras): 0.103s:pendente | 31.962s:pendente | 32.082s:recusado | 45.456s:recusado
+indep-0003 UAJGRUVU (403 leituras): 0.088s:pendente | 30.501s:pendente | 30.622s:confirmado | 45.441s:confirmado
+indep-0001 FDYWU2Y2 (403 leituras): 0.068s:pendente | 2.879s:pendente | 2.994s:confirmado | 45.421s:confirmado
+sopendente-0003 5UENPCX2 (403 leituras): 0.050s:pendente | 1.523s:pendente | 1.723s:cancelado | 45.403s:cancelado
+vagas-0002 PD265LCC (403 leituras): 0.033s:pendente | 2.410s:pendente | 2.526s:recusado | 45.386s:recusado
+rapido1-0001 N8CU8LP8 (388 leituras): 0.116s:pendente | 2.697s:pendente | 2.818s:confirmado | 43.675s:confirmado
+rapido1-0002 LASYR8SZ (388 leituras): 0.099s:pendente | 3.249s:pendente | 3.361s:recusado | 43.659s:recusado
+rapido1-0009 34BMKGBM (388 leituras): 0.084s:pendente | 4.256s:pendente | 4.369s:recusado | 43.643s:recusado
+rapido2-0001 3GAKQCA8 (306 leituras): 0.012s:pendente | 2.245s:pendente | 2.352s:confirmado | 34.353s:confirmado
+rapido2-0002 LFHF5GV5 (305 leituras): 0.106s:pendente | 2.441s:pendente | 2.549s:recusado | 34.336s:recusado
+rapido2-0009 QX7GFZG2 (305 leituras): 0.091s:pendente | 1.979s:pendente | 2.094s:recusado | 34.322s:recusado
+rapido3-0001 NXLTTJK4 (251 leituras): 0.105s:pendente | 2.706s:pendente | 2.824s:confirmado | 28.305s:confirmado
+rapido3-0002 GGFSZ52R (251 leituras): 0.092s:pendente | 2.481s:pendente | 2.588s:recusado | 28.292s:recusado
+rapido3-0009 XNZ4BVU9 (251 leituras): 0.080s:pendente | 3.034s:pendente | 3.152s:recusado | 28.280s:recusado

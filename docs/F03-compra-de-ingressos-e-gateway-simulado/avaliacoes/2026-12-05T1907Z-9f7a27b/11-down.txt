@@ -1,0 +1,24 @@
+﻿
+> catraca@1.0.0 down
+> node scripts/down.mjs
+
+node.exe :  Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Stopping 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container desa...app-1 Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Stopped 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Removing 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Removed 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Stopping 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Stopped 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Removing 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Removed 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente_default Removing 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente_default Removed 
+Catraca derrubada.
+EXIT=0
+docker ps (projeto ou gates): []
+GET /healthz -> [000] exit 7

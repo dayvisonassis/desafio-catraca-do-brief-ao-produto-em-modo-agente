@@ -1,0 +1,107 @@
+﻿
+> catraca@1.0.0 gates
+> node scripts/runGate.mjs test-integration test/integration/purchaseConcurrency.test.ts
+
+node.exe :  Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-45044_default Creating 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network desafi...fault Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-45044_default Creating 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-45044_default Created 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-45044_default Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-45044-db-test-1 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-45044-db-test-1 Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-45044-db-test-1 Starting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-45044-db-test-1 Started 
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 793B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 ...
+
+#4 [auth] library/node:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 1.6s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 103B done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 4.59kB 0.0s done
+#6 DONE 0.3s
+
+#7 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#7 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#7 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.5s done
+#7 DONE 0.5s
+
+#8 [3/5] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [4/5] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [2/5] WORKDIR /app
+#10 CACHED
+
+#11 [5/5] COPY . .
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:3860fadecfe51f315cc347c844698a9797b23af98496e9ed3dc4e06e094bba4d
+#12 exporting manifest sha256:3860fadecfe51f315cc347c844698a9797b23af98496e9ed3dc4e06e094bba4d 0.3s done
+#12 exporting config sha256:050a6d0685c4fccb49d0ce5d0e12117c74981709874b3c355e1902d1c1b6ebd6
+#12 exporting config sha256:050a6d0685c4fccb49d0ce5d0e12117c74981709874b3c355e1902d1c1b6ebd6 0.2s done
+#12 exporting attestation manifest sha256:b25e5ddae97024687a79ea8816735f185daa5afc8d12c5d318343568a8ea7ea3
+#12 exporting attestation manifest sha256:b25e5ddae97024687a79ea8816735f185daa5afc8d12c5d318343568a8ea7ea3 0.2s done
+#12 exporting manifest list sha256:a940a289cf907dc2076094536b5283eae55c28951e2f4ea0c259e51a60311c94
+#12 exporting manifest list sha256:a940a289cf907dc2076094536b5283eae55c28951e2f4ea0c259e51a60311c94 0.2s done
+#12 naming to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local
+#12 naming to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local 0.1s done
+#12 unpacking to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local
+#12 unpacking to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local 0.1s done
+#12 DONE 1.5s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Built 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-45044-db-test-1 Waiting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-45044-db-test-1 Healthy 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-45044-gates-run-543eba968c29 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-45044-gates-run-543eba968c29 Created 
+
+=== [test-integration] Testes de integração (node:test, Postgres real) ===
+▶ POST /eventos/:id/comprar sob concorrência (R07)
+  ✔ rodada 1: 30 compras simultâneas num evento novo de lotação 5 aceitam exatamente 5 e recusam 25 com "Ingressos esgotados" (294.400435ms)
+  ✔ rodada 2: 30 compras simultâneas num evento novo de lotação 5 aceitam exatamente 5 e recusam 25 com "Ingressos esgotados" (84.910879ms)
+  ✔ rodada 3: 30 compras simultâneas num evento novo de lotação 5 aceitam exatamente 5 e recusam 25 com "Ingressos esgotados" (78.944374ms)
+  ✔ rodada 4: 30 compras simultâneas num evento novo de lotação 5 aceitam exatamente 5 e recusam 25 com "Ingressos esgotados" (80.44326ms)
+  ✔ rodada 5: 30 compras simultâneas num evento novo de lotação 5 aceitam exatamente 5 e recusam 25 com "Ingressos esgotados" (66.590831ms)
+✔ POST /eventos/:id/comprar sob concorrência (R07) (1027.365977ms)
+ℹ tests 5
+ℹ suites 1
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1495.935803
+
+Resumo dos gates:
+  ✓ test-integration
+EXIT=0 em 15.6 s
+docker ps -a gates: []
+git status: [?? docs/F03-compra-de-ingressos-e-gateway-simulado/avaliacoes/]

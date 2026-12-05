@@ -1,0 +1,46 @@
+﻿gateway-restart — 
+evento evt_vdsusqjhojd3p3c6 (AV1907 Restart, publicado)
+[19:18:03.870Z] P compra com 4000000000000003 -> 303 http://localhost:3000/meus-ingressos?aviso=compra
+$ psql "select status, processed_at is null, round(extract(epoch from due_at - now())::numeric,1) from tickets t join payments p on p.ticket_id = t.id where t.code = '9PFW3AC7'" -> pending|t|30.8
+[3,8 s depois da compra] npm run down -> EXIT=0 em 3,6 s
+> catraca@1.0.0 down
+> node scripts/down.mjs
+
+node.exe :  Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Stopping 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container desa...app-1 Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Stopped 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Removing 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Removed 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Stopping 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Stopped 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Removing 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Removed 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente_default Removing 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente_default Removed 
+Catraca derrubada.
+docker ps (projeto): []
+GET /healthz com a stack parada -> [000] exit 7
+[14,8 s depois da compra] npm run up -> EXIT=0 em 10,8 s
+
+Chave de parceiro (X-Api-Key): catraca-parceiro-local
+
+Para derrubar: npm run down
+
+
+logo depois do up: pending|t|16.2  (status, não processado, segundos até o prazo)
+[45,5 s depois da compra] $ psql "select status from tickets where code = '9PFW3AC7'" -> confirmed
+detalhe: confirmed|t|31.079|31.175  (status, processado, prazo − compra s, atualização − compra s)
+
+=== Variante extra (além do verify do contrato): o prazo vence com a stack parada
+evento evt_os3qkjiuod74gsh7; [19:19:20.154Z] P compra com 4000000000000003 -> 303 http://localhost:3000/meus-ingressos?aviso=compra
+codigo DXUVSSBE -> pending|34.1  (status, segundos ate o prazo)
+[4,1 s] npm run down -> EXIT=0; docker ps (projeto): []
+[42,0 s] stack ainda parada (o prazo de 30-40 s ja venceu); npm run up...
+[54,0 s] npm run up -> EXIT=0
+logo depois do up: $ psql "select status from tickets where code = 'DXUVSSBE'" -> confirmed
+detalhe: confirmed|t|34.379|49.506  (status, processado, prazo - compra s, atualizacao - compra s)
