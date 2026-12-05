@@ -50,8 +50,8 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 ## Fase 4 — Wave 3: F03 Compra de ingressos e gateway simulado
 
 - [x] Spec, plano e contrato e commit na `main` — 20 critérios em 5 superfícies; worker no processo do app; `CATRACA_GATEWAY_DELAY_FACTOR` só no comando do gate de integração
-- [ ] Implementação: serviço único de compra, vaga atômica (R05–R07), gateway assíncrono por prazo (R08), código e "Meus ingressos" (R09), lotação × ocupadas e preço por compra (R03)
-- [ ] Teste de concorrência da R07 nos gates (30 compras / lotação 5, repetido em eventos novos)
+- [x] Implementação (agente implementador novo, `implement-feature`): serviço único de compra, vaga atômica (R05–R07), gateway assíncrono por prazo (R08), código e "Meus ingressos" (R09), lotação × ocupadas e preço por compra (R03) — estágios `ea93957`, `960c79e`, `4c6e2b6`; "aguardando avaliação" (`4996c0c`); gates com 145 unitários e 174 de integração
+- [x] Teste de concorrência da R07 nos gates (`purchaseConcurrency.test.ts`: 5 rodadas de 30 compras / lotação 5 → 5 × 303 e 25 × 409; sem o `FOR UPDATE`, reprova)
 - [ ] Avaliação em contexto novo → CLEAN
 - [ ] `npm run gates` verde na `main` e push
 
