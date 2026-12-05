@@ -18,6 +18,11 @@ label { display: grid; gap: 0.25rem; }
 .error { color: #b00020; }
 .field-error { color: #b00020; font-size: 0.9rem; }
 .notice { padding: 0.5rem 0.75rem; background: #eef6ee; }
+ul.events { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+li.event { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0.5rem 0; border-bottom: 1px solid #eee; }
+section { margin-top: 1.5rem; }
+dl.details { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+dl.details dd { margin: 0; }
 `;
 
 export interface PageOptions {

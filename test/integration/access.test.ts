@@ -93,7 +93,9 @@ describe('guarda da área de organizador', () => {
   });
 
   test('organizador passa pela guarda: rota inexistente da área responde 404 "Página não encontrada"', async () => {
-    const response = await request(ctx.baseUrl, '/organizador/eventos/evt_x', { cookie: organizerCookie });
+    // /organizador/eventos/evt_x é a página de gestão desde a F02 ("Evento não encontrado", coberta em
+    // eventsIsolation.test.ts); aqui vale uma rota que não existe na área.
+    const response = await request(ctx.baseUrl, '/organizador/rota-inexistente', { cookie: organizerCookie });
 
     assert.equal(response.status, 404);
     assert.ok(mainOf(response.text).includes('Página não encontrada'));

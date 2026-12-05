@@ -6,6 +6,7 @@ import { authRoutes } from './auth/routes.ts';
 import { SESSION_COOKIE, resolveSession } from './auth/sessions.ts';
 import type { SessionUser } from './auth/types.ts';
 import type { Pool } from './db/pool.ts';
+import { eventRoutes } from './events/routes.ts';
 import { sendPage } from './web/layout.ts';
 import { badRequestPage, errorPage, notFoundPage } from './web/pages/errors.ts';
 import { webRoutes } from './web/routes.ts';
@@ -80,6 +81,7 @@ export async function buildApp({ pool, logger = false }: AppOptions): Promise<Fa
   app.addHook('onRequest', organizerAreaGuard);
 
   await app.register(authRoutes);
+  await app.register(eventRoutes);
   await app.register(webRoutes);
 
   return app;

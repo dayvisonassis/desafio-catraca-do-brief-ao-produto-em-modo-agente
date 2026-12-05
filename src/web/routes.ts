@@ -22,14 +22,6 @@ export async function webRoutes(app: FastifyInstance): Promise<void> {
     ),
   );
 
-  // "Meus eventos" provisório (F02 substitui). A guarda global de /organizador já filtrou o acesso.
-  app.get('/organizador', async (request, reply) =>
-    sendPage(
-      reply,
-      layout({ title: 'Meus eventos', user: request.user, body: html`<p>Você ainda não tem eventos.</p>` }),
-    ),
-  );
-
   // "Meus ingressos" provisório (F03 substitui).
   app.get('/meus-ingressos', { preHandler: requireUser }, async (request, reply) =>
     sendPage(

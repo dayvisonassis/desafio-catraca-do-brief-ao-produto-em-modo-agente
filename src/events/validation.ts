@@ -69,18 +69,23 @@ function checkPrice(raw: string): Check<number> {
   return { ok: true, value: cents };
 }
 
-/**
- * Valida o formulário de evento (R01). `now` é o instante da requisição: a data de início precisa
- * ser estritamente posterior a ele. Em erro, devolve uma mensagem por campo e os valores digitados.
- */
-export function parseEventForm(body: Record<string, unknown>, now: Date): EventFormResult {
-  const values: EventFormValues = {
+/** Valores digitados no formulário, como vieram (campo ausente ou de outro tipo vira texto vazio). */
+export function readEventForm(body: Record<string, unknown>): EventFormValues {
+  return {
     nome: text(body.nome),
     inicio: text(body.inicio),
     local: text(body.local),
     lotacao: text(body.lotacao),
     preco: text(body.preco),
   };
+}
+
+/**
+ * Valida o formulário de evento (R01). `now` é o instante da requisição: a data de início precisa
+ * ser estritamente posterior a ele. Em erro, devolve uma mensagem por campo e os valores digitados.
+ */
+export function parseEventForm(body: Record<string, unknown>, now: Date): EventFormResult {
+  const values = readEventForm(body);
 
   const name = checkText(values.nome, EVENT_LIMITS.nameLength, EVENT_MESSAGES.name, EVENT_MESSAGES.nameTooLong);
   const startsAt = checkStartsAt(values.inicio, now);
