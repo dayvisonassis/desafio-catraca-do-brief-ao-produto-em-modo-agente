@@ -1,0 +1,10 @@
+== depois de npm run down + npm run up
+catraca-f04-app-1
+catraca-f04-db-1
+depois de down/up — listagem com $KEY -> 200
+buy ana@example.com 4000000000000001 -> {"ticketId":"tkt_s4nihmsobpmkplfe","code":"2BABFDCJ","status":"pending"} 202 0.028009 
+consulta $T (tkt_gfbi3jstis3fyzol) -> {"ticketId":"tkt_gfbi3jstis3fyzol","code":"SE3TATC9","eventId":"evt_wd4rajyzqmhx3faq","status":"confirmed","checkedIn":false} 200 
+X-Api-Key: outra-chave | list -> 401 {"error":"unauthorized"}
+X-Api-Key: outra-chave | buy -> 401 {"error":"unauthorized"}
+X-Api-Key: outra-chave | consult -> 401 {"error":"unauthorized"}
+partner_keys: 1

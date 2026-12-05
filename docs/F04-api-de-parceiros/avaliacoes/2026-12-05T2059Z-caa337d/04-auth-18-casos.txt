@@ -1,0 +1,25 @@
+EV=evt_xwifsd77f3qxin3r T=tkt_cu5liogqywa5vbxa
+tickets antes: 1
+(a) sem X-Api-Key | list | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(a) sem X-Api-Key | buy | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(a) sem X-Api-Key | consult | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(b) X-Api-Key: chave-errada | list | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(b) X-Api-Key: chave-errada | buy | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(b) X-Api-Key: chave-errada | consult | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(c) X-Api-Key vazio | list | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(c) X-Api-Key vazio | buy | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(c) X-Api-Key vazio | consult | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(d) X-Api-Key: CATRACA-PARCEIRO-LOCAL | list | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(d) X-Api-Key: CATRACA-PARCEIRO-LOCAL | buy | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(d) X-Api-Key: CATRACA-PARCEIRO-LOCAL | consult | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(e) sem chave, cookie de A | list | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(e) sem chave, cookie de A | buy | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(e) sem chave, cookie de A | consult | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(f) sem chave, cookie de P | list | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(f) sem chave, cookie de P | buy | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+(f) sem chave, cookie de P | consult | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | location=[] | {"error":"unauthorized"}
+tickets depois: 1
+--- com X-Api-Key: $KEY, sem cookie
+list: 200
+buy: 202
+consult: 200

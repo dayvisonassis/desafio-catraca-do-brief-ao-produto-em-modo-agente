@@ -8,6 +8,7 @@ import type { SessionUser } from './auth/types.ts';
 import { readGatewayDelayFactor } from './config.ts';
 import type { Pool } from './db/pool.ts';
 import { eventRoutes } from './events/routes.ts';
+import { partnerRoutes } from './partner/routes.ts';
 import { showcaseRoutes } from './showcase/routes.ts';
 import { sweepIntervalMs } from './tickets/gateway.ts';
 import { ticketRoutes } from './tickets/routes.ts';
@@ -98,6 +99,7 @@ export async function buildApp({
   await app.register(eventRoutes);
   await app.register(showcaseRoutes);
   await app.register(ticketRoutes, { delayFactor: gatewayDelayFactor });
+  await app.register(partnerRoutes, { delayFactor: gatewayDelayFactor });
   await app.register(webRoutes);
 
   // Worker do gateway simulado no processo do app (F03): cada pagamento tem o seu prazo no banco.

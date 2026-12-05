@@ -1,0 +1,13 @@
+evento 1: evt_xtnaynjdg7bm5odz (lotacao 2, 100,00); publicar: 303 http://localhost:3104/organizador/eventos/evt_xtnaynjdg7bm5odz?aviso=publicado
+buy a@example.com 4000000000000003 -> {"ticketId":"tkt_ceojed7zz53htatu","code":"4C7DMWJY","status":"pending"} 202 0.016201 
+listagem: {"id":"evt_xtnaynjdg7bm5odz","name":"Avaliacao F04 Vagas 3643","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":1}
+buy b@example.com 4000000000000003 -> {"ticketId":"tkt_z7v2cgb5lm6ajqlt","code":"H5YZ7BAD","status":"pending"} 202 0.018626 
+listagem: {"id":"evt_xtnaynjdg7bm5odz","name":"Avaliacao F04 Vagas 3643","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":0}
+evento 2: evt_fgshhqrnegft2rl2 (lotacao 2); publicar: 303 http://localhost:3104/organizador/eventos/evt_fgshhqrnegft2rl2?aviso=publicado
+buy c@example.com 4000000000000002 -> {"ticketId":"tkt_uap3db4imstf435q","code":"P24SPSPJ","status":"pending"} 202 0.032042  [21:02:53.949]
+listagem logo depois [21:02:54.405]: {"id":"evt_fgshhqrnegft2rl2","name":"Avaliacao F04 Recusa 22894","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":1}
+listagem passados 5 s [21:03:00.732]: {"id":"evt_fgshhqrnegft2rl2","name":"Avaliacao F04 Recusa 22894","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":2}
+status no banco: declined
+editar evento 1 para preco 150,00 (POST /organizador/eventos/evt_xtnaynjdg7bm5odz/editar): 303 http://localhost:3104/organizador/eventos/evt_xtnaynjdg7bm5odz?aviso=salvo
+listagem: {"id":"evt_xtnaynjdg7bm5odz","name":"Avaliacao F04 Vagas 3643","startsAt":"2027-01-05T21:00:00-03:00","priceCents":15000,"availableSeats":0}
+price_cents dos ingressos do evento 1 (preco da compra): 10000,10000

@@ -1,0 +1,9 @@
+A cria e publica "Aval2 F04 Shape 11150": inicio=2027-01-05T21:00, lotacao=2, preco=100,00 -> EV=evt_akc2n7ceqd5ecjla
+$ curl -s -i -H "X-Api-Key: catr…" "$API/api/partner/events"
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+primeiro caractere do corpo: [
+$ curl -s ... | keys | sort | uniq -c
+     27 availableSeats,id,name,priceCents,startsAt
+objeto do evento (texto cru do corpo):
+{"id":"evt_akc2n7ceqd5ecjla","name":"Aval2 F04 Shape 11150","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":2}

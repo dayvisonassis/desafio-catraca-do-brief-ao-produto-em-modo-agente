@@ -1,0 +1,28 @@
+== antes da seed
+evento: evt_wd4rajyzqmhx3faq; publicar: 303 http://localhost:3104/organizador/eventos/evt_wd4rajyzqmhx3faq?aviso=publicado
+README: 47:**Chave de parceiro** (`$KEY`, cabeçalho `X-Api-Key`): `catraca-parceiro-local`
+listagem com $KEY -> 200
+buy ana@example.com 4000000000000001 -> {"ticketId":"tkt_gfbi3jstis3fyzol","code":"SE3TATC9","status":"pending"} 202 0.009315 
+consulta $T (tkt_gfbi3jstis3fyzol) -> {"ticketId":"tkt_gfbi3jstis3fyzol","code":"SE3TATC9","eventId":"evt_wd4rajyzqmhx3faq","status":"pending","checkedIn":false} 200 
+partner_keys antes da seed: 1
+
+﻿== npm run seed (1)
+
+> catraca@1.0.0 seed
+> node scripts/seed.mjs
+
+Seed aplicada: 2 organizadores, 1 participante e a chave de parceiro.
+EXIT=0
+== npm run seed (2)
+
+> catraca@1.0.0 seed
+> node scripts/seed.mjs
+
+Seed aplicada: 2 organizadores, 1 participante e a chave de parceiro.
+EXIT=0
+
+== depois de duas seeds
+psql select count(*) from partner_keys -> 1
+listagem -> 200
+buy -> {"ticketId":"tkt_4mscz2syp5lincql","code":"EZ4R36MK","status":"pending"} 202 0.008560 
+consulta $T -> {"ticketId":"tkt_gfbi3jstis3fyzol","code":"SE3TATC9","eventId":"evt_wd4rajyzqmhx3faq","status":"confirmed","checkedIn":false} 200 

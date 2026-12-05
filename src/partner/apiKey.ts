@@ -18,8 +18,9 @@ export async function verifyPartnerKey(db: Queryable, header: unknown): Promise<
 }
 
 /**
- * preHandler das rotas da API de parceiros (montado pela F04): sem chave ou com chave inválida,
- * responde `401` com `{"error":"unauthorized"}`. Não usa sessão, cookie nem CSRF.
+ * Hook das rotas da API de parceiros: sem chave ou com chave inválida, responde `401` com
+ * `{"error":"unauthorized"}`. Não usa sessão, cookie nem CSRF. A F04 o monta como `onRequest`
+ * (`src/partner/routes.ts`), que roda antes de o corpo ser lido: assim a chave vem antes do corpo.
  */
 export async function requirePartnerKey(request: FastifyRequest, reply: FastifyReply) {
   const valid = await verifyPartnerKey(request.server.db, request.headers['x-api-key']);

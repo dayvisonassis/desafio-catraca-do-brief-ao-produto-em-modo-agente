@@ -1,0 +1,96 @@
+
+> catraca@1.0.0 gates
+> node scripts/runGate.mjs test-integration test/integration/partnerConcurrency.test.ts
+
+node.exe :  Network catraca-f04-gates-49824_default Creating 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network catrac...fault Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network catraca-f04-gates-49824_default Creating 
+ Network catraca-f04-gates-49824_default Created 
+ Network catraca-f04-gates-49824_default Created 
+ Container catraca-f04-gates-49824-db-test-1 Creating 
+ Container catraca-f04-gates-49824-db-test-1 Created 
+ Container catraca-f04-gates-49824-db-test-1 Starting 
+ Container catraca-f04-gates-49824-db-test-1 Started 
+ Image catraca-f04-gates:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 637B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 103B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.17kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+#6 DONE 0.1s
+
+#7 [3/5] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [4/5] RUN npm ci --no-audit --no-fund
+#8 CACHED
+
+#9 [2/5] WORKDIR /app
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers done
+#11 exporting manifest sha256:f6ecb663d1240f75ebd5c070780f0e4759fadc9541ef7122345e26003d2ff137 0.0s done
+#11 exporting config sha256:a4ec4d0c4e4b5cb5cd988d37eaef6fd7d52943ac5f43b850b40deee1b41a02be 0.0s done
+#11 exporting attestation manifest sha256:ebf3ac4ee390aaabc27c0b48b4999353e9b60a9b87963fb9125a6d7f509bd41b 0.0s done
+#11 exporting manifest list sha256:d93526a6ed935fcd9aaa48c4ca158af4f21ee7b47ec0c327d574d7b41e9fa8e1
+#11 exporting manifest list sha256:d93526a6ed935fcd9aaa48c4ca158af4f21ee7b47ec0c327d574d7b41e9fa8e1 0.0s done
+#11 naming to docker.io/library/catraca-f04-gates:local done
+#11 unpacking to docker.io/library/catraca-f04-gates:local 0.0s done
+#11 DONE 0.2s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image catraca-f04-gates:local Built 
+ Container catraca-f04-gates-49824-db-test-1 Waiting 
+ Container catraca-f04-gates-49824-db-test-1 Healthy 
+ Container catraca-f04-gates-49824-gates-run-42a5f5b36bda Creating 
+ Container catraca-f04-gates-49824-gates-run-42a5f5b36bda Created 
+
+=== [test-integration] Testes de integração (node:test, Postgres real) ===
+▶ POST /api/partner/events/:eventId/purchases sob concorrência (R07)
+  ✔ rodada 1: 30 compras simultâneas pela API num evento novo de lotação 5 → exatamente 5 202 pending e 25 409 sold_out (341.098079ms)
+  ✔ rodada 2: 30 compras simultâneas pela API num evento novo de lotação 5 → exatamente 5 202 pending e 25 409 sold_out (89.956971ms)
+  ✔ rodada 3: 30 compras simultâneas pela API num evento novo de lotação 5 → exatamente 5 202 pending e 25 409 sold_out (75.149764ms)
+  ✔ rodada 4: 30 compras simultâneas pela API num evento novo de lotação 5 → exatamente 5 202 pending e 25 409 sold_out (81.12064ms)
+  ✔ rodada 5: 30 compras simultâneas pela API num evento novo de lotação 5 → exatamente 5 202 pending e 25 409 sold_out (82.341149ms)
+✔ POST /api/partner/events/:eventId/purchases sob concorrência (R07) (1189.091071ms)
+ℹ tests 5
+ℹ suites 1
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1920.669442
+
+Resumo dos gates:
+  ✓ test-integration
+
+[avaliador] $ npm run gates -- test-integration test/integration/partnerConcurrency.test.ts  ->  exit=0, 10 s
+[avaliador] depois das execuções: docker ps -a | grep gates -> nenhum container de gates sobrando

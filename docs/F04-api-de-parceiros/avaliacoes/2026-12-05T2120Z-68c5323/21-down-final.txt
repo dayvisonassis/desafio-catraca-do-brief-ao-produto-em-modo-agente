@@ -1,0 +1,21 @@
+
+> catraca@1.0.0 down
+> node scripts/down.mjs
+
+node.exe :  Container catraca-f04-app-1 Stopping 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container catraca-f04-app-1 Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container catraca-f04-app-1 Stopped 
+ Container catraca-f04-app-1 Removing 
+ Container catraca-f04-app-1 Removed 
+ Container catraca-f04-db-1 Stopping 
+ Container catraca-f04-db-1 Stopped 
+ Container catraca-f04-db-1 Removing 
+ Container catraca-f04-db-1 Removed 
+ Network catraca-f04_default Removing 
+ Network catraca-f04_default Removed 
+Catraca derrubada.

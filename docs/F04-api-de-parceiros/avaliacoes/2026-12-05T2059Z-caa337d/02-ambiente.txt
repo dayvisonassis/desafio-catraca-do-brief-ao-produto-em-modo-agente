@@ -1,0 +1,38 @@
+$ docker --version
+Docker version 29.9.3, build 5457199
+$ docker compose version
+Docker Compose version v5.7.0
+$ git --version
+git version 2.56.1.windows.2
+$ node --version (Git Bash)
+v26.13.0
+$ curl --version
+WARNING: this libcurl is Debug-enabled, do not use in production
+
+curl 8.23.0 (x86_64-w64-mingw32) libcurl/8.23.0 Schannel zlib/1.4 brotli/1.2.1 zstd/1.6.0 libidn2/2.3.8 libpsl/0.21.5 libssh2/1.11.1 WinLDAP
+$ playwright-cli --version
+0.1.13
+$ docker compose -f <worktree>/docker-compose.yml exec -T db psql -U catraca -d catraca -tAc "select name from schema_migrations order by 1"
+001_accounts.sql|2026-12-05 20:42:25.847933+00
+002_events.sql|2026-12-05 20:42:25.895895+00
+003_tickets.sql|2026-12-05 20:42:25.918323+00
+$ docker exec catraca-f04-app-1 env | grep CATRACA (sem CATRACA_GATEWAY_DELAY_FACTOR)
+DATABASE_URL=postgres://catraca:catraca@db:5432/catraca
+$ GET /healthz
+{"status":"ok"} 200
+$ git status --porcelain (início)
+(vazio)
+$ hash dos arquivos de src/partner no container x HEAD
+routes.ts container= HEAD=4345df27fca1d66a
+apiKey.ts container= HEAD=aa5cf2c261fb4522
+validation.ts container= HEAD=a85d53602309c160
+responses.ts container= HEAD=58899790ec641a35
+$ sha256 de src/partner/* no container app x git show HEAD:<arquivo>
+src/partner/routes.ts container=4345df27fca1d66a HEAD=4345df27fca1d66a igual
+src/partner/apiKey.ts container=aa5cf2c261fb4522 HEAD=aa5cf2c261fb4522 igual
+src/partner/validation.ts container=a85d53602309c160 HEAD=a85d53602309c160 igual
+src/partner/responses.ts container=58899790ec641a35 HEAD=58899790ec641a35 igual
+src/app.ts container=f78cb760336b6c08 HEAD=f78cb760336b6c08 igual
+src/lib/datetime.ts container=9ab13f88fae748b4 HEAD=9ab13f88fae748b4 igual
+$ docker exec catraca-f04-app-1 printenv CATRACA_GATEWAY_DELAY_FACTOR
+exit=1 (1 = variável ausente)

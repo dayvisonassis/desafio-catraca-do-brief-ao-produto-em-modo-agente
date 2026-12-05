@@ -1,0 +1,8 @@
+POST /cadastro nome=Comprador F04 email=comprador.f04.341616005@example.com senha=segredo123 -> 303 http://localhost:3104/
+evento: evt_3kmrovnoyis4ieaf; publicar: 303 http://localhost:3104/organizador/eventos/evt_3kmrovnoyis4ieaf?aviso=publicado
+buy X 4000000000000001 (1) -> {"ticketId":"tkt_62htfrxvenrlidte","code":"B2VPZ6JY","status":"pending"} 202 0.009636 
+buy X 4000000000000001 (2) -> {"ticketId":"tkt_vvdabxgks5h3gvax","code":"XYBDSXDR","status":"pending"} 202 0.009246 
+login X: 303 http://localhost:3104/
+Meus ingressos de X: status 200; contém 'Você ainda não tem ingressos.': 1; contém B2VPZ6JY: 0; contém XYBDSXDR: 0
+Meus ingressos de P: status 200; contém B2VPZ6JY: 0; contém XYBDSXDR: 0
+psql select count(*) from tickets where buyer_email = 'comprador.f04.341616005@example.com' and channel = 'api' and user_id is null -> 2

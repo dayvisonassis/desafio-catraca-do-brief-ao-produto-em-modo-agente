@@ -1,0 +1,13 @@
+evento: evt_ipw57c54ygrhsue2 (lotacao 10, preco 123,45); publicar: 303 http://localhost:3104/organizador/eventos/evt_ipw57c54ygrhsue2?aviso=publicado
+$ curl -s -i -w "\n%{http_code} %{time_total}\n" -X POST "$API/api/partner/events/$EV/purchases" -H "X-Api-Key: cata…" -H "Content-Type: application/json" -d '{"buyerEmail":"ana@example.com","cardNumber":"4000000000000001"}'
+HTTP/1.1 202 Accepted
+content-type: application/json; charset=utf-8
+Date: Sat, 05 Dec 2026 21:03:15 GMT
+Connection: keep-alive
+Keep-Alive: timeout=72
+
+{"ticketId":"tkt_j2coioasdxxgyuqx","code":"N3CPN7A8","status":"pending"}
+202 0.018098
+keys: code,status,ticketId
+ticketId começa por tkt_: sim; code=N3CPN7A8 tamanho=8 alfabeto: ok
+psql (logo depois) select status, channel, user_id is null, buyer_email, price_cents from tickets where id = 'tkt_j2coioasdxxgyuqx' -> pending|api|t|ana@example.com|12345

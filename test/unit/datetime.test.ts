@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { formatDateTime, parseStartsAt, toDateTimeLocalValue } from '../../src/lib/datetime.ts';
+import { formatDateTime, parseStartsAt, toDateTimeLocalValue, toIsoWithOffset } from '../../src/lib/datetime.ts';
 
 // Horário de São Paulo = UTC−03:00 fixo (spec da F02, seção 3): 21:00 local = 00:00 UTC do dia seguinte.
 
@@ -74,5 +74,23 @@ describe('toDateTimeLocalValue', () => {
 
   test('completa com zero à esquerda, inclusive na virada do ano', () => {
     assert.equal(toDateTimeLocalValue(new Date('2027-01-01T03:05:00Z')), '2027-01-01T00:05');
+  });
+});
+
+describe('toIsoWithOffset', () => {
+  test('formata em ISO 8601 no horário de São Paulo, com segundos e -03:00', () => {
+    assert.equal(toIsoWithOffset(new Date('2026-12-06T00:00:00Z')), '2026-12-05T21:00:00-03:00');
+  });
+
+  test('completa com zeros, vira o dia e o ano e descarta os milissegundos', () => {
+    assert.equal(toIsoWithOffset(new Date('2027-01-01T02:59:59.999Z')), '2026-12-31T23:59:59-03:00');
+    assert.equal(toIsoWithOffset(new Date('2027-03-01T03:05:09Z')), '2027-03-01T00:05:09-03:00');
+  });
+
+  test('volta ao mesmo instante quando lido de novo', () => {
+    const startsAt = parseStartsAt('2027-01-05T21:00');
+    assert.ok(startsAt);
+
+    assert.equal(new Date(toIsoWithOffset(startsAt)).getTime(), new Date('2027-01-06T00:00:00Z').getTime());
   });
 });

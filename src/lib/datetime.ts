@@ -81,3 +81,18 @@ export function toDateTimeLocalValue(date: Date): string {
     `T${pad(local.getUTCHours())}:${pad(local.getUTCMinutes())}`
   );
 }
+
+/** O deslocamento fixo do módulo no formato do ISO 8601: "-03:00". */
+function isoOffset(): string {
+  const minutes = Math.abs(OFFSET_MS) / 60_000;
+  const sign = OFFSET_MS < 0 ? '-' : '+';
+  return `${sign}${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
+}
+
+/**
+ * "2026-12-05T21:00:00-03:00": o instante em ISO 8601 com o fuso, no horário de São Paulo, com
+ * segundos e sem milissegundos (o `startsAt` da API de parceiros, F04).
+ */
+export function toIsoWithOffset(date: Date): string {
+  return `${toDateTimeLocalValue(date)}:${pad(inSaoPaulo(date).getUTCSeconds())}${isoOffset()}`;
+}

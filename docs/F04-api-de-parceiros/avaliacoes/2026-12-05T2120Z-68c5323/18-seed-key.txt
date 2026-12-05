@@ -1,0 +1,16 @@
+$ grep -n "Chave de parceiro" README.md
+47:**Chave de parceiro** (`$KEY`, cabeçalho `X-Api-Key`): `catr…`
+evento publicado: evt_afgiz62sskgku2u3
+listagem com $KEY -> 200
+buy ana@example.com 4000000000000001 -> {"ticketId":"tkt_xpolioxwxcnmv5jy","code":"8V9896TN","status":"pending"} 202 0.006844 
+consulta de $T=tkt_xpolioxwxcnmv5jy -> {"ticketId":"tkt_xpolioxwxcnmv5jy","code":"8V9896TN","eventId":"evt_afgiz62sskgku2u3","status":"pending","checkedIn":false} 200 
+$ psql "select count(*) from partner_keys" (antes da seed) -> 1
+$ psql "select id, key_hash, created_at from partner_keys" -> pk_unyu2b47jqnxgy6c|2cf111c6c74518adc4b3c000877340f33282c6a6479a0a0c3b51522d036112c8|2026-12-05 20:42:26.12102+00
+
+--- npm run seed duas vezes (18b-seed-2x.txt): exit=0 e exit=0 ---
+$ psql "select count(*) from partner_keys" (depois das duas seeds) -> 1
+$ psql "select id, key_hash, created_at from partner_keys" -> pk_unyu2b47jqnxgy6c|2cf111c6c74518adc4b3c000877340f33282c6a6479a0a0c3b51522d036112c8|2026-12-05 20:42:26.12102+00
+valor da chave no README igual a $KEY usado nas chamadas: sim
+listagem com $KEY -> 200
+buy ana@example.com 4000000000000001 -> {"ticketId":"tkt_o2ypg3us5ww2auhu","code":"TRF8XSD4","status":"pending"} 202 0.006834 
+consulta de $T -> {"ticketId":"tkt_xpolioxwxcnmv5jy","code":"8V9896TN","eventId":"evt_afgiz62sskgku2u3","status":"confirmed","checkedIn":false} 200 

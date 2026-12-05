@@ -1,0 +1,10 @@
+tickets do $EV antes: 2
+--- sem X-Api-Key ---
+(a) JSON mal formado '{"buyerEmail":'      -> HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | {"error":"unauthorized"}
+(b) '{"cardNumber":"123"}'                 -> HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | {"error":"unauthorized"}
+(c) text/plain 'x'                           -> HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | {"error":"unauthorized"}
+--- com X-Api-Key: $KEY ---
+(a) JSON mal formado '{"buyerEmail":'      -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+(b) '{"cardNumber":"123"}'                 -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+(c) text/plain 'x'                           -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+tickets do $EV depois: 2

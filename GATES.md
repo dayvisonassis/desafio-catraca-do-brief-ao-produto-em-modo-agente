@@ -111,6 +111,7 @@ harness e estão marcadas **provisórias** para o time confirmar.
 | `app.ts` — `startTestApp()` | Sobe o app real (`buildApp`) em `127.0.0.1` numa porta aleatória e devolve `{ baseUrl, pool, app, close }`; chame `close()` no `after()` do arquivo |
 | `http.ts` — `request(baseUrl, path, options)`, `sessionCookieFrom(response)` | Requisições HTTP reais com formulário, JSON ou corpo cru, cookie, e **sem seguir redirecionamentos** (`status` e `location` ficam visíveis) |
 | `auth.ts` — `createUser(db, { role })`, `loginCookie(baseUrl, email, senha)`, `uniqueEmail()` | Contas próprias do teste (organizador só se cria assim, direto no banco) e login pelo formulário `/entrar`, devolvendo o cabeçalho `Cookie` |
+| `partner.ts` — `partnerRequest(baseUrl, path, { key, json, body, headers, cookie })`, `createPublishedEvent(baseUrl, organizerCookie, { capacity, price, startsAt, publish })`, `PARTNER_KEY` (F04) | Requisições à API de parceiros com `X-Api-Key` (a chave da seed por padrão; `key: null` não envia o cabeçalho; o arquivo roda `seed(pool)` antes) e eventos criados (e publicados, por padrão) pelos formulários do organizador |
 
 Teste-semente do harness: `test/integration/harness.test.ts` (infraestrutura, não feature).
 
@@ -131,7 +132,10 @@ Teste-semente do harness: `test/integration/harness.test.ts` (infraestrutura, n�
   (`test/integration/purchaseConcurrency.test.ts`): 30 compras simultâneas por HTTP num evento de
   lotação 5 → exatamente 5 aceitas e 25 recusadas por falta de vaga, repetido em vários eventos
   novos, contra o mesmo motor de banco (Postgres 16) e a mesma configuração de transação do `up`.
-  Ele roda em todo `npm run gates` (gate `test-integration`).
+  Ele roda em todo `npm run gates` (gate `test-integration`). A partir da F04, a mesma prova também
+  passa pela API de parceiros (`test/integration/partnerConcurrency.test.ts`): 30
+  `POST /api/partner/events/{id}/purchases` simultâneos com `X-Api-Key` num evento novo de lotação 5 →
+  exatamente 5 `202` e 25 `409` `sold_out`, sem `5xx` nem `429`, em 5 eventos novos.
 
 ### Contador de consultas
 

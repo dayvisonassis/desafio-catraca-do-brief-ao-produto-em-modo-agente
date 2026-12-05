@@ -1,0 +1,12 @@
+== api-ticket-reflects-db ==
+consulta de tkt_s55uxhvivay6xk2k (comprado pela API com 0001): {"ticketId":"tkt_s55uxhvivay6xk2k","code":"CQ3W4RDQ","eventId":"evt_dxl26yqustsmnurh","status":"confirmed","checkedIn":false} 200 
+$ psql "update tickets set status = 'refunded', checked_in = true where id = 'tkt_s55uxhvivay6xk2k'" -> UPDATE 1
+consulta: {"ticketId":"tkt_s55uxhvivay6xk2k","code":"CQ3W4RDQ","eventId":"evt_dxl26yqustsmnurh","status":"refunded","checkedIn":true} 200 
+$ psql "update tickets set status = 'cancelled', checked_in = false where id = 'tkt_s55uxhvivay6xk2k'" -> UPDATE 1
+consulta: {"ticketId":"tkt_s55uxhvivay6xk2k","code":"CQ3W4RDQ","eventId":"evt_dxl26yqustsmnurh","status":"cancelled","checkedIn":false} 200 
+buy dec@example.com 4000000000000002 (evento evt_dxl26yqustsmnurh) -> {"ticketId":"tkt_jjtoanvszdzvrwzq","code":"5VLFRVBA","status":"pending"} 202 0.006227  às 21:26:18
+passados 5 s (21:26:23), consulta de tkt_jjtoanvszdzvrwzq: {"ticketId":"tkt_jjtoanvszdzvrwzq","code":"5VLFRVBA","eventId":"evt_dxl26yqustsmnurh","status":"declined","checkedIn":false} 200 
+
+== api-ticket-not-found ==
+GET /api/partner/tickets/tkt_aaaaaaaaaaaaaaaa -> HTTP/1.1 404 Not Found | content-type: application/json; charset=utf-8 | {"error":"ticket_not_found"}
+GET /api/partner/tickets/qualquer -> HTTP/1.1 404 Not Found | content-type: application/json; charset=utf-8 | {"error":"ticket_not_found"}
