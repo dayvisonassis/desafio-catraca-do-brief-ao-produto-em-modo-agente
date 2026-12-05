@@ -76,7 +76,7 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 
 ## Fase 7 — Wave 6: F07 Cancelamento de evento
 
-- [ ] Spec, plano e contrato e commit na `main`
+- [x] Spec, plano e contrato (`spec-writer`, auto-accept) e commit na `main` — 17 critérios; transação com a trava do evento; confirmação na própria página; cenário E3 dos passos 12 a 14 para os XF-15 a XF-19
 - [ ] Implementação: cancelamento irreversível, estornados/cancelados em até 10 s, resposta tardia do gateway ignorada (R11)
 - [ ] Avaliação em contexto novo → CLEAN (inclui os encontros com API, check-in e painel)
 - [ ] `npm run gates` verde na `main` e push
