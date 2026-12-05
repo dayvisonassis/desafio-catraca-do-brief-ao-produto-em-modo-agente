@@ -172,7 +172,7 @@ describe('POST /api/partner/events/:eventId/purchases', () => {
     const cancelled = await createPublishedEvent(ctx.baseUrl, organizerCookie);
     await ctx.pool.query("UPDATE events SET status = 'cancelled' WHERE id = $1", [cancelled.id]);
 
-    const answers: Record<string, { status: number; body: string }> = {};
+    const answers: Record<string, { status: number; type: string | null; body: string }> = {};
     for (const [name, eventId] of Object.entries({
       inexistente: MISSING_EVENT,
       'mal formado': 'qualquer',
@@ -180,10 +180,10 @@ describe('POST /api/partner/events/:eventId/purchases', () => {
       cancelado: cancelled.id,
     })) {
       const response = await buy(eventId, 'ana@example.com', '4000000000000001');
-      answers[name] = { status: response.status, body: response.text };
+      answers[name] = { status: response.status, type: response.headers.get('content-type'), body: response.text };
     }
 
-    const notAvailable = { status: 404, body: EVENT_NOT_AVAILABLE };
+    const notAvailable = { status: 404, type: JSON_TYPE, body: EVENT_NOT_AVAILABLE };
     assert.deepEqual(answers, {
       inexistente: notAvailable,
       'mal formado': notAvailable,

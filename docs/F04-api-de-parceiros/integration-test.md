@@ -19,6 +19,13 @@ Superfícies `API-AUTH-01` (`api-auth-missing-or-wrong-key`, `api-auth-before-bo
 `API-CONCURRENCY-01`, critério `api-r07-concurrency-test` (AC-F04-08, R07). Arquivo:
 `test/integration/partnerConcurrency.test.ts`. As linhas do despacho 1 ficaram como estavam.
 
+**Despacho 3 (correção, 2026-12-05):** escrita dirigida pela entrada `kind: test` de
+`avaliacoes/2026-12-05T2059Z-caa337d.json` (sem `testFile`, `targetFile` `src/partner/routes.ts`):
+cobertura que faltava no critério `api-purchase-not-available` — o `Content-Type: application/json;
+charset=utf-8` que o "corpo exato" do contrato inclui, nas quatro respostas `404`
+`{"error":"event_not_available"}`. Só o teste desse critério em `partnerPurchase.test.ts` ganhou a
+asserção do tipo; os outros ficaram como estavam.
+
 ## 1. Tests
 
 ### `partnerAuth.test.ts` — `X-Api-Key` nas três rotas (lote 1)
@@ -50,7 +57,7 @@ Superfícies `API-AUTH-01` (`api-auth-missing-or-wrong-key`, `api-auth-before-bo
 | buyerEmail com espaços e maiúsculas é guardado aparado e em minúsculas, e do cartão com espaços nas pontas só o final fica guardado | premissas 2 e 3 da spec | `  Comprador.<hex>@Example.COM `, ` 4000000000000003  ` | `202`; `buyer_email` `comprador.<hex>@example.com`, `card_last4` `0003` |
 | corpo inválido responde 422 {"error":"invalid_request"} e não cria ingresso | `api-purchase-invalid-body` / AC-F04-04 | os corpos da lista do contrato (sem cada campo, e-mail `ana`, cartão `123`, cartão número, `buyerEmail` nulo, `{}`, `[]`, mal formado, sem corpo), e-mail de 255 caracteres, `__proto__`, formulário e `text/plain` | `422`, `application/json; charset=utf-8`, `{"error":"invalid_request"}` nos 14; nenhum ingresso no evento |
 | corpo inválido para evento inexistente responde 422, não 404 | `api-purchase-invalid-body` (ordem) | `evt_aaaaaaaaaaaaaaaa`, cartão `123` | `422` `{"error":"invalid_request"}` |
-| evento inexistente, id mal formado, rascunho ou cancelado responde 404 {"error":"event_not_available"} sem criar ingresso | `api-purchase-not-available` / AC-F04-05 | `evt_aaaaaaaaaaaaaaaa`, `qualquer`, rascunho, publicado posto `cancelled`; corpo válido | `404` `{"error":"event_not_available"}` nos quatro; 0 ingressos no rascunho e no cancelado |
+| evento inexistente, id mal formado, rascunho ou cancelado responde 404 {"error":"event_not_available"} sem criar ingresso | `api-purchase-not-available` / AC-F04-05 | `evt_aaaaaaaaaaaaaaaa`, `qualquer`, rascunho, publicado posto `cancelled`; corpo válido | `404`, `application/json; charset=utf-8`, `{"error":"event_not_available"}` nos quatro (o tipo desde o despacho 3); 0 ingressos no rascunho e no cancelado |
 | sem vaga responde 409 {"error":"sold_out"} sem criar ingresso, o evento continua listado com 0 e corpo inválido ainda dá 422 | `api-purchase-sold-out` / AC-F04-06 | lotação 1 ocupada por `…0003`; `…0001`; depois cartão `123` | `409`, `application/json; charset=utf-8`, `{"error":"sold_out"}`; 1 ingresso; `availableSeats` 0; `422` `{"error":"invalid_request"}` |
 | o mesmo buyerEmail compra duas vezes e a compra pela API não aparece em Meus ingressos de nenhuma conta (AC-F04-09) | `api-purchase-same-buyer` / AC-F04-09 | conta criada em `/cadastro` com o e-mail X; duas compras com X | dois `202` com `ticketId` e `code` diferentes; "Meus ingressos" da conta X `200` com "Você ainda não tem ingressos." e sem os códigos; outro participante sem os códigos; 2 ingressos `api`, `user_id` nulo, com X |
 | vitrine e API dividem as vagas: com 1 vaga ocupada pela vitrine, 0004 pela API fica pendente, esgota o evento e o 0001 seguinte recebe 409 (XF-07) | `api-purchase-xf07` / XF-07 | lotação 2; vitrine `…0001`; API `…0004`; API `…0001` | `202` `pending`; `availableSeats` 0; `409` `{"error":"sold_out"}`; item da vitrine com `<span class="sold-out">Ingressos esgotados</span>`; página do evento `200` com `<p class="sold-out">Ingressos esgotados</p>` e sem o formulário de compra; a consulta do `…0004` ainda `pending` |
@@ -167,3 +174,11 @@ nenhum teste de crescimento e nenhum resultado registrado.
   rodado na suíte inteira abaixo.
 - Suíte inteira depois do despacho 2: `npm run gates` → lint ✓, typecheck ✓, `test-unit` 164 executados,
   164 passaram; `test-integration` 205 executados, 205 passaram, 0 falharam (`duration_ms` 39801).
+- Despacho 3 (correção dirigida, o teste do 404 `event_not_available` como lote de um):
+  `npm run gates -- test-integration test/integration/partnerPurchase.test.ts` → antes da mudança, 9
+  executados, 9 passaram (o teste sem a asserção do tipo); com a asserção, 9 executados, 9 passaram, 0
+  falharam (`duration_ms` 2172). Vermelho (o tipo esperado trocado por `application/json`, sem
+  `charset`): 9 executados, 8 passaram, 1 falhou — só este teste, `ERR_ASSERTION` na linha 187, com a
+  diferença só em `type` nos quatro casos; nenhum container `catraca-f04-gates-*` em `docker ps -a`
+  depois. Restaurado da cópia fora do repositório: 9 executados, 9 passaram. Suíte inteira:
+  `npm run gates -- test-integration` → 205 executados, 205 passaram, 0 falharam (`duration_ms` 45910).
