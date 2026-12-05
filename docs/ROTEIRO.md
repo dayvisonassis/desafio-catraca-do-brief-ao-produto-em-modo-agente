@@ -39,7 +39,11 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 ## Fase 3 — Wave 2: F02 Eventos e vitrine
 
 - [x] Spec, plano e contrato (`spec-writer`) e commit na `main` — 23 critérios em 3 superfícies; cancelado travado já na F02, data no futuro em toda edição, evento passado continua na vitrine (`58a258f`)
-- [ ] Implementação (`implement-feature`): criar/editar/publicar (R01–R04), área do organizador com isolamento (R13), vitrine
+- [x] Implementação (`implement-feature`): criar/editar/publicar (R01–R04), área do organizador com isolamento (R13), vitrine
+  - [x] Estágio 1 — modelo e regras: migração `events`, datas e dinheiro, validação, repositório e serviço; 44 testes unitários (`b34fda0`)
+  - [x] Estágio 2 — área do organizador: "Meus eventos", "Novo evento", página de gestão, editar e publicar; 36 testes de integração (`2e4c85b`)
+  - [x] Estágio 3 — vitrine e página pública; 9 testes de integração (`3e803cf`); cobertura do contrato fechada (`77eaa2e`)
+  - [x] Verificação final: gates verdes (111 unitários, 130 de integração), smoke no navegador, `progress.json` → "aguardando avaliação" (`1c50070`)
 - [ ] Avaliação em contexto novo → CLEAN (com correções, se houver)
 - [ ] `npm run gates` verde na `main` e push
 
