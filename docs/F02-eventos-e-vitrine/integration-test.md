@@ -9,6 +9,11 @@ contra `spec.md` e `contract.md` desta pasta.
 `test/integration/events.test.ts` e `test/integration/eventsIsolation.test.ts`; ajuste de um teste da
 F01 em `test/integration/access.test.ts`. A vitrine e a página pública (`SHOWCASE-01`) são do estágio 3.
 
+**Despacho 2 (estágio 3, 2026-12-05):** vitrine e página pública em `src/showcase/routes.ts` (com
+`findOnSaleEvent` e `listOnSaleEvents` de `src/events/repository.ts`) — superfície `SHOWCASE-01`,
+critério a critério. Arquivo: `test/integration/showcase.test.ts`. As linhas do despacho 1 ficaram como
+estavam.
+
 ## 1. Tests
 
 ### `events.test.ts` — `POST /organizador/eventos`
@@ -72,6 +77,20 @@ F01 em `test/integration/access.test.ts`. A vitrine e a página pública (`SHOWC
 | participante e visitante não criam evento: 403 e 303, e nada é gravado | autorização e autenticação de `POST /organizador/eventos` | form válido | `403`; `303` `/entrar?next=%2Forganizador%2Feventos`; 0 eventos com o nome |
 | o organizador A da seed chega a "Meus eventos" com o próprio evento; o participante da seed e o visitante não | `xf01-seed-organizer` / XF-01 | `seed(pool)`; logins de `organizador.a@` e `participante@catraca.local` | A: `303 /organizador`, lista com o evento e "Rascunho"; P: `403` na lista e na gestão, sem dados; visitante: `303 /entrar?next=%2Forganizador` e `303` na gestão |
 
+### `showcase.test.ts` — `SHOWCASE-01` (despacho 2)
+
+| Teste | Objetivo | Entrada | Status e resposta esperados |
+|---|---|---|---|
+| não mostra o evento em rascunho para o visitante | `draft-hidden` / AC-F02-04 | rascunho; `GET /` sem cookie | `200`; sem o nome nem o id |
+| mostra o evento publicado com link, data e hora, local e preço "R$ 100,00" | `showcase-published` / AC-F02-05 | publicado (`2030-03-10T20:30`, Bar do Zé, `100,00`) | item com `<a href="/eventos/<id>">nome</a>`, `10/03/2030 20:30`, Bar do Zé, `R$ 100,00` |
+| ordena pela data de início: o evento de data anterior vem antes, mesmo criado depois | `showcase-order` | publicado 02/02/2031, depois 01/01/2031; `GET /` como participante | os dois na vitrine; o de 01/01 antes |
+| não mostra o evento cancelado | `cancelled-hidden` | publicado → `cancelled` (banco) | `200`; sem o nome |
+| continua mostrando o evento publicado cuja data de início já passou | `past-event-listed` | publicado → `starts_at` ontem (banco) | item na vitrine; página pública `200` |
+| mostra o nome com HTML escapado | entrada hostil | nome `<b>Show</b> <hex>` | `200`; sem o HTML cru; `&lt;b&gt;Show&lt;/b&gt;` |
+| mostra nome, data e hora, local e preço do evento publicado | `showcase-published` (página pública) / AC-F02-05 | `GET /eventos/<id>` | `200`; `<h1>` nome; `10/03/2030 20:30`, Bar do Zé, `R$ 100,00` |
+| responde 404 "Evento não encontrado" sem dados para rascunho (inclusive ao dono) e cancelado | `draft-hidden`, `cancelled-hidden` / AC-F02-04 | rascunho sem cookie e com o dono; cancelado sem cookie | `404`, a mensagem e sem o nome nos três |
+| responde 404 "Evento não encontrado" para id inexistente, sem o formato evt_ ou com byte NUL | `public-page-unknown` | `evt_aaaaaaaaaaaaaaaa`, `qualquer`, `%00` | `404` e a mensagem nos três (nunca `500`) |
+
 ### `access.test.ts` (F01) — teste ajustado
 
 | Teste | Objetivo | Entrada | Status e resposta esperados |
@@ -111,6 +130,10 @@ nenhum teste de crescimento e nenhum resultado registrado.
     `access.test.ts` e, para as rotas desta feature, em `eventsIsolation.test.ts`.
   - `POST …/publicar`: sem corpo para validar (tipo errado, campo faltando e limites não se aplicam).
   - Entrada hostil nos campos tipados (data, lotação, preço): coberta pelos casos de tipo errado (`abc`).
+- Vitrine e página pública (despacho 2): rotas públicas, sem papel exigido — autenticação e autorização
+  não se aplicam (o teste de ordem usa a sessão de um participante e os demais, nenhuma, e a resposta é a
+  mesma); sem corpo para validar. A vitrine nunca é afirmada vazia: o banco dos gates é compartilhado
+  pelos arquivos da execução, então cada teste procura o próprio evento (V4).
 - Ramo não coberto: o motivo `capacity` de `sendRefusal` (`src/events/routes.ts`) só é alcançado quando
   `capacityEditError` devolve uma mensagem, o que a F02 nunca faz (sem ingressos); a F03 cobre esse ramo.
 
@@ -134,3 +157,9 @@ nenhum teste de crescimento e nenhum resultado registrado.
   'Página não encontrada'", 1 `ERR_ASSERTION`. Restaurado: 17 passaram.
 - Suíte inteira: `npm run gates -- test-integration` → 121 executados (85 anteriores + 36 desta rodada),
   121 passaram, 0 falharam, `duration_ms` 9238.
+- Despacho 2, lote 1 (9 testes, vitrine e página pública; resto de 1 junto ao lote de 8):
+  `npm run gates -- test-integration test/integration/showcase.test.ts` → 9 executados, 9 passaram.
+  Vermelho (todas as asserções invertidas): 9 executados, 9 falharam, 9 `ERR_ASSERTION`; nenhum container
+  de gates sobrou. Restaurado da cópia: 9 passaram.
+- Despacho 2, suíte inteira (dentro de `npm run gates`): 130 executados, 130 passaram, 0 falharam,
+  `duration_ms` 9522.

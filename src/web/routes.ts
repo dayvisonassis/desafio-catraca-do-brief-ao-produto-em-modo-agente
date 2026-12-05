@@ -14,14 +14,6 @@ export async function webRoutes(app: FastifyInstance): Promise<void> {
     }
   });
 
-  // Vitrine provisória (F02 substitui).
-  app.get('/', async (request, reply) =>
-    sendPage(
-      reply,
-      layout({ title: 'Vitrine', user: request.user, body: html`<p>Nenhum evento à venda no momento.</p>` }),
-    ),
-  );
-
   // "Meus ingressos" provisório (F03 substitui).
   app.get('/meus-ingressos', { preHandler: requireUser }, async (request, reply) =>
     sendPage(
