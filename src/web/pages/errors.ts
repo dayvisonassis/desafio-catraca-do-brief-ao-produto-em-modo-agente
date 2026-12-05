@@ -12,6 +12,14 @@ export function notFoundPage(user: SessionUser | null, message = 'Página não e
   return layout({ title: 'Não encontrado', user, body: html`<p class="error">${message}</p>` });
 }
 
+export function badRequestPage(user: SessionUser | null): string {
+  return layout({
+    title: 'Requisição inválida',
+    user,
+    body: html`<p class="error">Não foi possível entender o envio. Volte e tente de novo.</p>`,
+  });
+}
+
 export function errorPage(user: SessionUser | null): string {
   return layout({
     title: 'Erro',

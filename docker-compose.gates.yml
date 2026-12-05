@@ -1,0 +1,27 @@
+# Projeto isolado dos gates (npm run gates). Nada aqui expõe porta no host, e o runGate
+# derruba tudo (down -v) ao terminar. O nome do projeto e a tag da imagem vêm do runGate.
+services:
+  db-test:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca_test
+    command: ["postgres", "-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off"]
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  gates:
+    build: .
+    image: ${GATES_IMAGE:-catraca-gates:local}
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db-test:5432/catraca_test
+    depends_on:
+      db-test:
+        condition: service_healthy
+    command: ["node", "scripts/check.mjs"]

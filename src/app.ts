@@ -7,7 +7,7 @@ import { SESSION_COOKIE, resolveSession } from './auth/sessions.ts';
 import type { SessionUser } from './auth/types.ts';
 import type { Pool } from './db/pool.ts';
 import { sendPage } from './web/layout.ts';
-import { errorPage, notFoundPage } from './web/pages/errors.ts';
+import { badRequestPage, errorPage, notFoundPage } from './web/pages/errors.ts';
 import { webRoutes } from './web/routes.ts';
 
 declare module 'fastify' {
@@ -24,6 +24,13 @@ export interface AppOptions {
   logger?: boolean;
 }
 
+/** Status 4xx de um erro do Fastify (ex.: corpo mal formado), ou `undefined` para os demais. */
+function clientErrorStatus(error: unknown): number | undefined {
+  if (typeof error !== 'object' || error === null || !('statusCode' in error)) return undefined;
+  const { statusCode } = error;
+  return typeof statusCode === 'number' && statusCode >= 400 && statusCode < 500 ? statusCode : undefined;
+}
+
 export function isApiPath(url: string): boolean {
   return url === '/api' || url.startsWith('/api/') || url.startsWith('/api?');
 }
@@ -34,6 +41,32 @@ export async function buildApp({ pool, logger = false }: AppOptions): Promise<Fa
 
   app.decorate('db', pool);
   app.decorateRequest('user', null);
+
+  // Handlers de 404 e de erro ANTES de registrar as rotas: cada plugin registrado herda o handler
+  // vigente no momento do registro (encapsulamento do Fastify).
+  app.setNotFoundHandler((request, reply) => {
+    if (isApiPath(request.url)) {
+      return reply.code(404).send({ error: 'not_found' });
+    }
+    return sendPage(reply, notFoundPage(request.user), 404);
+  });
+
+  app.setErrorHandler((error, request, reply) => {
+    const status = clientErrorStatus(error) ?? 500;
+    if (status === 500) request.log.error(error);
+
+    if (isApiPath(request.url)) {
+      // Rota inexistente continua 404, mesmo que o corpo esteja mal formado. A F04 refina os erros
+      // das rotas da API de parceiros conforme o contrato fixo.
+      if (request.is404) return reply.code(404).send({ error: 'not_found' });
+      if (status < 500) return reply.code(status).send({ error: 'invalid_request' });
+      return reply.code(500).send({ error: 'internal_error' });
+    }
+
+    if (request.is404) return sendPage(reply, notFoundPage(request.user), 404);
+    if (status < 500) return sendPage(reply, badRequestPage(request.user), status);
+    return sendPage(reply, errorPage(request.user), 500);
+  });
 
   await app.register(cookie);
   await app.register(formbody);
@@ -48,21 +81,6 @@ export async function buildApp({ pool, logger = false }: AppOptions): Promise<Fa
 
   await app.register(authRoutes);
   await app.register(webRoutes);
-
-  app.setNotFoundHandler((request, reply) => {
-    if (isApiPath(request.url)) {
-      return reply.code(404).send({ error: 'not_found' });
-    }
-    return sendPage(reply, notFoundPage(request.user), 404);
-  });
-
-  app.setErrorHandler((error, request, reply) => {
-    request.log.error(error);
-    if (isApiPath(request.url)) {
-      return reply.code(500).send({ error: 'internal_error' });
-    }
-    return sendPage(reply, errorPage(request.user), 500);
-  });
 
   return app;
 }

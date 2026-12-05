@@ -36,7 +36,9 @@ os repete.
 | `npm run gates` | roda os gates do projeto (`scripts/runGate.mjs`), testes automatizados incluídos | passa na `main`; funciona a partir de um clone limpo só com Node LTS e Docker (instala sozinho o que precisa, com `npm ci`); passa com a stack no ar **e** com ela parada; não usa as portas do host que o `up` usa; encerra todo container que iniciar, mesmo quando falha; não altera arquivo versionado; inclui o teste de concorrência da R07 |
 | `npm run seed` | roda a seed de novo | idempotente: rodar duas vezes não dá erro nem duplica dados; o `up` já a executa |
 
-Status: **ainda não implementados** — a F01 os entrega. Até lá, não existem.
+Status: implementados na F01. Os gates (`lint`, `typecheck`, `test-unit`, `test-integration`), o
+perfil de testes e a política de dados estão no [GATES.md](GATES.md); `npm run gates -- <ids>`
+roda só alguns gates.
 
 **Endereços e credenciais.** `$WEB` (produto), `$API` (API de parceiros), as credenciais da seed
 (organizador A, organizador B, participante) e a chave de parceiro são definidos na F01 e
@@ -58,6 +60,7 @@ documentados no README e na seção 11 deste arquivo.
 | README da entrega | `README.md` (criado na F01 com como rodar, endereços e credenciais; completado no fechamento, seção 12) |
 | PRD | `docs/PRD.md` |
 | Arquivo de estado | `docs/progress.json` |
+| Roteiro de acompanhamento (checklist por fase, para o usuário) | `docs/ROTEIRO.md` — marque os itens ao concluir cada etapa |
 | Pasta de cada feature | `docs/F<NN>-<nome-kebab>/` |
 | Spec, plano e contrato | `docs/F<NN>-<nome>/spec.md`, `plan.md`, `contract.md` |
 | Relatórios de avaliação | `docs/F<NN>-<nome>/avaliacoes/<stamp>.md` (+ `<stamp>.json` e a pasta `<stamp>/` de evidências) |
@@ -468,10 +471,12 @@ features: o plano de cada feature é o `plan.md` do `spec-writer`.
 
 ## 11. Checklist de entrega (100%)
 
-Preencha as credenciais e endereços aqui quando a F01 os definir.
+Endereços e credenciais (definidos na F01, iguais aos do README):
 
-- `$WEB`: _a definir na F01_ · `$API`: _a definir na F01_
-- Organizador A, organizador B, participante, chave de parceiro: _a definir na F01_
+- `$WEB`: `http://localhost:3000` · `$API`: `http://localhost:3000` (mesma origem; `CATRACA_PORT` muda a porta)
+- Organizador A: `organizador.a@catraca.local` · Organizador B: `organizador.b@catraca.local` ·
+  Participante: `participante@catraca.local` — senha `catraca123` para os três
+- Chave de parceiro (`X-Api-Key`): `catraca-parceiro-local`
 
 **Ambiente e harness**
 - [ ] Clone limpo + `npm run up` → produto acessível com a seed, sem outro passo.

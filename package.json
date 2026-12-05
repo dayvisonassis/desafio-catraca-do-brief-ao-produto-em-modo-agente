@@ -11,8 +11,13 @@
     "up": "node scripts/up.mjs",
     "down": "node scripts/down.mjs",
     "gates": "node scripts/runGate.mjs",
+    "gate:lint": "node scripts/runGate.mjs lint",
+    "gate:typecheck": "node scripts/runGate.mjs typecheck",
+    "gate:test-unit": "node scripts/runGate.mjs test-unit",
+    "gate:test-integration": "node scripts/runGate.mjs test-integration",
     "seed": "node scripts/seed.mjs",
     "start": "node src/server.ts",
+    "check": "node scripts/check.mjs",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit"
   },

@@ -10,14 +10,26 @@ export const MESSAGES = {
 } as const;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Caracteres de controle (inclui o byte NUL, que o Postgres recusa em texto UTF-8).
+// eslint-disable-next-line no-control-regex
+const CONTROL_CHARS = /[\u0000-\u001f\u007f]/;
 
-/** E-mail bem formado, até 254 caracteres. Também usado na compra pela API (F04). */
+export function hasControlChars(value: string): boolean {
+  return CONTROL_CHARS.test(value);
+}
+
+/** E-mail bem formado, até 254 caracteres, sem caracteres de controle. Também usado na API (F04). */
 export function isValidEmail(value: string): boolean {
-  return value.length <= 254 && EMAIL_PATTERN.test(value);
+  return value.length <= 254 && !hasControlChars(value) && EMAIL_PATTERN.test(value);
 }
 
 const signupSchema = z.object({
-  nome: z.string({ error: MESSAGES.name }).trim().min(1, MESSAGES.name).max(100, MESSAGES.nameTooLong),
+  nome: z
+    .string({ error: MESSAGES.name })
+    .trim()
+    .min(1, MESSAGES.name)
+    .max(100, MESSAGES.nameTooLong)
+    .refine((value) => !hasControlChars(value), MESSAGES.name),
   email: z
     .string({ error: MESSAGES.email })
     .trim()
@@ -51,9 +63,13 @@ export function parseSignup(body: Record<string, unknown>): SignupResult {
   return { ok: false, errors, values: { nome: text(body.nome), email: text(body.email) } };
 }
 
-/** Lê o formulário de login: e-mail normalizado e senha, ou `null` se faltar algum. */
+/**
+ * Lê o formulário de login: e-mail normalizado e senha, ou `null` se faltar algum ou se o e-mail
+ * tiver caractere de controle (o login então responde "E-mail ou senha inválidos").
+ */
 export function parseLogin(body: Record<string, unknown>): { email: string; senha: string } | null {
   const email = text(body.email).trim().toLowerCase();
   const senha = text(body.senha);
-  return email && senha ? { email, senha } : null;
+  if (!email || !senha || hasControlChars(email)) return null;
+  return { email, senha };
 }

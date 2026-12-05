@@ -1,0 +1,89 @@
+# Roteiro de implementação — Catraca
+
+Checklist único, na ordem em que o trabalho acontece, para acompanhar fase a fase. Cada fase só
+começa quando a anterior está concluída. O estado oficial de cada feature fica em
+[`docs/progress.json`](progress.json); este roteiro é a visão de acompanhamento.
+
+Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
+
+---
+
+## Fase 0 — Preparação ✅
+
+- [x] Desafio reconstruído em `REGRAS_DESAFIO.md` (fonte da verdade)
+- [x] Workflow `sdd-skills` analisado; skills do fluxo instaladas em `.claude/skills/` com adaptações locais (repositório de origem intocado)
+- [x] `AGENTS.md` escrito e revisado por subagente independente; `CLAUDE.md` aponta para ele
+- [x] Commit inicial e push para o repositório público (`c0e6d94`)
+
+## Fase 1 — PRD ✅
+
+- [x] `docs/PRD.md` com `prd-writer`: 7 features, Provides/Consumes, 17 dependências, 6 waves (wave 4 paralela), 63 critérios por feature + 19 cross-feature, R01–R13 citadas, fora de escopo
+- [x] `docs/progress.json` com as 7 features como "não iniciada"
+- [x] Commit e push (`c29aa01`)
+
+## Fase 2 — Wave 1: F01 Fundação (plataforma, harness e contas)
+
+- [x] Spec, plano e contrato com `spec-writer` — stack: Node 24 + TypeScript, Fastify, Postgres; gates no Docker; sem e2e (`0edf7b1`)
+- [x] Estágio 1 — projeto e harness: Dockerfile, compose, `npm run up` / `down` / `seed`, servidor mínimo (`af71aa3`)
+- [x] Estágio 2 — banco e seed: migrações, 3 contas fixas, chave de parceiro (`f4b5c21`)
+- [x] Estágio 3 — contas e acesso: cadastro, login, logout, guarda de `/organizador` (`a39e351`)
+- [ ] Estágio 4a — gates com `gate-builder`: `npm run gates`, `GATES.md`, harness de testes
+- [ ] Estágio 4b — testes unitários e de integração com as test-writers
+- [ ] Estágio 4c — README inicial e `AGENTS.md` atualizado (comandos, endereços, credenciais)
+- [ ] Estágio 4d — conferência do harness: clone limpo + `up`, `down` sem sobras, nova subida, gates com a stack no ar e parada
+- [ ] Verificação final do `implement-feature` e `progress.json` → "aguardando avaliação"
+- [ ] Avaliação por agente de contexto novo (`evaluator`) → relatório em `docs/F01-.../avaliacoes/`
+- [ ] Correção e nova avaliação até o relatório mais recente aprovar tudo (CLEAN)
+- [ ] Push
+
+## Fase 3 — Wave 2: F02 Eventos e vitrine
+
+- [ ] Spec, plano e contrato (`spec-writer`) e commit na `main`
+- [ ] Implementação (`implement-feature`): criar/editar/publicar (R01–R04), área do organizador com isolamento (R13), vitrine
+- [ ] Avaliação em contexto novo → CLEAN (com correções, se houver)
+- [ ] `npm run gates` verde na `main` e push
+
+## Fase 4 — Wave 3: F03 Compra de ingressos e gateway simulado
+
+- [ ] Spec, plano e contrato e commit na `main`
+- [ ] Implementação: serviço único de compra, vaga atômica (R05–R07), gateway assíncrono por prazo (R08), código e "Meus ingressos" (R09), lotação × ocupadas e preço por compra (R03)
+- [ ] Teste de concorrência da R07 nos gates (30 compras / lotação 5, repetido em eventos novos)
+- [ ] Avaliação em contexto novo → CLEAN
+- [ ] `npm run gates` verde na `main` e push
+
+## Fase 5 — Wave 4 (paralela): F04 API de parceiros + F05 Check-in
+
+- [ ] Specs das duas features (`spec-writer` em modo batch) e commit na `main`
+- [ ] Uma worktree e uma branch por feature (`feat/F04-…`, `feat/F05-…`), criadas a partir da `main` atualizada
+- [ ] Implementação **ao mesmo tempo** nas duas branches, com o primeiro commit de cada uma feito cedo (sem rebase, amend nem force-push)
+- [ ] Avaliação de cada feature na própria branch, em contexto novo → CLEAN
+- [ ] Um PR por feature no GitHub, mergeado com `gh pr merge --merge`; conflitos resolvidos (o `progress.json` sempre conflita)
+- [ ] Conferir a prova: o primeiro commit de cada PR é anterior ao último commit do outro
+- [ ] `npm run gates` verde na `main` (nova avaliação se a resolução de conflito mudou comportamento) e push
+- [ ] Links dos dois PRs anotados para o README
+
+## Fase 6 — Wave 5: F06 Painel do evento
+
+- [ ] Spec, plano e contrato e commit na `main`
+- [ ] Implementação: seis números com rótulos exatos, receita pelo preço de cada compra (R12)
+- [ ] Avaliação em contexto novo → CLEAN
+- [ ] `npm run gates` verde na `main` e push
+
+## Fase 7 — Wave 6: F07 Cancelamento de evento
+
+- [ ] Spec, plano e contrato e commit na `main`
+- [ ] Implementação: cancelamento irreversível, estornados/cancelados em até 10 s, resposta tardia do gateway ignorada (R11)
+- [ ] Avaliação em contexto novo → CLEAN (inclui os encontros com API, check-in e painel)
+- [ ] `npm run gates` verde na `main` e push
+
+## Fase 8 — Fechamento e entrega
+
+- [ ] README completo: como rodar, endereços, credenciais, mapa dos artefatos, links dos PRs da wave paralela, decisões (stack, R07, gateway assíncrono, isolamento da avaliação), regras de entrega
+- [ ] `AGENTS.md` atualizado (pastas reais das features, endereços e credenciais)
+- [ ] Commit e push
+- [ ] `git clone` do GitHub numa pasta vazia e Fluxo do avaliador inteiro (passos 1 a 18), seguindo só o README
+- [ ] Rajada do passo 15 repetida várias vezes em eventos novos
+- [ ] Relatórios imutáveis: cada um aparece num único commit (`git log --format="%h %ad" --date=iso -- <relatório>`)
+- [ ] `docs/progress.json`: as 7 features "concluída", com o caminho do relatório mais recente existente
+- [ ] Checklist de entrega da seção 11 do `AGENTS.md` inteiro marcado
+- [ ] Qualquer commit depois da rodada final → nova rodada a partir de clone limpo
