@@ -1,0 +1,9 @@
+evento publicado (lotação 5): evt_6z5xujeh3v3ecrd3
+POST /cadastro (nome, email=aval2.f04.1474025495@example.com, senha) -> 303 -> http://localhost:3104/
+buy X 0001 (1) -> {"ticketId":"tkt_jduxvdn6hix53nep","code":"G4G7N7YX","status":"pending"} 202 0.007171 
+buy X 0001 (2) -> {"ticketId":"tkt_nayvvfe6fp3yvmrt","code":"Z4TLWZAW","status":"pending"} 202 0.007630 
+códigos: G4G7N7YX / Z4TLWZAW (diferentes: sim)
+entrar com X (POST /entrar) -> 303 -> http://localhost:3104/
+GET /meus-ingressos como X: contém "Você ainda não tem ingressos.": 1; contém G4G7N7YX: 0; contém Z4TLWZAW: 0
+GET /meus-ingressos como P (participante@catraca.local): título? <h1>Meus ingressos</h1>; contém G4G7N7YX: 0; contém Z4TLWZAW: 0
+$ psql "select count(*) from tickets where buyer_email = 'X' and channel = 'api' and user_id is null" -> 2

@@ -30,12 +30,12 @@
     },
     "F04": {
       "name": "API de parceiros",
-      "state": "NOT_STARTED",
-      "status": "não iniciada",
-      "attempt": 0,
-      "lastEvaluationReport": null,
-      "lastEvaluatedCommit": null,
-      "updatedAt": "2026-12-04T22:40:15Z"
+      "state": "CLEAN",
+      "status": "concluída",
+      "attempt": 1,
+      "lastEvaluationReport": "docs/F04-api-de-parceiros/avaliacoes/2026-12-05T2120Z-68c5323.md",
+      "lastEvaluatedCommit": "68c5323dc8af97efee69a45739f7cdf68888495c",
+      "updatedAt": "2026-12-05T21:31:06Z"
     },
     "F05": {
       "name": "Check-in",

@@ -1,0 +1,16 @@
+evento publicado com vaga: evt_sebx5iozkx3ymsxq
+tickets antes: 0
+-d '{"cardNumber":"4000000000000001"}'                         -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+-d '{"buyerEmail":"ana@example.com"}'                          -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+-d '{"buyerEmail":"ana","cardNumber":"4000000000000001"}'      -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+-d '{"buyerEmail":"ana@example.com","cardNumber":"123"}'       -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+-d '{"buyerEmail":"ana@example.com","cardNumber":4000000000000001}' -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+-d '{"buyerEmail":null,"cardNumber":"4000000000000001"}'       -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+-d '{}'                                                        -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+-d '[]'                                                        -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+-d '{"buyerEmail":'                                            -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+(sem corpo, Content-Type: application/json)                    -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+x-www-form-urlencoded buyerEmail=ana%40example.com&cardNumber=4000000000000001 -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+tickets depois: 0
+--- corpo inválido em evento inexistente (ordem 422 antes de 404) ---
+POST /api/partner/events/evt_aaaaaaaaaaaaaaaa/purchases cartão 123 -> HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}

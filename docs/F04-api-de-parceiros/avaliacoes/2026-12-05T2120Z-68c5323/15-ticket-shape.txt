@@ -1,0 +1,14 @@
+Ingresso da API (09-purchase-accepted): ticketId=tkt_s55uxhvivay6xk2k code=CQ3W4RDQ evento=evt_dxl26yqustsmnurh
+$ curl -s -i -H "X-Api-Key: catr…" "$API/api/partner/tickets/tkt_s55uxhvivay6xk2k"
+HTTP/1.1 200 OK | content-type: application/json; charset=utf-8
+{"ticketId":"tkt_s55uxhvivay6xk2k","code":"CQ3W4RDQ","eventId":"evt_dxl26yqustsmnurh","status":"confirmed","checkedIn":false}
+keys -> checkedIn,code,eventId,status,ticketId
+tipo de checkedIn: boolean
+
+Ingresso da vitrine de P (código 6NTF9N4U, visto em Meus ingressos no navegador — 14-xf07):
+$ psql "select id from tickets where code = '6NTF9N4U'" -> tkt_xmiowze5nwgxdwmi
+$ curl -s -i ... /api/partner/tickets/tkt_xmiowze5nwgxdwmi
+HTTP/1.1 200 OK | content-type: application/json; charset=utf-8
+{"ticketId":"tkt_xmiowze5nwgxdwmi","code":"6NTF9N4U","eventId":"evt_7zh3hnjuwykamyor","status":"confirmed","checkedIn":false}
+keys -> checkedIn,code,eventId,status,ticketId
+$ psql "select status, channel from tickets where id = 'tkt_xmiowze5nwgxdwmi'" -> confirmed|web

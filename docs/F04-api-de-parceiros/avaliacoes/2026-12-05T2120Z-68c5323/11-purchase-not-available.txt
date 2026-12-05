@@ -1,0 +1,7 @@
+rascunho de A: evt_q3ufy6an544eidzg (draft)
+publicado de A: evt_xqsz6pznxz56q2md; $ psql "update events set status = 'cancelled' where id = '$C'" -> UPDATE 1
+POST /api/partner/events/evt_aaaaaaaaaaaaaaaa/purchases    -> HTTP/1.1 404 Not Found | content-type: application/json; charset=utf-8 | {"error":"event_not_available"}
+POST /api/partner/events/qualquer/purchases                -> HTTP/1.1 404 Not Found | content-type: application/json; charset=utf-8 | {"error":"event_not_available"}
+POST /api/partner/events/evt_q3ufy6an544eidzg/purchases    -> HTTP/1.1 404 Not Found | content-type: application/json; charset=utf-8 | {"error":"event_not_available"}
+POST /api/partner/events/evt_xqsz6pznxz56q2md/purchases    -> HTTP/1.1 404 Not Found | content-type: application/json; charset=utf-8 | {"error":"event_not_available"}
+$ psql "select count(*) from tickets where event_id in ('$D','$C')" -> 0

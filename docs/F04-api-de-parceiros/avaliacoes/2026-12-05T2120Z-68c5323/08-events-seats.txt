@@ -1,0 +1,13 @@
+evento 1 (lotação 2, 100,00): evt_w3kdce36kouxzdwv
+listagem inicial: {"id":"evt_w3kdce36kouxzdwv","name":"Aval2 F04 Vagas 19845","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":2}
+buy a@example.com 4000000000000003 -> {"ticketId":"tkt_i34ypb6v7k7wff2m","code":"DDSV2WTX","status":"pending"} 202 0.009792 
+listagem: {"id":"evt_w3kdce36kouxzdwv","name":"Aval2 F04 Vagas 19845","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":1}
+buy b@example.com 4000000000000003 -> {"ticketId":"tkt_o6bgguwi5iykujfp","code":"SFQAGCAW","status":"pending"} 202 0.014407 
+listagem (esgotado continua listado): {"id":"evt_w3kdce36kouxzdwv","name":"Aval2 F04 Vagas 19845","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":0}
+evento 2 (lotação 2): evt_furcg6h6gadruuuh
+buy c@example.com 4000000000000002 -> {"ticketId":"tkt_pxv6ypevqqnfg6oj","code":"B7F5TSBA","status":"pending"} 202 0.008668 
+listagem logo depois (21:23:29): {"id":"evt_furcg6h6gadruuuh","name":"Aval2 F04 Recusa 17537","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":1}
+listagem passados 5 s (21:23:34): {"id":"evt_furcg6h6gadruuuh","name":"Aval2 F04 Recusa 17537","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":2}
+status no banco do ingresso de c@: declined
+A edita o preço do evento 1 para 150,00 (POST /organizador/eventos/$E1/editar): 303 -> http://localhost:3104/organizador/eventos/evt_w3kdce36kouxzdwv?aviso=salvo
+listagem: {"id":"evt_w3kdce36kouxzdwv","name":"Aval2 F04 Vagas 19845","startsAt":"2027-01-05T21:00:00-03:00","priceCents":15000,"availableSeats":0}

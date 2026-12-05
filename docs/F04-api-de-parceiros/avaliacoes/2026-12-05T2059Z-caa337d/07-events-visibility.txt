@@ -1,0 +1,8 @@
+rascunho criado por POST /organizador/eventos: evt_hubohkbsljzzm3ol; status no banco: draft
+listagem com o rascunho: AUSENTE
+Publicar: 303 http://localhost:3104/organizador/eventos/evt_hubohkbsljzzm3ol?aviso=publicado
+listagem depois de publicar: {"id":"evt_hubohkbsljzzm3ol","name":"Avaliacao F04 Rascunho 351","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":2}
+segundo evento: evt_vq2lhidl5pvxzttl; publicar: 303 http://localhost:3104/organizador/eventos/evt_vq2lhidl5pvxzttl?aviso=publicado
+listagem antes do cancelamento: {"id":"evt_vq2lhidl5pvxzttl","name":"Avaliacao F04 Cancelado 23583","startsAt":"2027-01-05T21:00:00-03:00","priceCents":5000,"availableSeats":3}
+psql update events set status = 'cancelled' where id = 'evt_vq2lhidl5pvxzttl' -> UPDATE 1
+listagem depois do cancelamento: AUSENTE

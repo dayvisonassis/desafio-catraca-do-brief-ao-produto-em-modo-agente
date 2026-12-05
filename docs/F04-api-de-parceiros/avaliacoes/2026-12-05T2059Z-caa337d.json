@@ -1,0 +1,24 @@
+{
+  "feature": "F04",
+  "attempt": 0,
+  "status": "FAIL",
+  "contract": "docs/F04-api-de-parceiros/contract.md",
+  "report": "docs/F04-api-de-parceiros/avaliacoes/2026-12-05T2059Z-caa337d.md",
+  "evaluatedAt": "2026-12-05T20:59:58Z",
+  "commit": "caa337d8fa92be3d4adde0ed77f4a08dbba71505",
+  "branch": "feat/F04-api-de-parceiros",
+  "tool": "Claude Code 2.1.330",
+  "model": "claude-opus-5-5",
+  "failures": [
+    {
+      "kind": "test",
+      "ref": "test-integration",
+      "message": "Cobertura de contrato que falta (Test-suite hint: API-PURCHASE-01 -> integration). Critério api-purchase-not-available: '404 e corpo exato {\"error\":\"event_not_available\"} nos quatro' — pela convenção do contrato, 'corpo exato' inclui Content-Type: application/json; charset=utf-8. Valor não coberto: o Content-Type 'application/json; charset=utf-8' das quatro respostas 404 (evento inexistente evt_aaaaaaaaaaaaaaaa, id mal formado 'qualquer', rascunho e publicado posto 'cancelled'). O teste existente 'evento inexistente, id mal formado, rascunho ou cancelado responde 404 {\"error\":\"event_not_available\"} sem criar ingresso' em test/integration/partnerPurchase.test.ts (linha 170) afere só status, corpo e a contagem de ingressos; falta só a asserção do tipo. O produto já responde com esse Content-Type nos quatro casos (verificado na stack): nenhum código de produção muda.",
+      "location": "test/integration/partnerPurchase.test.ts:170 (teste existente do critério, sem a asserção do Content-Type)",
+      "evidence": "docs/F04-api-de-parceiros/avaliacoes/2026-12-05T2059Z-caa337d/11-purchase-not-available.txt — os quatro 'HTTP/1.1 404 Not Found | content-type: application/json; charset=utf-8 | {\"error\":\"event_not_available\"}'; no teste: const notAvailable = { status: 404, body: EVENT_NOT_AVAILABLE } (sem type)",
+      "testSuite": "integration",
+      "targetFile": "src/partner/routes.ts"
+    }
+  ],
+  "pending": []
+}

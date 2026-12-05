@@ -1,0 +1,10 @@
+evento: evt_hkxobdoiw4chtghm; publicar: 303 http://localhost:3104/organizador/eventos/evt_hkxobdoiw4chtghm?aviso=publicado
+buy consulta@example.com 4000000000000001 -> {"ticketId":"tkt_awph7omrvtka5zaf","code":"XZPER2QW","status":"pending"} 202 0.009702 
+GET /api/partner/tickets/tkt_awph7omrvtka5zaf -> HTTP/1.1 200 OK | content-type: application/json; charset=utf-8 | {"ticketId":"tkt_awph7omrvtka5zaf","code":"XZPER2QW","eventId":"evt_hkxobdoiw4chtghm","status":"pending","checkedIn":false}
+keys: checkedIn,code,eventId,status,ticketId
+--- vitrine (P): POST /eventos/evt_hkxobdoiw4chtghm/comprar cartao=4000000000000003 -> 303 http://localhost:3104/meus-ingressos?aviso=compra
+código do ingresso da vitrine (banco): 528CR9ND; aparece em Meus ingressos de P: 1 ocorrência(s)
+psql select id from tickets where code = '528CR9ND' -> tkt_4rmf5mtwd65kbw5q
+GET /api/partner/tickets/tkt_4rmf5mtwd65kbw5q -> HTTP/1.1 200 OK | content-type: application/json; charset=utf-8 | {"ticketId":"tkt_4rmf5mtwd65kbw5q","code":"528CR9ND","eventId":"evt_hkxobdoiw4chtghm","status":"pending","checkedIn":false}
+keys: checkedIn,code,eventId,status,ticketId
+psql select status from tickets where id = 'tkt_4rmf5mtwd65kbw5q' -> pending

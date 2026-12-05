@@ -1,0 +1,8 @@
+tickets antes: 2
+chave=no (a) | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | {"error":"unauthorized"}
+chave=no (b) | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | {"error":"unauthorized"}
+chave=no (c) | HTTP/1.1 401 Unauthorized | content-type: application/json; charset=utf-8 | {"error":"unauthorized"}
+chave=yes (a) | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+chave=yes (b) | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+chave=yes (c) | HTTP/1.1 422 Unprocessable Entity | content-type: application/json; charset=utf-8 | {"error":"invalid_request"}
+tickets depois: 2

@@ -1,0 +1,67 @@
+XF-07 / api-purchase-xf07 — passos no navegador real (playwright-cli 0.1.13, Chromium), como P
+(participante@catraca.local, logado pelo formulário /entrar). Evento: evt_7zh3hnjuwykamyor
+("Aval2 F04 XF07 13447", lotação 2, publicado por A). Horários em UTC.
+
+1) 21:25:23  P abre /eventos/evt_7zh3hnjuwykamyor -> "Vagas disponíveis: 2", campo "Número do cartão" e botão
+   "Comprar ingresso" (snapshot page-2026-12-05T21-25-23-418Z.yml, abaixo).
+2) 21:25:27.7 P preenche 4000000000000001 e clica "Comprar ingresso" -> /meus-ingressos?aviso=compra,
+   "Compra registrada. Aguardando o pagamento.", item "Aval2 F04 XF07 13447 ... pendente Código: 6NTF9N4U"
+   (1 vaga ocupada pela vitrine).
+3) t0 = 21:25:31.717Z  compra pela API com 4000000000000004 -> 202 pending (14-xf07-xf08-chain.log).
+4) 21:25:38.104–38.644 (t0+6,4 s a t0+6,9 s)  P abre a vitrine $WEB/ -> o item do evento mostra
+   "Ingressos esgotados" (snapshot page-2026-12-05T21-25-38-392Z.yml; screenshot 14-xf07-vitrine.png,
+   último item da lista; recorte 14-xf07-vitrine-item.png). Texto do item lido por eval às 21:25:45 (t0+14 s):
+   "Aval2 F04 XF07 13447 | 05/01/2027 21:00 | Casa de Shows | R$ 100,00 | Ingressos esgotados"
+5) 21:25:50.517–53.041 (t0+18,8 s a t0+21,3 s)  P abre /eventos/evt_7zh3hnjuwykamyor -> "Vagas disponíveis: 0",
+   seção "Ingressos" com "Ingressos esgotados" no lugar do formulário; document.querySelector('form[action*=comprar]')
+   -> null ("form": false) (snapshot page-2026-12-05T21-25-50-700Z.yml; screenshot 14-xf07-pagina-evento.png).
+6) Durante todo esse intervalo a consulta de $T2 (a cada 0,5 s, 14-xf07-xf08-chain.log) respondeu "pending"
+   até t0+31,62 s.
+
+--- snapshot 1 (página do evento antes da compra) ---
+  - main [ref=e10]:
+    - heading "Aval2 F04 XF07 13447" [level=1] [ref=e11]
+    - generic [ref=e12]:
+      - term [ref=e13]: Data e hora de início
+      - definition [ref=e14]: 05/01/2027 21:00
+      - term [ref=e15]: Local
+      - definition [ref=e16]: Casa de Shows
+      - term [ref=e17]: Preço
+      - definition [ref=e18]: R$ 100,00
+    - paragraph [ref=e19]: "Vagas disponíveis: 2"
+    - generic [ref=e20]:
+      - heading "Ingressos" [level=2] [ref=e21]
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - text: Número do cartão
+          - textbox "Número do cartão" [ref=e24]
+        - button "Comprar ingresso" [ref=e25]
+--- snapshot 2 (depois da compra na vitrine) ---
+  - main [ref=e10]:
+    - heading "Meus ingressos" [level=1] [ref=e11]
+    - paragraph [ref=e12]: Compra registrada. Aguardando o pagamento.
+    - list [ref=e13]:
+      - listitem [ref=e14]: "Aval2 F04 XF07 13447 05/01/2027 21:00 pendente Código: 6NTF9N4U Valor pago: R$ 100,00"
+      - listitem [ref=e15]: "Avaliacao F04 XF07 14786 05/01/2027 21:00 confirmado Código: DWAB33SK Valor pago: R$ 100,00"
+--- snapshot 4 (vitrine, item do evento) ---
+231-      - listitem [ref=e196]:
+232:        - link "Aval2 F04 XF07 13447" [ref=e197] [cursor=pointer]:
+233-          - /url: /eventos/evt_7zh3hnjuwykamyor
+234-        - generic [ref=e198]: 05/01/2027 21:00
+235-        - generic [ref=e199]: Casa de Shows
+236-        - generic [ref=e200]: R$ 100,00
+237-        - generic [ref=e201]: Ingressos esgotados
+--- snapshot 5 (página do evento depois da compra pela API) ---
+  - main [ref=e10]:
+    - heading "Aval2 F04 XF07 13447" [level=1] [ref=e11]
+    - generic [ref=e12]:
+      - term [ref=e13]: Data e hora de início
+      - definition [ref=e14]: 05/01/2027 21:00
+      - term [ref=e15]: Local
+      - definition [ref=e16]: Casa de Shows
+      - term [ref=e17]: Preço
+      - definition [ref=e18]: R$ 100,00
+    - paragraph [ref=e19]: "Vagas disponíveis: 0"
+    - generic [ref=e20]:
+      - heading "Ingressos" [level=2] [ref=e21]
+      - paragraph [ref=e22]: Ingressos esgotados

@@ -1,0 +1,24 @@
+== rodada 1: evento novo publicado por A, lotação 5, preço 10,00: evt_hf7po2a56zsfldam
+$ seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "$API/api/partner/events/$EV/purchases" -H "X-Api-Key: catr…" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000000000000001"}' | sort | uniq -c
+      5 202
+     25 409
+$ psql "select count(*) from tickets where event_id = '$EV' and status in ('pending','confirmed')" -> 5
+$ psql "select count(*) from tickets where event_id = '$EV' and status = 'confirmed'" -> 5 (lido 3.13 s depois da rajada)
+listagem: {"id":"evt_hf7po2a56zsfldam","name":"Aval2 F04 Rajada 1 14516","startsAt":"2027-01-05T21:00:00-03:00","priceCents":1000,"availableSeats":0}
+$ psql "select status, count(*) from tickets where event_id = '$EV' group by status" -> confirmed|5 
+== rodada 2: evento novo publicado por A, lotação 5, preço 10,00: evt_oggmj6w73tl4ckyh
+$ seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "$API/api/partner/events/$EV/purchases" -H "X-Api-Key: catr…" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000000000000001"}' | sort | uniq -c
+      5 202
+     25 409
+$ psql "select count(*) from tickets where event_id = '$EV' and status in ('pending','confirmed')" -> 5
+$ psql "select count(*) from tickets where event_id = '$EV' and status = 'confirmed'" -> 5 (lido 3.23 s depois da rajada)
+listagem: {"id":"evt_oggmj6w73tl4ckyh","name":"Aval2 F04 Rajada 2 209","startsAt":"2027-01-05T21:00:00-03:00","priceCents":1000,"availableSeats":0}
+$ psql "select status, count(*) from tickets where event_id = '$EV' group by status" -> confirmed|5 
+== rodada 3: evento novo publicado por A, lotação 5, preço 10,00: evt_veb5qozzryhhucak
+$ seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "$API/api/partner/events/$EV/purchases" -H "X-Api-Key: catr…" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000000000000001"}' | sort | uniq -c
+      5 202
+     25 409
+$ psql "select count(*) from tickets where event_id = '$EV' and status in ('pending','confirmed')" -> 5
+$ psql "select count(*) from tickets where event_id = '$EV' and status = 'confirmed'" -> 5 (lido 3.26 s depois da rajada)
+listagem: {"id":"evt_veb5qozzryhhucak","name":"Aval2 F04 Rajada 3 3038","startsAt":"2027-01-05T21:00:00-03:00","priceCents":1000,"availableSeats":0}
+$ psql "select status, count(*) from tickets where event_id = '$EV' group by status" -> confirmed|5 

@@ -1,0 +1,6 @@
+evento: evt_ibijhh7yzyzejexq (lotacao 1); publicar: 303 http://localhost:3104/organizador/eventos/evt_ibijhh7yzyzejexq?aviso=publicado
+buy a@example.com 4000000000000003 -> {"ticketId":"tkt_vbf6i37xaitknqpj","code":"28DCVLC2","status":"pending"} 202 0.013317 
+buy b@example.com 4000000000000001 -> HTTP/1.1 409 Conflict | content-type: application/json; charset=utf-8 | {"error":"sold_out"}
+psql select count(*) from tickets where event_id = 'evt_ibijhh7yzyzejexq' -> 1
+mesmo evento esgotado, cardNumber 123 -> HTTP/1.1 422 Unprocessable Entity | {"error":"invalid_request"}
+listagem: {"id":"evt_ibijhh7yzyzejexq","name":"Avaliacao F04 Esgotado 4095","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":0}

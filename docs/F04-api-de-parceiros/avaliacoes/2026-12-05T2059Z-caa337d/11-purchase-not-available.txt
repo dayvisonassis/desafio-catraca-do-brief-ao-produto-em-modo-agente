@@ -1,0 +1,8 @@
+rascunho: evt_hgxail2f3izpkp6w (status draft)
+publicado: evt_ssrykk7rzgaflp3r; publicar: 303 http://localhost:3104/organizador/eventos/evt_ssrykk7rzgaflp3r?aviso=publicado
+psql update events set status = 'cancelled' where id = 'evt_ssrykk7rzgaflp3r' -> UPDATE 1
+POST /api/partner/events/evt_aaaaaaaaaaaaaaaa/purchases | HTTP/1.1 404 Not Found | content-type: application/json; charset=utf-8 | {"error":"event_not_available"}
+POST /api/partner/events/qualquer/purchases | HTTP/1.1 404 Not Found | content-type: application/json; charset=utf-8 | {"error":"event_not_available"}
+POST /api/partner/events/evt_hgxail2f3izpkp6w/purchases | HTTP/1.1 404 Not Found | content-type: application/json; charset=utf-8 | {"error":"event_not_available"}
+POST /api/partner/events/evt_ssrykk7rzgaflp3r/purchases | HTTP/1.1 404 Not Found | content-type: application/json; charset=utf-8 | {"error":"event_not_available"}
+psql select count(*) from tickets where event_id in ('evt_hgxail2f3izpkp6w','evt_ssrykk7rzgaflp3r') -> 0

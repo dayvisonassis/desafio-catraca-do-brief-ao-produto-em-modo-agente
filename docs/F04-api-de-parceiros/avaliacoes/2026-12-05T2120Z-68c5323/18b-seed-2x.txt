@@ -1,0 +1,14 @@
+$ npm run seed (1)
+
+> catraca@1.0.0 seed
+> node scripts/seed.mjs
+
+Seed aplicada: 2 organizadores, 1 participante e a chave de parceiro.
+exit=0
+$ npm run seed (2)
+
+> catraca@1.0.0 seed
+> node scripts/seed.mjs
+
+Seed aplicada: 2 organizadores, 1 participante e a chave de parceiro.
+exit=0

@@ -1,0 +1,9 @@
+A cria pelo formulário (POST /organizador/eventos), sem publicar: D=evt_e7zzkctpbwefqkg6
+status no banco: draft
+listagem com o rascunho: (ausente da listagem)
+A publica (POST /organizador/eventos/$D/publicar): 303 -> http://localhost:3104/organizador/eventos/evt_e7zzkctpbwefqkg6?aviso=publicado
+listagem depois de publicar: {"id":"evt_e7zzkctpbwefqkg6","name":"Aval2 F04 Rascunho 11361","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":2}
+segundo evento publicado: C=evt_j66b43icq66w5eaa
+listagem com C publicado: {"id":"evt_j66b43icq66w5eaa","name":"Aval2 F04 ACancelar 15724","startsAt":"2027-01-05T21:00:00-03:00","priceCents":10000,"availableSeats":2}
+$ psql "update events set status = 'cancelled' where id = '$C'" -> UPDATE 1
+listagem depois do cancelamento: (ausente da listagem)

@@ -1,0 +1,21 @@
+=== rodada 1: evento evt_x3ats6fsrezpwuin (lotacao 5, preco 10,00); publicar: 303 http://localhost:3104/organizador/eventos/evt_x3ats6fsrezpwuin?aviso=publicado
+$ seq 30 | xargs -P 30 -I{} curl ... -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000000000000001"}' | sort | uniq -c
+      5 202
+     25 409
+ocupando vaga (pending,confirmed): 5
+confirmed = 5 em 5.39 s após a rajada
+total de ingressos do evento: 5; listagem: {"id":"evt_x3ats6fsrezpwuin","name":"Avaliacao F04 Rajada 1 11374","startsAt":"2027-01-05T21:00:00-03:00","priceCents":1000,"availableSeats":0}
+=== rodada 2: evento evt_bmo4c5tzc3mexfoq (lotacao 5, preco 10,00); publicar: 303 http://localhost:3104/organizador/eventos/evt_bmo4c5tzc3mexfoq?aviso=publicado
+$ seq 30 | xargs -P 30 -I{} curl ... -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000000000000001"}' | sort | uniq -c
+      5 202
+     25 409
+ocupando vaga (pending,confirmed): 5
+confirmed = 5 em 5.14 s após a rajada
+total de ingressos do evento: 5; listagem: {"id":"evt_bmo4c5tzc3mexfoq","name":"Avaliacao F04 Rajada 2 9356","startsAt":"2027-01-05T21:00:00-03:00","priceCents":1000,"availableSeats":0}
+=== rodada 3: evento evt_htjhtrdumwdlawfa (lotacao 5, preco 10,00); publicar: 303 http://localhost:3104/organizador/eventos/evt_htjhtrdumwdlawfa?aviso=publicado
+$ seq 30 | xargs -P 30 -I{} curl ... -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000000000000001"}' | sort | uniq -c
+      5 202
+     25 409
+ocupando vaga (pending,confirmed): 5
+confirmed = 5 em 5.22 s após a rajada
+total de ingressos do evento: 5; listagem: {"id":"evt_htjhtrdumwdlawfa","name":"Avaliacao F04 Rajada 3 9191","startsAt":"2027-01-05T21:00:00-03:00","priceCents":1000,"availableSeats":0}

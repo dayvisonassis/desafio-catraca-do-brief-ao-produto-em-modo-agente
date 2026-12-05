@@ -1,0 +1,52 @@
+// Cadeia XF-07 -> XF-08 na stack do up (avaliação F04). Uso: node chain.mjs <API> <KEY> <EV> <log>
+import { appendFileSync, writeFileSync } from 'node:fs';
+const [api, key, ev, logFile] = process.argv.slice(2);
+writeFileSync(logFile, '');
+const log = (s) => { const line = `${new Date().toISOString()} ${s}`; appendFileSync(logFile, line + '\n'); console.log(line); };
+const mask = (s) => s.replaceAll(key, 'catr…');
+const H = { 'X-Api-Key': key, 'Content-Type': 'application/json' };
+async function buy(email, card) {
+  const r = await fetch(`${api}/api/partner/events/${ev}/purchases`, { method: 'POST', headers: H, body: JSON.stringify({ buyerEmail: email, cardNumber: card }) });
+  return { status: r.status, text: await r.text() };
+}
+async function consult(t) { const r = await fetch(`${api}/api/partner/tickets/${t}`, { headers: { 'X-Api-Key': key } }); return { status: r.status, text: await r.text() }; }
+async function seats() { const r = await fetch(`${api}/api/partner/events`, { headers: { 'X-Api-Key': key } }); const a = JSON.parse(await r.text()); return JSON.stringify(a.find((e) => e.id === ev) ?? '(ausente)'); }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const b2 = await buy('t2@example.com', '4000000000000004');
+const t0 = Date.now();
+const el = () => ((Date.now() - t0) / 1000).toFixed(2).padStart(6);
+log(`t0 | buy t2@example.com 4000000000000004 -> ${b2.status} ${b2.text}`);
+const T2 = JSON.parse(b2.text).ticketId;
+log(`t0+${el()}s | listagem: ${await seats()}`);
+const b3 = await buy('t3@example.com', '4000000000000001');
+log(`t0+${el()}s | buy t3@example.com 4000000000000001 -> ${b3.status} ${b3.text}`);
+const c = await consult(T2);
+log(`t0+${el()}s | consulta $T2 -> ${c.status} ${c.text}`);
+log('PRONTO_PARA_NAVEGADOR');
+// Consulta de $T2 a cada 0,5 s até sair de pending (limite t0+60 s)
+let last;
+while (Date.now() - t0 < 60_000) {
+  const r = await consult(T2);
+  const st = JSON.parse(r.text).status;
+  log(`t0+${el()}s | consulta $T2 -> ${r.status} ${r.text}`);
+  last = st;
+  if (st !== 'pending') break;
+  await sleep(500);
+}
+log(`RESULTADO $T2: ${last} em t0+${el()}s`);
+log(`t0+${el()}s | listagem: ${await seats()}`);
+const b4 = await buy('t4@example.com', '4000000000000001');
+const t1 = Date.now();
+const el1 = () => ((Date.now() - t1) / 1000).toFixed(2).padStart(5);
+log(`t1 (resposta da compra) | buy t4@example.com 4000000000000001 -> ${b4.status} ${b4.text}`);
+const T3 = JSON.parse(b4.text).ticketId;
+let st3;
+while (Date.now() - t1 < 15_000) {
+  const r = await consult(T3);
+  st3 = JSON.parse(r.text).status;
+  log(`t1+${el1()}s | consulta $T3 -> ${r.status} ${r.text}`);
+  if (st3 !== 'pending') break;
+  await sleep(500);
+}
+log(`RESULTADO $T3: ${st3} em t1+${el1()}s`);
