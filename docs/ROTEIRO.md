@@ -69,7 +69,7 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 
 ## Fase 6 — Wave 5: F06 Painel do evento
 
-- [ ] Spec, plano e contrato e commit na `main`
+- [x] Spec, plano e contrato (`spec-writer`, auto-accept) e commit na `main` — 12 critérios em 3 superfícies; uma consulta agregada; seção "Painel" depois do check-in
 - [ ] Implementação: seis números com rótulos exatos, receita pelo preço de cada compra (R12)
 - [ ] Avaliação em contexto novo → CLEAN
 - [ ] `npm run gates` verde na `main` e push
