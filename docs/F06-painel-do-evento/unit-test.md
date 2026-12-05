@@ -50,7 +50,7 @@ Sem piso de cobertura.
   suíte: a contagem por status, o dono, a consulta única e a marcação são cobertos pela suíte
   `integration` (spec, seção 7).
 - Verificação final do `implement-feature` (passo 6.3, 2026-12-05): as strings do teste da Receita
-  tinham U+00A0 e U+0020 literais (invisíveis); foram reescritas como ` ` e ` `, sem mudar o
+  tinham U+00A0 e U+0020 literais (invisíveis); foram reescritas como `\u00a0` e `\u0020`, sem mudar o
   que o teste assevera. Rodada de novo, verde.
 
 ### Execution
