@@ -49,6 +49,9 @@ Sem piso de cobertura.
 - A consulta (`src/dashboard/repository.ts`) e a seção HTML (`src/dashboard/pages.ts`) não são desta
   suíte: a contagem por status, o dono, a consulta única e a marcação são cobertos pela suíte
   `integration` (spec, seção 7).
+- Verificação final do `implement-feature` (passo 6.3, 2026-12-05): as strings do teste da Receita
+  tinham U+00A0 e U+0020 literais (invisíveis); foram reescritas como ` ` e ` `, sem mudar o
+  que o teste assevera. Rodada de novo, verde.
 
 ### Execution
 
@@ -56,3 +59,4 @@ Sem piso de cobertura.
 |---|---|---|---|---|
 | 1 (constantes e `dashboardItems`) | `node --experimental-strip-types --test --test-reporter=spec test/unit/dashboardRules.test.ts` | 6 / 6 / 0 | 0,17–1,6 ms por teste | `notDeepEqual` nas chaves e na receita, e o valor esperado trocado nos outros quatro (`7`→`6`, `6`→`4`, `0`→`3` no cancelado, `1000`→`1.000`): 6 rodaram, exatamente os 6 do lote vermelhos na asserção invertida (linhas 33, 56, 65, 70, 78, 89); restaurado da cópia fora do repositório e rodado de novo: 6 / 6 / 0 |
 | Suíte inteira | `npm run gates -- lint typecheck test-unit` | 179 / 179 / 0 | `duration_ms` 763 (suíte) | — |
+| Reescrita dos escapes (passo 6.3) | `node --experimental-strip-types --test --test-reporter=spec test/unit/dashboardRules.test.ts`; depois `npm run gates` | 6 / 6 / 0; suíte 179 / 179 / 0 | — (asserção inalterada) |

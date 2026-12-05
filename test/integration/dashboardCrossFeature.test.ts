@@ -132,6 +132,11 @@ interface E1Run {
   t2AfterRead: string;
   refusedEdit: HttpResponse;
   acceptedEdit: HttpResponse;
+  /** `ticketId` de T2 (resposta da compra) e `GET /api/partner/tickets/{T2}` depois da recusa do gateway. */
+  t2TicketId: string;
+  t2Api: HttpResponse;
+  /** HTML da última leitura da gestão (passo 9). */
+  finalPage: string;
 }
 
 /**
@@ -154,6 +159,7 @@ async function runE1ThroughStep9(): Promise<E1Run> {
   const t2AfterRead = await statusOf(t2.code);
   const seats = [await apiSeats(event.id)];
   await waitStatus(t2.code, 'declined');
+  const t2Api = await partnerRequest(ctx.baseUrl, `/api/partner/tickets/${t2.ticketId}`);
   panels.push(await loadPanel(event.id));
   seats.push(await apiSeats(event.id));
 
@@ -168,9 +174,22 @@ async function runE1ThroughStep9(): Promise<E1Run> {
 
   const t4 = await buyByApi(event.id, 't4@example.com', '4000000000000001');
   await waitStatus(t4.code, 'confirmed');
-  panels.push(await loadPanel(event.id));
+  const final = await request(ctx.baseUrl, `/organizador/eventos/${event.id}`, { cookie: ownerCookie });
+  assert.equal(final.status, 200);
+  panels.push(panel(final.text));
 
-  return { event, codes: { c1, c2: t2.code, t3: t3.code, t4: t4.code }, panels, seats, t2AfterRead, refusedEdit, acceptedEdit };
+  return {
+    event,
+    codes: { c1, c2: t2.code, t3: t3.code, t4: t4.code },
+    panels,
+    seats,
+    t2AfterRead,
+    refusedEdit,
+    acceptedEdit,
+    t2TicketId: t2.ticketId,
+    t2Api,
+    finalPage: final.text,
+  };
 }
 
 /** 30 compras simultâneas pela API (0001) num evento novo de lotação 5 e R$ 10,00. */
@@ -232,6 +251,14 @@ describe('cadeias entre features até o painel', () => {
     const run = await runE1ThroughStep9();
 
     assert.equal(run.t2AfterRead, 'pending', 'T2 ainda pendente quando o painel foi lido');
+    assert.equal(run.t2Api.status, 200);
+    assert.deepEqual(run.t2Api.json(), {
+      ticketId: run.t2TicketId,
+      code: run.codes.c2,
+      eventId: run.event.id,
+      status: 'declined',
+      checkedIn: false,
+    });
     assert.deepEqual(run.seats, [0, 1]);
     assert.equal(run.refusedEdit.status, 422);
     assert.ok(run.refusedEdit.text.includes(BELOW_OCCUPIED_2));
@@ -246,6 +273,8 @@ describe('cadeias entre features até o painel', () => {
       panelOf(2, 0, 0, 1, 'R$ 200,00', 0),
       panelOf(3, 0, 0, 0, 'R$ 350,00', 0),
     ]);
+    assert.ok(run.finalPage.includes('data-metric="revenue">R$\u0020350,00</dd>'), 'Receita com espaço comum');
+    assert.equal(run.finalPage.includes('\u00a0'), false, 'nenhum espaço não separável na página');
 
     const { rows } = await ctx.pool.query<{ channel: string; status: string; price_cents: number }>(
       'SELECT channel, status, price_cents FROM tickets WHERE event_id = $1 ORDER BY created_at, id',
@@ -326,6 +355,15 @@ describe('cadeias entre features até o painel', () => {
     const other = await createPublishedEvent(ctx.baseUrl, ownerCookie, { capacity: 2, price: '20,00' });
     const refused = await buyByApi(other.id, 'recusa@example.com', '4000000000000002');
     await waitStatus(refused.code, 'declined');
+    const refusedTicket = await partnerRequest(ctx.baseUrl, `/api/partner/tickets/${refused.ticketId}`);
+    assert.equal(refusedTicket.status, 200);
+    assert.deepEqual(refusedTicket.json(), {
+      ticketId: refused.ticketId,
+      code: refused.code,
+      eventId: other.id,
+      status: 'declined',
+      checkedIn: false,
+    });
     const notConfirmed = await checkin(other.id, refused.code);
 
     assert.equal(notConfirmed.status, 200);

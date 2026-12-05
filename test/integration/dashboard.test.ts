@@ -179,6 +179,10 @@ describe('painel na página de gestão (/organizador/eventos/:id)', () => {
       pages.map((page) => readDashboard(page.text).find((entry) => entry.label === 'Vagas disponíveis')?.value),
       ['10', '10', '0'],
     );
+    assert.deepEqual(
+      pages.map((page) => panel(page.text)),
+      [panelOf(0, 0, 0, 10, 'R$ 0,00', 0), panelOf(0, 0, 0, 10, 'R$ 0,00', 0), panelOf(0, 0, 0, 0, 'R$ 0,00', 0)],
+    );
   });
 
   test('o painel aparece na resposta do check-in e nas recusas da edição (AC-F06-01)', async () => {
@@ -234,8 +238,8 @@ describe('painel na página de gestão (/organizador/eventos/:id)', () => {
     assert.ok(asPublished.text.includes('Estado: <strong class="status">Publicado</strong>'));
     assert.deepEqual(panel(asDraft.text), panelOf(0, 0, 0, 7, 'R$ 0,00', 0));
     assert.deepEqual(panel(asPublished.text), panelOf(0, 0, 0, 7, 'R$ 0,00', 0));
-    assert.equal(revenueOf(asPublished.text), 'R$ 0,00');
-    assert.equal(asPublished.text.includes(' '), false, 'nenhum espaço não separável na página');
+    assert.equal(revenueOf(asPublished.text), 'R$\u00200,00');
+    assert.equal(asPublished.text.includes('\u00a0'), false, 'nenhum espaço não separável na página');
   });
 
   test('Confirmados inclui os que têm check-in, Check-ins só confirmados com check-in, Pendentes os pendentes e Vagas disponíveis segue a R05 (AC-F06-02)', async () => {
@@ -282,8 +286,8 @@ describe('painel na página de gestão (/organizador/eventos/:id)', () => {
     const first = await management(event.id);
     assert.equal(first.status, 200);
     assert.deepEqual(panel(first.text), panelOf(2, 1, 0, 7, 'R$ 200,00', 0));
-    assert.equal(revenueOf(first.text), 'R$ 200,00');
-    assert.equal(first.text.includes(' '), false, 'nenhum espaço não separável na página');
+    assert.equal(revenueOf(first.text), 'R$\u0020200,00');
+    assert.equal(first.text.includes('\u00a0'), false, 'nenhum espaço não separável na página');
 
     await setTicketStatus(r3, 'refunded');
     assert.deepEqual(await loadPanel(event.id), panelOf(1, 1, 0, 8, 'R$ 100,00', 1));
@@ -295,8 +299,8 @@ describe('painel na página de gestão (/organizador/eventos/:id)', () => {
     const last = await management(event.id);
     assert.equal(last.status, 200);
     assert.deepEqual(panel(last.text), panelOf(0, 0, 0, 10, 'R$ 0,00', 2));
-    assert.equal(revenueOf(last.text), 'R$ 0,00');
-    assert.equal(last.text.includes(' '), false, 'nenhum espaço não separável na página');
+    assert.equal(revenueOf(last.text), 'R$\u00200,00');
+    assert.equal(last.text.includes('\u00a0'), false, 'nenhum espaço não separável na página');
   });
 
   test('com dois confirmados a R$ 100,00 e um depois da mudança para R$ 150,00, a Receita é R$ 350,00 (AC-F06-04)', async () => {
@@ -318,7 +322,8 @@ describe('painel na página de gestão (/organizador/eventos/:id)', () => {
     const last = await management(event.id);
     assert.equal(last.status, 200);
     assert.deepEqual(panel(last.text), panelOf(3, 0, 0, 0, 'R$ 350,00', 0));
-    assert.equal(revenueOf(last.text), 'R$ 350,00');
+    assert.equal(revenueOf(last.text), 'R$\u0020350,00');
+    assert.equal(last.text.includes('\u00a0'), false, 'nenhum espaço não separável na página');
 
     const { rows } = await ctx.pool.query<{ price_cents: number }>(
       'SELECT price_cents FROM tickets WHERE event_id = $1 ORDER BY created_at, id',

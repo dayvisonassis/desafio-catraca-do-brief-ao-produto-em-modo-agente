@@ -77,8 +77,8 @@ describe('regras do painel', () => {
     const revenues = [35000, 0, 150000].map((revenueCents) => valueOf(dashboardItems(counts({ revenueCents })), 'revenue'));
     assert.deepEqual(revenues, ['R$ 350,00', 'R$ 0,00', 'R$ 1.500,00']);
     for (const revenue of revenues) {
-      assert.equal(revenue?.includes(' '), false);
-      assert.equal(revenue?.startsWith('R$ '), true);
+      assert.equal(revenue?.includes('\u00a0'), false);
+      assert.equal(revenue?.startsWith('R$\u0020'), true);
     }
   });
 
