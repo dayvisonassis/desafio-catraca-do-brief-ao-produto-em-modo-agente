@@ -60,13 +60,12 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 
 - [x] Specs das duas features (`spec-writer` em modo batch, um sub-agente por feature, com auto-accept) e commit na `main` — F04: 18 critérios em 5 superfícies, teste de concorrência pela API; F05: 16 critérios em 3 superfícies, check-in atômico
 - [x] Uma worktree e uma branch por feature: `../catraca-F04` (`feat/F04-api-de-parceiros`, porta 3104) e `../catraca-F05` (`feat/F05-check-in`, porta 3105), criadas de `92bc246`
-- [ ] **Retomar aqui:** dois agentes implementadores foram lançados ao mesmo tempo, um por worktree, com `implement-feature` (commit por estágio + push da branch). Na nova sessão: conferir `git -C ../catraca-F04 log` e `git -C ../catraca-F05 log`; se algum não terminou, relançar `implement-feature` na worktree (pula estágios já commitados); depois avaliação em contexto novo em cada branch, PRs e merge
-- [ ] Implementação **ao mesmo tempo** nas duas branches, com o primeiro commit de cada uma feito cedo (sem rebase, amend nem force-push)
-- [ ] Avaliação de cada feature na própria branch, em contexto novo → CLEAN
-- [ ] Um PR por feature no GitHub, mergeado com `gh pr merge --merge`; conflitos resolvidos (o `progress.json` sempre conflita)
-- [ ] Conferir a prova: o primeiro commit de cada PR é anterior ao último commit do outro
-- [ ] `npm run gates` verde na `main` (nova avaliação se a resolução de conflito mudou comportamento) e push
-- [ ] Links dos dois PRs anotados para o README
+- [x] Implementação **ao mesmo tempo** nas duas branches (dois agentes implementadores, um por worktree, lançados juntos); primeiro commit cedo e push comum, sem rebase, amend nem force-push — F04: `21d561b` → `caa337d`; F05: `4011ecd` → `e7e3c65`
+- [x] Avaliação de cada feature na própria branch, em contexto novo — F05: **CLEAN, 35 de 35** (`fbb7a7c`); F04: FAIL 48 de 49 (teste sem o `Content-Type` dos 404, `7fed373`) → correção pela `integration-test-writer` + validador (`90b6774`) → **CLEAN, 40 de 40** (`3146336`)
+- [x] Um PR por feature, mergeado com `gh pr merge --merge`: [#2 F04](https://github.com/dayvisonassis/desafio-catraca-do-brief-ao-produto-em-modo-agente/pull/2) (`56d3439`) e [#1 F05](https://github.com/dayvisonassis/desafio-catraca-do-brief-ao-produto-em-modo-agente/pull/1) (`07fe601`); `git merge main` na branch da F05 sem conflito (`33af803`)
+- [x] Prova conferida: #1 primeiro `4011ecd` 20:40:02Z < #2 último `3146336` 21:31:16Z; #2 primeiro `21d561b` 20:41:28Z < #1 último `33af803` 21:32:13Z
+- [x] `npm run gates` verde na `main` depois do último merge (173 unitários, 222 de integração; a árvore da `main` é a mesma testada na branch mesclada) e push
+- [x] Links dos dois PRs anotados para o README (acima)
 
 ## Fase 6 — Wave 5: F06 Painel do evento
 
