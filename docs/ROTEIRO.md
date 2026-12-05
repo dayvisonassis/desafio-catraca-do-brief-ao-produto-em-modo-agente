@@ -44,8 +44,8 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
   - [x] Estágio 2 — área do organizador: "Meus eventos", "Novo evento", página de gestão, editar e publicar; 36 testes de integração (`2e4c85b`)
   - [x] Estágio 3 — vitrine e página pública; 9 testes de integração (`3e803cf`); cobertura do contrato fechada (`77eaa2e`)
   - [x] Verificação final: gates verdes (111 unitários, 130 de integração), smoke no navegador, `progress.json` → "aguardando avaliação" (`1c50070`)
-- [ ] Avaliação em contexto novo → CLEAN (com correções, se houver)
-- [ ] `npm run gates` verde na `main` e push
+- [x] Avaliação em contexto novo → relatório `avaliacoes/2026-12-05T1754Z-ffa4dde.md`: **CLEAN, 47 de 47 itens**, na primeira avaliação (`32c2c95`); o achado (texto em Latin-1 gravado como veio) fica como está, por decisão do usuário
+- [x] `npm run gates` verde na `main` (rodado pelo avaliador no commit `ffa4dde`: 111 unitários, 130 de integração) e push
 
 ## Fase 4 — Wave 3: F03 Compra de ingressos e gateway simulado
 
