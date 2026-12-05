@@ -5,9 +5,13 @@ import { organizerAreaGuard } from './auth/guards.ts';
 import { authRoutes } from './auth/routes.ts';
 import { SESSION_COOKIE, resolveSession } from './auth/sessions.ts';
 import type { SessionUser } from './auth/types.ts';
+import { readGatewayDelayFactor } from './config.ts';
 import type { Pool } from './db/pool.ts';
 import { eventRoutes } from './events/routes.ts';
 import { showcaseRoutes } from './showcase/routes.ts';
+import { sweepIntervalMs } from './tickets/gateway.ts';
+import { ticketRoutes } from './tickets/routes.ts';
+import { type PaymentWorker, startPaymentWorker } from './tickets/worker.ts';
 import { sendPage } from './web/layout.ts';
 import { badRequestPage, errorPage, notFoundPage } from './web/pages/errors.ts';
 import { webRoutes } from './web/routes.ts';
@@ -24,6 +28,10 @@ declare module 'fastify' {
 export interface AppOptions {
   pool: Pool;
   logger?: boolean;
+  /** Fator de atraso do gateway simulado; padrão: `CATRACA_GATEWAY_DELAY_FACTOR` (ou 1). */
+  gatewayDelayFactor?: number;
+  /** Liga o worker de pagamentos (padrão `true`): começa no `onReady`, para no `onClose`. */
+  paymentWorker?: boolean;
 }
 
 /** Status 4xx de um erro do Fastify (ex.: corpo mal formado), ou `undefined` para os demais. */
@@ -38,7 +46,12 @@ export function isApiPath(url: string): boolean {
 }
 
 /** Monta o app: plugins, rotas e respostas de erro (HTML fora de `/api`, JSON dentro). */
-export async function buildApp({ pool, logger = false }: AppOptions): Promise<FastifyInstance> {
+export async function buildApp({
+  pool,
+  logger = false,
+  gatewayDelayFactor = readGatewayDelayFactor(),
+  paymentWorker = true,
+}: AppOptions): Promise<FastifyInstance> {
   const app = Fastify({ logger });
 
   app.decorate('db', pool);
@@ -84,7 +97,22 @@ export async function buildApp({ pool, logger = false }: AppOptions): Promise<Fa
   await app.register(authRoutes);
   await app.register(eventRoutes);
   await app.register(showcaseRoutes);
+  await app.register(ticketRoutes, { delayFactor: gatewayDelayFactor });
   await app.register(webRoutes);
+
+  // Worker do gateway simulado no processo do app (F03): cada pagamento tem o seu prazo no banco.
+  if (paymentWorker) {
+    let worker: PaymentWorker | undefined;
+    app.addHook('onReady', async () => {
+      worker = startPaymentWorker(pool, {
+        intervalMs: sweepIntervalMs(gatewayDelayFactor),
+        log: (error) => app.log.error({ err: error }, 'Falha ao processar pagamentos do gateway'),
+      });
+    });
+    app.addHook('onClose', async () => {
+      await worker?.stop();
+    });
+  }
 
   return app;
 }

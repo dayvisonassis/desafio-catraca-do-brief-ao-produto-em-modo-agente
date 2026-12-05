@@ -27,8 +27,16 @@ ${extra(event)}</li>
   return layout({ title: 'Vitrine', user, body });
 }
 
-/** Página pública de um evento à venda. `purchase` é a área de compra (F03). */
-export function publicEventPage(user: SessionUser | null, event: EventRecord, purchase: SafeHtml | string = ''): string {
+/**
+ * Página pública de um evento à venda. `purchase` é a área de compra e `availableSeats` as vagas
+ * disponíveis (R05), mostradas como "Vagas disponíveis: N" (F03).
+ */
+export function publicEventPage(
+  user: SessionUser | null,
+  event: EventRecord,
+  purchase: SafeHtml | string = '',
+  availableSeats?: number,
+): string {
   return layout({
     title: event.name,
     user,
@@ -37,6 +45,7 @@ export function publicEventPage(user: SessionUser | null, event: EventRecord, pu
 <dt>Local</dt><dd class="venue">${event.venue}</dd>
 <dt>Preço</dt><dd class="price">${formatBRL(event.priceCents)}</dd>
 </dl>
+${availableSeats === undefined ? '' : html`<p class="seats">Vagas disponíveis: ${availableSeats}</p>`}
 ${purchase}`,
   });
 }

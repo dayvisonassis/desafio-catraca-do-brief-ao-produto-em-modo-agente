@@ -33,7 +33,19 @@ morta à força, `npm run down` remove os projetos de gates que tenham sobrado.
 | 1 | `lint` | `eslint . --max-warnings=0` | Qualquer erro ou warning do ESLint 10 + typescript-eslint `recommended` em `src/`, `test/` e `scripts/` (`docs/` e `.claude/` ficam fora) |
 | 2 | `typecheck` | `tsc --noEmit` | Erro de tipo em `src/` e `test/` (`strict`, `erasableSyntaxOnly`, imports com extensão `.ts`) |
 | 3 | `test-unit` | `node --test --test-reporter=spec <test/unit/**/*.test.ts>` | Teste unitário falhando, **ou suíte sem nenhum teste** |
-| 4 | `test-integration` | `node --test --test-reporter=spec --test-concurrency=1 <test/integration/**/*.test.ts>` | Teste de integração falhando, ou suíte vazia |
+| 4 | `test-integration` | `CATRACA_GATEWAY_DELAY_FACTOR=0.05 node --test --test-reporter=spec --test-concurrency=1 <test/integration/**/*.test.ts>` | Teste de integração falhando (o de concorrência da R07 incluído), ou suíte vazia |
+
+**Variável de atraso do gateway (F03).** `CATRACA_GATEWAY_DELAY_FACTOR` multiplica os atrasos do
+gateway de pagamento simulado e o intervalo de varredura do worker de pagamentos (mínimo de 20 ms).
+- Sem ela (ou vazia), o fator é 1: os tempos do brief (`0001`/`0002`/outro final em 2 a 4,5 s;
+  `0003`/`0004` em 30 a 40 s; varredura a cada 200 ms).
+- **Só o comando do gate `test-integration` a define**, com `0.05` (rápido 100 a 225 ms, lento 1,5 a
+  2 s, varredura 20 ms), em `scripts/check.mjs`; os outros gates rodam com ela removida do ambiente,
+  e um valor do host não entra no container dos gates.
+- O `npm run up`, o `docker-compose.yml` e nenhum arquivo versionado da stack a definem: a stack do
+  `up` roda sempre com os tempos do brief.
+- Valor fora de `(0, 1]` ou que não é decimal simples faz o app falhar ao subir, com uma mensagem que
+  nomeia a variável.
 
 Não há gate `build` (o Node 24 executa o TypeScript direto, sem etapa de build; a imagem é
 construída a cada execução dos gates), nem `arch`, `deadcode`, `design-system`, `visual-contract`
@@ -64,8 +76,8 @@ fica CLEAN.
 
 | Suíte | Tipo | Fontes que cobre | Onde ficam e como se chamam | Gate |
 |---|---|---|---|---|
-| `unit` | unit | Módulos puros de `src/` que não precisam de banco nem de rede: `src/lib/**`, `src/auth/passwords.ts`, `src/auth/validation.ts`, funções puras de `src/partner/**` e, nas features seguintes, as regras de domínio sem I/O | `test/unit/**/<nome>.test.ts` | `test-unit` |
-| `integration` | integration | Rotas HTTP (`src/**/routes.ts`), repositórios e serviços que usam o banco, migrações e seed (`src/db/**`) | `test/integration/**/<nome>.test.ts` | `test-integration` |
+| `unit` | unit | Módulos puros de `src/` que não precisam de banco nem de rede: `src/lib/**`, `src/auth/passwords.ts`, `src/auth/validation.ts`, `src/events/validation.ts`, funções puras de `src/partner/**`, as regras da F03 (`src/tickets/codes.ts`, `src/tickets/card.ts`, `src/tickets/gateway.ts`, `availableSeats` de `src/tickets/seats.ts`, `readGatewayDelayFactor` e `loadConfig` de `src/config.ts`) e, nas features seguintes, as regras de domínio sem I/O | `test/unit/**/<nome>.test.ts` | `test-unit` |
+| `integration` | integration | Rotas HTTP (`src/**/routes.ts`), repositórios e serviços que usam o banco (inclusive o serviço de compra `src/tickets/purchase.ts` e o worker de pagamentos `src/tickets/worker.ts`, que sobe com o app), migrações e seed (`src/db/**`) | `test/integration/**/<nome>.test.ts` | `test-integration` |
 
 Um mesmo arquivo pode ter teste nas duas suítes (ex.: `src/auth/sessions.ts` tem lógica pura e
 acesso a banco); o tipo de teste necessário decide.
@@ -81,8 +93,10 @@ acesso a banco); o tipo de teste necessário decide.
 - Ambiente da suíte `unit`: nenhum (sem `DATABASE_URL`, sem rede, sem relógio real quando o
   comportamento depende de tempo — receba o relógio como argumento).
 - Ambiente da suíte `integration`: `DATABASE_URL` apontando para o `db-test` do projeto de gates
-  (definida pelo compose dos gates). Os arquivos rodam um por vez (`--test-concurrency=1`); cada
-  arquivo é um processo.
+  (definida pelo compose dos gates) e `CATRACA_GATEWAY_DELAY_FACTOR=0.05` (definida pelo comando do
+  gate, em `scripts/check.mjs`). Os arquivos rodam um por vez (`--test-concurrency=1`); cada
+  arquivo é um processo. O app de `startTestApp()` sobe com o worker de pagamentos ligado (opção
+  `paymentWorker` do `buildApp`, padrão `true`), que lê o fator da variável.
 
 ### Regras de teste do próprio projeto
 
@@ -109,11 +123,15 @@ Teste-semente do harness: `test/integration/harness.test.ts` (infraestrutura, n�
   nunca conte linhas de uma tabela inteira — filtre pelos ids ou e-mails que o próprio teste criou.
 - As contas da seed (`@catraca.local`) e a chave de parceiro só aparecem quando o próprio teste
   roda `seed(pool)`; nenhum teste as altera nem depende de estado mutável delas.
-- Testes que dependem de tempo (gateway, F03) encurtam os atrasos pela variável de ambiente que a
-  F03 definir; o modo padrão (sem a variável) continua com os tempos do brief.
-- A suíte `integration` inclui, a partir da F03, o **teste de concorrência da R07**: 30 compras
-  simultâneas por HTTP num evento de lotação 5 → exatamente 5 aceitas, repetido em vários eventos
-  novos, contra o mesmo motor de banco do `up`.
+- Testes que dependem de tempo (gateway, F03) contam com os atrasos encurtados por
+  `CATRACA_GATEWAY_DELAY_FACTOR=0.05` (ver "Gates") e esperam o worker por consulta repetida com
+  limite de tempo, nunca por pausa fixa; o modo padrão (sem a variável) continua com os tempos do
+  brief.
+- A suíte `integration` inclui, a partir da F03, o **teste de concorrência da R07**
+  (`test/integration/purchaseConcurrency.test.ts`): 30 compras simultâneas por HTTP num evento de
+  lotação 5 → exatamente 5 aceitas e 25 recusadas por falta de vaga, repetido em vários eventos
+  novos, contra o mesmo motor de banco (Postgres 16) e a mesma configuração de transação do `up`.
+  Ele roda em todo `npm run gates` (gate `test-integration`).
 
 ### Contador de consultas
 
@@ -127,8 +145,9 @@ O projeto não tem verificação de crescimento de consultas (N+1).
   redirecionamentos e os textos do HTML por HTTP, mas nada aqui clica, preenche formulário num
   navegador nem executa JavaScript de página. Cada controle de cada tela precisa ser exercitado à
   mão (`playwright-cli`) pelo implementador e pelo avaliador.
-- **Os tempos do gateway no modo padrão**: os testes podem encurtar os atrasos; os prazos reais
-  (5 s, 30–40 s, 45 s) só se confirmam na stack do `up`.
+- **Os tempos do gateway no modo padrão**: o gate `test-integration` encurta os atrasos (fator
+  0,05); as faixas de atraso têm teste unitário (`test/unit/gateway.test.ts`), mas os prazos reais
+  (5 s, 30–40 s, 45 s), contando a varredura do worker, só se confirmam na stack do `up`.
 - **Concorrência na stack do `up`**: o teste da R07 roda no banco dos gates, com o mesmo motor e a
   mesma configuração; a rajada do Fluxo do avaliador (passo 15) ainda precisa rodar na stack real.
 - **Qualidade visual**: fora do escopo do produto.

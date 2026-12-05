@@ -11,7 +11,7 @@ const pool = createPool(config.databaseUrl);
 await migrate(pool);
 await seed(pool);
 
-const app = await buildApp({ pool, logger: true });
+const app = await buildApp({ pool, logger: true, gatewayDelayFactor: config.gatewayDelayFactor });
 await app.listen({ host: '0.0.0.0', port: config.port });
 
 async function shutdown(): Promise<void> {
