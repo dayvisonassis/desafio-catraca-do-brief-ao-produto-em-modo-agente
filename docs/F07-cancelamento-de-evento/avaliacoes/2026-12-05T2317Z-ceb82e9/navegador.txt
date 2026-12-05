@@ -1,0 +1,62 @@
+# Passos no navegador real (playwright-cli 0.1.13, sessões a=organizador A, b=organizador B, p=participante, v=visitante).
+# 'resumo' = JSON da página: URL, títulos h2 do main, botões, avisos (.notice/.error), linha 'Estado:', textos da seção #cancelamento, formulários (método e action) e número de <script>.
+# 'diálogo/modal na saída do clique' = linhas da saída do playwright-cli com 'modal state' ou 'dialog' (0 = nenhuma caixa de diálogo do navegador).
+[20:20:29.597] === navegador: cancel-section (A)
+- Page URL: http://localhost:3000/organizador/eventos/evt_yxjumfljlwpianm4
+- Page Title: Rascunho 2019 — Catraca
+"{\"url\":\"/organizador/eventos/evt_yxjumfljlwpianm4\",\"h2\":[\"Evento\",\"Check-in\",\"Painel\"],\"buttons\":[\"Sair\",\"Salvar alterações\",\"Publicar\",\"Registrar entrada\"],\"notice\":[],\"estado\":\"Estado: Rascunho\",\"cancel\":[],\"forms\":[\"post /sair\",\"post /organizador/eventos/evt_yxjumfljlwpianm4/editar\",\"post /organizador/eventos/evt_yxjumfljlwpianm4/publicar\",\"post /organizador/eventos/evt_yxjumfljlwpianm4/checkin#check-in\"],\"scripts\":0}"
+grep: warning: stray \ before -
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\01-cancel-section-rascunho-evd.png)
+- Page URL: http://localhost:3000/organizador/eventos/evt_ceoiuhdjvnl5w4u7
+- Page Title: Seção 2019 — Catraca
+"{\"url\":\"/organizador/eventos/evt_ceoiuhdjvnl5w4u7\",\"h2\":[\"Evento\",\"Check-in\",\"Painel\",\"Cancelamento\"],\"buttons\":[\"Sair\",\"Salvar alterações\",\"Registrar entrada\",\"Cancelar evento\"],\"notice\":[],\"estado\":\"Estado: Publicado\",\"cancel\":[\"O cancelamento é irreversível: o evento sai da vitrine e da API de parceiros, os ingressos confirmados são estornados e os pendentes, cancelados.\"],\"forms\":[\"post /sair\",\"post /organizador/eventos/evt_ceoiuhdjvnl5w4u7/editar\",\"post /organizador/eventos/evt_ceoiuhdjvnl5w4u7/checkin#check-in\",\"get /organizador/eventos/evt_ceoiuhdjvnl5w4u7/cancelar#cancelamento\"],\"scripts\":0}"
+grep: warning: stray \ before -
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\02-cancel-section-publicado-ev.png)
+[20:21:02.679] === navegador: cancel-confirm (A, EV)
+- Page URL: http://localhost:3000/organizador/eventos/evt_ceoiuhdjvnl5w4u7/cancelar?#cancelamento
+- Page Title: Seção 2019 — Catraca
+  diálogo/modal na saída do clique: 0
+"{\"url\":\"/organizador/eventos/evt_ceoiuhdjvnl5w4u7/cancelar#cancelamento\",\"h2\":[\"Evento\",\"Check-in\",\"Painel\",\"Cancelamento\"],\"buttons\":[\"Sair\",\"Salvar alterações\",\"Registrar entrada\",\"Confirmar cancelamento\"],\"notice\":[],\"estado\":\"Estado: Publicado\",\"cancel\":[\"Confirma o cancelamento deste evento? Não será possível desfazer.\",\"O cancelamento é irreversível: o evento sai da vitrine e da API de parceiros, os ingressos confirmados são estornados e os pendentes, cancelados.\",\"Voltar sem cancelar\"],\"forms\":[\"post /sair\",\"post /organizador/eventos/evt_ceoiuhdjvnl5w4u7/editar\",\"post /organizador/eventos/evt_ceoiuhdjvnl5w4u7/checkin#check-in\",\"post /organizador/eventos/evt_ceoiuhdjvnl5w4u7/cancelar\"],\"scripts\":0}"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\03-cancel-confirm-confirmacao-ev.png)
+### Ran Playwright code
+```js
+await page.getByRole('button', { name: 'Cancelar evento' }).click();
+```
+### Page
+- Page URL: http://localhost:3000/organizador/eventos/evt_ceoiuhdjvnl5w4u7/cancelar?#cancelamento
+- Page Title: Seção 2019 — Catraca
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-12-05T23-21-04-527Z.yml)
+[20:21:07.594] clicar Voltar sem cancelar
+- Page URL: http://localhost:3000/organizador/eventos/evt_ceoiuhdjvnl5w4u7
+- Page Title: Seção 2019 — Catraca
+  diálogo/modal na saída do clique: 0
+"{\"url\":\"/organizador/eventos/evt_ceoiuhdjvnl5w4u7\",\"h2\":[\"Evento\",\"Check-in\",\"Painel\",\"Cancelamento\"],\"buttons\":[\"Sair\",\"Salvar alterações\",\"Registrar entrada\",\"Cancelar evento\"],\"notice\":[],\"estado\":\"Estado: Publicado\",\"cancel\":[\"O cancelamento é irreversível: o evento sai da vitrine e da API de parceiros, os ingressos confirmados são estornados e os pendentes, cancelados.\"],\"forms\":[\"post /sair\",\"post /organizador/eventos/evt_ceoiuhdjvnl5w4u7/editar\",\"post /organizador/eventos/evt_ceoiuhdjvnl5w4u7/checkin#check-in\",\"get /organizador/eventos/evt_ceoiuhdjvnl5w4u7/cancelar#cancelamento\"],\"scripts\":0}"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\04-cancel-confirm-voltar-ev.png)
+published
+[20:21:34.494] === navegador: cancel-action (A, EV)
+- Page URL: http://localhost:3000/organizador/eventos/evt_ceoiuhdjvnl5w4u7/cancelar?#cancelamento
+- Page Title: Seção 2019 — Catraca
+  diálogo/modal na saída do clique: 0
+- Page URL: http://localhost:3000/organizador/eventos/evt_ceoiuhdjvnl5w4u7?aviso=cancelado
+- Page Title: Seção 2019 — Catraca
+  diálogo/modal na saída do clique: 0
+"{\"url\":\"/organizador/eventos/evt_ceoiuhdjvnl5w4u7?aviso=cancelado\",\"h2\":[\"Evento\",\"Check-in\",\"Painel\",\"Cancelamento\"],\"buttons\":[\"Sair\",\"Registrar entrada\"],\"notice\":[\"Evento cancelado\"],\"estado\":\"Estado: Cancelado\",\"cancel\":[\"Este evento foi cancelado. O cancelamento não pode ser desfeito.\"],\"forms\":[\"post /sair\",\"post /organizador/eventos/evt_ceoiuhdjvnl5w4u7/checkin#check-in\"],\"scripts\":0}"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\05-cancel-action-cancelado-ev.png)
+cancelled
+BK4HV5VC|refunded
+[20:21:41.629] === navegador: cancel-irreversible (A, EV recarregada sem aviso)
+- Page URL: http://localhost:3000/organizador/eventos/evt_ceoiuhdjvnl5w4u7
+- Page Title: Seção 2019 — Catraca
+"{\"url\":\"/organizador/eventos/evt_ceoiuhdjvnl5w4u7\",\"h2\":[\"Evento\",\"Check-in\",\"Painel\",\"Cancelamento\"],\"buttons\":[\"Sair\",\"Registrar entrada\"],\"notice\":[],\"estado\":\"Estado: Cancelado\",\"cancel\":[\"Este evento foi cancelado. O cancelamento não pode ser desfeito.\"],\"forms\":[\"post /sair\",\"post /organizador/eventos/evt_ceoiuhdjvnl5w4u7/checkin#check-in\"],\"scripts\":0}"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\06-cancel-irreversible-ev.png)
+[20:22:45.222] === navegador: cancel-isolation (B)
+- Page URL: http://localhost:3000/entrar
+- Page Title: Entrar — Catraca
+- Page URL: http://localhost:3000/organizador
+- Page Title: Meus eventos — Catraca
+  diálogo/modal na saída do clique: 0
+- Page URL: http://localhost:3000/organizador/eventos/evt_u7j4j745ypbp2txj/cancelar
+- Page Title: Não encontrado — Catraca
+"{\"h1\":\"Não encontrado\",\"text\":\"Não encontrado\\n\\nEvento não encontrado\",\"nome\":false,\"buttons\":[\"Sair\"],\"metrics\":0}"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\08-cancel-isolation-b-confirmacao-evi.png)

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seção 2019 — Catraca</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 0; color: #1d1d1f; }
+header { display: flex; gap: 1.5rem; align-items: center; padding: 0.75rem 1.5rem; border-bottom: 1px solid #ddd; }
+header nav { display: flex; gap: 1rem; align-items: center; }
+main { padding: 1.5rem; max-width: 960px; }
+form.inline { display: inline; margin: 0; }
+form.stack { display: grid; gap: 0.75rem; max-width: 420px; }
+label { display: grid; gap: 0.25rem; }
+.error { color: #b00020; }
+.field-error { color: #b00020; font-size: 0.9rem; }
+.notice { padding: 0.5rem 0.75rem; background: #eef6ee; }
+ul.events { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+li.event { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0.5rem 0; border-bottom: 1px solid #eee; }
+section { margin-top: 1.5rem; }
+dl.details, dl.dashboard-numbers { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+dl.details dd, dl.dashboard-numbers dd { margin: 0; }
+</style>
+</head>
+<body>
+<header>
+<strong>Catraca</strong>
+<nav><a href="/">Vitrine</a> <a href="/organizador">Meus eventos</a> <form method="post" action="/sair" class="inline"><button type="submit">Sair</button></form></nav>
+<span class="user">Organizador A</span>
+</header>
+<main>
+<h1>Seção 2019</h1>
+
+
+<p>Estado: <strong class="status">Publicado</strong></p>
+<p><a href="/eventos/evt_ceoiuhdjvnl5w4u7">Ver na vitrine</a></p>
+<section class="event-section" id="evento">
+<h2>Evento</h2>
+<form method="post" action="/organizador/eventos/evt_ceoiuhdjvnl5w4u7/editar" class="stack" novalidate>
+<label>Nome <input name="nome" value="Seção 2019"></label>
+
+<label>Data e hora de início <input name="inicio" type="datetime-local" value="2027-01-05T21:00"></label>
+
+<label>Local <input name="local" value="Bar do Zé"></label>
+
+<label>Lotação <input name="lotacao" inputmode="numeric" value="4"></label>
+
+<label>Preço (R$) <input name="preco" inputmode="decimal" value="30,00"></label>
+
+<button type="submit">Salvar alterações</button>
+</form>
+
+</section>
+<section class="checkin" id="check-in">
+<h2>Check-in</h2>
+<form method="post" action="/organizador/eventos/evt_ceoiuhdjvnl5w4u7/checkin#check-in" class="stack" novalidate>
+<label>Código do ingresso <input name="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+<button type="submit">Registrar entrada</button>
+</form>
+</section><section class="dashboard" id="painel">
+<h2>Painel</h2>
+<dl class="dashboard-numbers">
+<dt>Confirmados</dt><dd data-metric="confirmed">1</dd>
+<dt>Pendentes</dt><dd data-metric="pending">0</dd>
+<dt>Check-ins</dt><dd data-metric="check_ins">0</dd>
+<dt>Vagas disponíveis</dt><dd data-metric="available_seats">3</dd>
+<dt>Receita</dt><dd data-metric="revenue">R$ 30,00</dd>
+<dt>Estornados</dt><dd data-metric="refunded">0</dd>
+</dl>
+</section><section class="cancellation" id="cancelamento">
+<h2>Cancelamento</h2>
+<p class="cancel-prompt"><strong>Confirma o cancelamento deste evento? Não será possível desfazer.</strong></p>
+<p>O cancelamento é irreversível: o evento sai da vitrine e da API de parceiros, os ingressos confirmados são estornados e os pendentes, cancelados.</p>
+<form method="post" action="/organizador/eventos/evt_ceoiuhdjvnl5w4u7/cancelar" class="inline"><button type="submit">Confirmar cancelamento</button></form>
+<a href="/organizador/eventos/evt_ceoiuhdjvnl5w4u7">Voltar sem cancelar</a>
+</section>
+</main>
+</body>
+</html>

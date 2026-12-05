@@ -1,0 +1,88 @@
+﻿# comando: npm run gates test-integration test/integration/cancellationGateway.test.ts
+# inicio: 2026-12-05T23:20:48Z
+
+> catraca@1.0.0 gates
+> node scripts/runGate.mjs test-integration test/integration/cancellationGateway.test.ts
+
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-19644_default Creating 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-19644_default Creating 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-19644_default Created 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-19644_default Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-19644-db-test-1 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-19644-db-test-1 Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-19644-db-test-1 Starting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-19644-db-test-1 Started 
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 793B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 103B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 6.64kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+#6 DONE 0.0s
+
+#7 [3/5] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [4/5] RUN npm ci --no-audit --no-fund
+#8 CACHED
+
+#9 [2/5] WORKDIR /app
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:441c95192929410e276c007648acb0c93fdaa16e7307e955440b7cee02dcdc2c 0.0s done
+#11 exporting config sha256:0269b6df608e9421dde272201a5b712937de341e74327941f61d3673635b2857 0.0s done
+#11 exporting attestation manifest sha256:6d447371b9df809c39a89647af6cbfdf43a2a69ced2d83734d7081e8a2fb06e9 0.0s done
+#11 exporting manifest list sha256:b97a100d18bf3a0f3be5968148d8e2fee49d4f1d19042f181a42c4cf9cae485d 0.0s done
+#11 naming to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local done
+#11 unpacking to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local done
+#11 DONE 0.1s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Built 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-19644-db-test-1 Waiting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-19644-db-test-1 Healthy 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-19644-gates-run-dc582ea2a094 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-19644-gates-run-dc582ea2a094 Created 
+
+=== [test-integration] Testes de integração (node:test, Postgres real) ===
+▶ cancelamento × worker de pagamentos (R11)
+  ✔ resposta tardia do gateway, aprovada ou recusada, não muda ingresso cancelado (AC-F07-05) (224.917888ms)
+  ✔ com o fator do gate, o 0003 comprado pela API e cancelado continua cancelled depois do prazo do gateway (AC-F07-05) (53.657762ms)
+  ✔ cancelamento e resposta do gateway ao mesmo tempo nunca deixam ingresso confirmado ou pendente em evento cancelado (R11) (409.258198ms)
+  ℹ worker antes do cancelamento (refunded): 1; cancelamento antes (cancelled): 9
+✔ cancelamento × worker de pagamentos (R11) (1193.275062ms)
+ℹ tests 3
+ℹ suites 1
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1854.786069
+
+Resumo dos gates:
+  ✓ test-integration
+# saida: 0
+# fim: 2026-12-05T23:20:56Z

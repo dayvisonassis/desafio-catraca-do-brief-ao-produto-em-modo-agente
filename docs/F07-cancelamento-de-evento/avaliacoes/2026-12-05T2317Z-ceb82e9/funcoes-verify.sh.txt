@@ -1,0 +1,132 @@
+# Funções dos `verify` do contrato da F07 (convenções do contrato, seção "Convenções dos verify").
+R="<repo>"
+W="<scratch>/work"
+mkdir -p "$W"
+WEB="${WEB:-http://localhost:3000}"
+API="${API:-http://localhost:3000}"
+KEY="catr…"  # chave de parceiro do README, mascarada
+FUT="$(date -d '+1 month' +%Y-%m-%dT21:00)"
+STATE="$W/state.env"
+[ -f "$STATE" ] && . "$STATE"
+
+ts() { date +%H:%M:%S.%3N; }
+log() { echo "[$(ts)] $*"; }
+
+psql() { docker compose -f "$R/docker-compose.yml" --project-directory "$R" exec -T db psql -U catraca -d catraca -tAc "$1" | tr -d '\r'; }
+
+login() { # login <jar> <email>
+  curl -s -c "$W/$1" -o /dev/null -w "%{http_code} %{redirect_url}\n" -d "email=$(echo "$2" | sed 's/@/%40/')&senha=catraca123" "$WEB/entrar"
+}
+
+# novo <nome> <lotação> <preço> [jar] → imprime "code redirect" e define NEWID
+novo() {
+  local out
+  out=$(curl -s -b "$W/${4:-a.jar}" -o /dev/null -w "%{http_code} %{redirect_url}" --data-urlencode "nome=$1" --data-urlencode "inicio=$FUT" --data-urlencode "local=Bar do Zé" --data-urlencode "lotacao=$2" --data-urlencode "preco=$3" "$WEB/organizador/eventos")
+  echo "novo \"$1\" $2 $3 → $out"
+  NEWID=$(echo "$out" | sed -E 's#.*/organizador/eventos/([^?]*)\?.*#\1#')
+}
+publicar() { # publicar <ev> [jar]
+  local out; out=$(curl -s -b "$W/${2:-a.jar}" -o "$W/x.html" -w "%{http_code}" -X POST "$WEB/organizador/eventos/$1/publicar")
+  echo "publicar $1 → $out"
+}
+editar() { # editar <ev> <nome> <lotação> <preço> [jar]
+  curl -s -b "$W/${5:-a.jar}" -o "$W/e.html" -w "%{http_code} %{redirect_url}\n" --data-urlencode "nome=$2" --data-urlencode "inicio=$FUT" --data-urlencode "local=Bar do Zé" --data-urlencode "lotacao=$3" --data-urlencode "preco=$4" "$WEB/organizador/eventos/$1/editar"
+}
+comprar() { # comprar <ev> <cartão> [jar]
+  curl -s -b "$W/${3:-p.jar}" -o /dev/null -w "%{http_code}\n" -d "cartao=$2" "$WEB/eventos/$1/comprar"
+}
+ultimo_codigo() { psql "select code from tickets where event_id = '$1' order by created_at desc limit 1"; }
+ultimo_id() { psql "select id from tickets where event_id = '$1' order by created_at desc limit 1"; }
+buy() { # buy <ev> <email> <cartão>
+  curl -s -w '\n%{http_code}\n' -X POST "$API/api/partner/events/$1/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d "{\"buyerEmail\":\"$2\",\"cardNumber\":\"$3\"}"
+}
+status() { curl -s -H "X-Api-Key: $KEY" "$API/api/partner/tickets/$1"; echo; }
+checkin() { # checkin <ev> <código> [jar]
+  curl -s -b "$W/${3:-a.jar}" -o "$W/ci.html" -w "%{http_code}\n" --data-urlencode "codigo=$2" "$WEB/organizador/eventos/$1/checkin"
+}
+msg_checkin() { grep -o 'class="checkin-result"[^>]*><strong>[^<]*' "$W/ci.html" | sed 's/.*<strong>//'; }
+gestao() { # gestao <ev> [jar]
+  curl -s -b "$W/${2:-a.jar}" -o "$W/g.html" -w "%{http_code}\n" "$WEB/organizador/eventos/$1"
+}
+confirmar() { # confirmar <ev> [jar]
+  curl -s -b "$W/${2:-a.jar}" -o "$W/cc.html" -w "%{http_code} %{redirect_url}\n" "$WEB/organizador/eventos/$1/cancelar"
+}
+cancelar() { # cancelar <ev> [jar]
+  curl -s -b "$W/${2:-a.jar}" -o "$W/c.html" -w "%{http_code} %{redirect_url}\n" -X POST "$WEB/organizador/eventos/$1/cancelar"
+}
+painel() { # painel <arquivo>
+  grep -o '<dt>[^<]*</dt><dd data-metric="[a-z_]*">[^<]*</dd>' "$1" | sed -E 's#<dt>([^<]*)</dt><dd[^>]*>([^<]*)</dd>#\1: \2#'
+}
+painel1() { # painel numa linha: ⟨C; P; K; V; R; E⟩ a partir de um arquivo
+  painel "$1" | sed -E 's/^[^:]*: //' | paste -sd ';' | sed 's/;/; /g; s/^/⟨/; s/$/⟩/'
+}
+painel_de() { # painel_de <ev> [jar] → gestão + painel
+  local code; code=$(gestao "$1" "${2:-a.jar}")
+  echo "gestao $1 → $code"
+  painel "$W/g.html"
+  echo "painel ⟶ $(painel1 "$W/g.html")"
+}
+receita() { # receita <arquivo> <valor>
+  local a b
+  a=$(grep -c "data-metric=\"revenue\">R\\$ $2</dd>" "$1")
+  b=$(LC_ALL=C grep -c "$(printf '\302\240')" "$1")
+  echo "receita $2 → $a e $b"
+}
+vagas() {
+  curl -s -H "X-Api-Key: $KEY" "$API/api/partner/events" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const e=JSON.parse(s).find(x=>x.id===process.argv[1]);console.log(e?e.availableSeats:"ausente")})' "$1"
+}
+meus() { curl -s -b "$W/${1:-p.jar}" -o "$W/mi.html" -w "%{http_code}\n" "$WEB/meus-ingressos"; }
+rotulo() { # rotulo <código> → rótulo em mi.html
+  grep -o "class=\"status\">[a-z]*</span> C[^<]*<span class=\"code\">$1" "$W/mi.html" | sed -E 's/class="status">([a-z]*)<.*/\1/'
+}
+nome_entrada() { # nome_entrada <código> <nome> → 1
+  grep -B1 "class=\"code\">$1" "$W/mi.html" | grep -c "$2"
+}
+# espera <código> <status> <limite s> → imprime o tempo decorrido
+espera() {
+  local start; start=$(date +%s.%N)
+  while :; do
+    local st; st=$(psql "select status from tickets where code = '$1'")
+    local now; now=$(date +%s.%N)
+    local el; el=$(node -e "console.log(($now-$start).toFixed(2))")
+    if [ "$st" = "$2" ]; then echo "  $1 → $st após ${el}s de espera"; return 0; fi
+    if node -e "process.exit(($now-$start) > $3 ? 0 : 1)"; then echo "  $1 ainda $st após ${el}s (limite $3 s)"; return 1; fi
+    sleep 0.5
+  done
+}
+# espera_api <ticketId> <status> <limite s> <t0 epoch>
+espera_api() {
+  while :; do
+    local body; body=$(curl -s -H "X-Api-Key: $KEY" "$API/api/partner/tickets/$1")
+    local now; now=$(date +%s.%N)
+    local el; el=$(node -e "console.log(($now-$4).toFixed(2))")
+    if echo "$body" | grep -q "\"status\":\"$2\""; then echo "  $body após ${el}s da compra"; return 0; fi
+    if node -e "process.exit(($now-$4) > $3 ? 0 : 1)"; then echo "  ainda $body após ${el}s (limite $3 s)"; return 1; fi
+    sleep 0.25
+  done
+}
+save() { echo "$1='$2'" >> "$STATE"; eval "$1='$2'"; }
+agora() { date +%s.%N; }
+desde() { node -e "console.log(($(date +%s.%N)-$1).toFixed(2))"; }
+json_field() { node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s.trim().split("\n")[0]);console.log(j[process.argv[1]])})' "$1"; }
+# Correção de ferramenta: o curl.exe do Windows recebe os argumentos no código de página ANSI e
+# codificaria "ç" como %E7; o nome e o local vão codificados em UTF-8 pelo node.
+enc() { node -e 'process.stdout.write(encodeURIComponent(process.argv[1]))' "$1"; }
+novo() {
+  local out
+  out=$(curl -s -b "$W/${4:-a.jar}" -o /dev/null -w "%{http_code} %{redirect_url}" -d "nome=$(enc "$1")" --data-urlencode "inicio=$FUT" -d "local=Bar%20do%20Z%C3%A9" --data-urlencode "lotacao=$2" --data-urlencode "preco=$3" "$WEB/organizador/eventos")
+  echo "novo \"$1\" $2 $3 → $out"
+  NEWID=$(echo "$out" | sed -E 's#.*/organizador/eventos/([^?]*)\?.*#\1#')
+}
+editar() { # editar <ev> <nome> <lotação> <preço> [jar]
+  curl -s -b "$W/${5:-a.jar}" -o "$W/e.html" -w "%{http_code} %{redirect_url}\n" -d "nome=$(enc "$2")" --data-urlencode "inicio=$FUT" -d "local=Bar%20do%20Z%C3%A9" --data-urlencode "lotacao=$3" --data-urlencode "preco=$4" "$WEB/organizador/eventos/$1/editar"
+}
+EVDIR="$R/docs/F07-cancelamento-de-evento/avaliacoes/2026-12-05T2317Z-ceb82e9"
+# pw <sessão> <args…> → só URL e título (e diálogos)
+pw() { local s="$1"; shift; playwright-cli -s="$s" "$@" 2>&1 | grep -E 'Page URL|Page Title|[Dd]ialog|Error:' ; }
+pwe() { local s="$1"; shift; playwright-cli -s="$s" --raw eval "$@" 2>&1; }
+shot() { playwright-cli -s="$1" screenshot --filename="$EVDIR/$2" --full-page 2>&1 | grep -E '^\- \[Screenshot' ; }
+# resumo da página: h2, botões, notice/error, estado, cancel-*
+resumo() { pwe "$1" "JSON.stringify({url:location.pathname+location.search+location.hash, h2:[...document.querySelectorAll('main h2')].map(h=>h.textContent), buttons:[...document.querySelectorAll('button')].map(b=>b.textContent), notice:[...document.querySelectorAll('.notice,.error')].map(n=>n.textContent), estado:(document.body.innerText.match(/Estado: [^\n]*/)||[''])[0], cancel:[...document.querySelectorAll('#cancelamento p, #cancelamento a')].map(p=>p.textContent), forms:[...document.querySelectorAll('form')].map(f=>f.method+' '+f.getAttribute('action')), scripts:document.scripts.length})"; }
+shot() { playwright-cli -s="$1" screenshot --filename="$EVDIR/$2" --full-page 2>&1 | grep -F "[Screenshot" ; }
+clk() { local s="$1"; shift; playwright-cli -s="$s" click "$@" > "$W/click.out" 2>&1; grep -E "Page URL|Page Title" "$W/click.out"; echo "  diálogo/modal na saída do clique: $(grep -ciE "modal state|dialog" "$W/click.out")"; }

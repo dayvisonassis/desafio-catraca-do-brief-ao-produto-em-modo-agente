@@ -1,0 +1,101 @@
+﻿# comando: npm run gates test-integration test/integration/cancellation.test.ts
+# inicio: 2026-12-05T23:20:56Z
+
+> catraca@1.0.0 gates
+> node scripts/runGate.mjs test-integration test/integration/cancellation.test.ts
+
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-46872_default Creating 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-46872_default Creating 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-46872_default Created 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-46872_default Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-46872-db-test-1 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-46872-db-test-1 Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-46872-db-test-1 Starting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-46872-db-test-1 Started 
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 793B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 103B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 6.64kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+#6 DONE 0.0s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [4/5] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:bab34fe2a522e46665e66257361a7c43fa4f46cb06dd9b1d7263da609708c86f 0.0s done
+#11 exporting config sha256:960b853f7e8309a20025df12fd4fa4ea41911452f889ca6e3a816657c1700339 0.0s done
+#11 exporting attestation manifest sha256:b284dcdac20889bbf456ee7394567f73af2898442e36bff7816ca3bb3dffd2ba 0.0s done
+#11 exporting manifest list sha256:f1919ec349b94959c3d3e3967a9bb2557edd988ad99afa5ea1e9a5224d005ddb 0.0s done
+#11 naming to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local done
+#11 unpacking to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local done
+#11 DONE 0.1s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Built 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-46872-db-test-1 Waiting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-46872-db-test-1 Healthy 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-46872-gates-run-7aed07af13e5 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-46872-gates-run-7aed07af13e5 Created 
+
+=== [test-integration] Testes de integração (node:test, Postgres real) ===
+▶ seção Cancelamento e confirmação (CANCEL-01)
+  ✔ a seção Cancelamento vem depois do Painel só em evento publicado, com o botão Cancelar evento e sem caixa de diálogo (AC-F07-01, AC-F07-09) (32.923628ms)
+  ✔ GET …/cancelar mostra a confirmação na própria gestão e não muda nada (AC-F07-01) (206.889109ms)
+  ✔ Confirmar cancelamento cancela o evento: 303 com aviso, Estado Cancelado e sem edição, publicação nem novo cancelamento (AC-F07-01, AC-F07-03) (26.574831ms)
+  ✔ o corpo do POST é ignorado: campos quaisquer no formulário não impedem nem mudam o cancelamento (spec, seção 5) (15.74694ms)
+  ✔ o cancelamento é irreversível: cancelar de novo, publicar e editar são recusados e nada muda (AC-F07-01, AC-F07-03) (45.744476ms)
+  ✔ evento em rascunho não oferece a ação, e cancelar por requisição direta é recusado (AC-F07-09) (18.777353ms)
+✔ seção Cancelamento e confirmação (CANCEL-01) (973.980958ms)
+▶ efeitos do cancelamento (CANCEL-01)
+  ✔ converte na própria requisição pendentes em cancelados e confirmados em estornados; recusados e o check-in não mudam (AC-F07-04) (207.953393ms)
+  ✔ evento cancelado sai da vitrine e da página pública, recusa a compra da vitrine e tem 0 vagas (AC-F07-02, AC-F07-06) (38.723798ms)
+  ✔ cancela a partir de uma gestão e de uma confirmação carregadas antes de novas compras (AC-F07-07) (183.312362ms)
+  ✔ Meus ingressos mostra estornado para o confirmado e cancelado para o pendente (AC-F07-08) (212.823735ms)
+  ✔ uma falha no meio desfaz o cancelamento inteiro (Error Handling do PRD) (164.312613ms)
+✔ efeitos do cancelamento (CANCEL-01) (807.912328ms)
+▶ isolamento do cancelamento (CANCEL-ISOLATION-01)
+  ✔ outro organizador recebe 404 Evento não encontrado ao cancelar ou abrir a confirmação, sem nenhum dado, e nada muda (AC-F07-09) (178.37027ms)
+  ✔ participante recebe 403, visitante vai ao login e id mal formado ou inexistente responde 404, sem cancelar nada (AC-F07-09) (23.98795ms)
+✔ isolamento do cancelamento (CANCEL-ISOLATION-01) (202.858353ms)
+ℹ tests 13
+ℹ suites 3
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2468.396933
+
+Resumo dos gates:
+  ✓ test-integration
+# saida: 0
+# fim: 2026-12-05T23:21:05Z

@@ -57,12 +57,12 @@
     },
     "F07": {
       "name": "Cancelamento de evento",
-      "state": "PENDING_EVALUATION",
-      "status": "aguardando avaliação",
+      "state": "CLEAN",
+      "status": "concluída",
       "attempt": 0,
-      "lastEvaluationReport": null,
-      "lastEvaluatedCommit": null,
-      "updatedAt": "2026-12-05T23:16:14Z"
+      "lastEvaluationReport": "docs/F07-cancelamento-de-evento/avaliacoes/2026-12-05T2317Z-ceb82e9.md",
+      "lastEvaluatedCommit": "ceb82e99894d3a62f7fa5c84feb534498c2406a1",
+      "updatedAt": "2026-12-05T23:32:54Z"
     }
   }
 }

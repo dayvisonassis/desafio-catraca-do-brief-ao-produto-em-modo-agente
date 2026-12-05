@@ -1,0 +1,571 @@
+# Saída integral das verificações por curl/psql da avaliação 2026-12-05T2317Z-ceb82e9 (F07).
+# Horários entre colchetes: relógio local do host (UTC−3); some 3 h para UTC. Consultas com to_char(... at time zone 'UTC') já estão em UTC.
+# Funções usadas: funcoes-verify.sh.txt. A chave de parceiro está mascarada (catr…).
+
+################ log-00-ambiente
+[20:29:12.078] === ambiente
+Docker Compose version v5.7.0
+git version 2.56.1.windows.2
+v26.13.0
+WARNING: this libcurl is Debug-enabled, do not use in production
+
+curl 8.23.0 (x86_64-w64-mingw32) libcurl/8.23.0 Schannel zlib/1.4 brotli/1.2.1 zstd/1.6.0 libidn2/2.3.8 libpsl/0.21.5 libssh2/1.11.1 WinLDAP
+date (GNU coreutils) 9.0
+0.1.13
+CATRACA_GATEWAY_DELAY_FACTOR no host: ''
+no container app:
+CATRACA_GATEWAY_DELAY_FACTOR=[<não definida>]
+grep compose/up.mjs: 1
+desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Up 11 minutes (healthy) 0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Up 11 minutes (healthy) 5432/tcp
+GET / ? 200
+GET /api/partner/events com a chave ? 200
+organizador.a@catraca.local|organizer
+organizador.b@catraca.local|organizer
+participante@catraca.local|participant
+?? docs/F07-cancelamento-de-evento/avaliacoes/
+git status (rastreados alterados): fim
+
+################ log-01-section
+[20:19:25.658] === cancel-section
+novo "Rascunho 2019" 4 30,00 → 303 http://localhost:3000/organizador/eventos/evt_3z5tdf7f7onh3mgc?aviso=criado
+novo "Seção 2019" 4 30,00 → 303 http://localhost:3000/organizador/eventos/evt_whpcikfn47wtnpue?aviso=criado
+publicar evt_whpcikfn47wtnpue → 303
+[20:19:26.154] gestao EVD
+200
+grep -c id=cancelamento → 0
+grep -c >Cancelar evento</button> → 0
+grep -ci script|onclick|confirm( → 0
+[20:19:26.589] gestao EV
+200
+ordem:
+id="check-in"
+id="painel"
+id="cancelamento"
+contém <h2>Cancelamento</h2> → 1
+contém form get → 1
+grep -c >Cancelar evento</button> → 1
+grep -c >Confirmar cancelamento</button> → 0
+grep -ci script|onclick|confirm( → 0
+EV=evt_whpcikfn47wtnpue EVD=evt_3z5tdf7f7onh3mgc
+[20:20:17.932] === cancel-section (refeito: nomes com acento codificados em UTF-8; os eventos anteriores ficaram com o nome cru pelo curl.exe)
+novo "Rascunho 2019" 4 30,00 → 303 http://localhost:3000/organizador/eventos/evt_yxjumfljlwpianm4?aviso=criado
+novo "Seção 2019" 4 30,00 → 303 http://localhost:3000/organizador/eventos/evt_ceoiuhdjvnl5w4u7?aviso=criado
+publicar evt_ceoiuhdjvnl5w4u7 → 303
+evt_yxjumfljlwpianm4|Rascunho 2019|Bar do Zé
+evt_ceoiuhdjvnl5w4u7|Seção 2019|Bar do Zé
+[20:20:19.032] gestao EVD
+200
+grep -c id=cancelamento → 0
+grep -c >Cancelar evento</button> → 0
+grep -ci script|onclick|confirm( → 0
+[20:20:19.502] gestao EV
+200
+ordem:
+id="check-in"
+id="painel"
+id="cancelamento"
+contém <h2>Cancelamento</h2> → 1
+contém <form method="get" action="/organizador/eventos/evt_ceoiuhdjvnl5w4u7/cancelar#cancelamento" → 1
+grep -c >Cancelar evento</button> → 1
+grep -c >Confirmar cancelamento</button> → 0
+grep -ci script|onclick|confirm( → 0
+EV=evt_ceoiuhdjvnl5w4u7 EVD=evt_yxjumfljlwpianm4
+
+################ log-03-confirm
+[20:20:47.771] === cancel-confirm
+[20:20:47.810] P compra em EV com 0001
+303
+código BK4HV5VC
+[20:20:53.589] passados 5 s:
+confirmed
+[20:20:54.065] confirmar EV
+200 
+Estado Publicado → 1
+<h2>Cancelamento</h2> → 1
+pergunta → 1
+form post → 1
+>Confirmar cancelamento</button> → 1
+Voltar sem cancelar link → 1
+>Cancelar evento</button> → 0
+>Salvar alterações</button> → 1
+script|onclick|confirm( → 0
+[20:20:54.984] banco:
+published
+confirmed
+[20:21:53.921] === cancel-confirm, complemento: a vitrine deslogada depois da confirmação sem cancelar (EVQ, evento novo, porque EV já foi cancelado em cancel-action)
+novo "Seção 2019-b" 4 30,00 → 303 http://localhost:3000/organizador/eventos/evt_hixll6cv47eavowg?aviso=criado
+publicar evt_hixll6cv47eavowg → 303
+303
+confirmed
+200 
+>Confirmar cancelamento</button> → 1
+- Page URL: http://localhost:3000/organizador/eventos/evt_hixll6cv47eavowg/cancelar?#cancelamento
+- Page Title: Seção 2019-b — Catraca
+  diálogo/modal na saída do clique: 0
+- Page URL: http://localhost:3000/organizador/eventos/evt_hixll6cv47eavowg
+- Page Title: Seção 2019-b — Catraca
+  diálogo/modal na saída do clique: 0
+"{\"url\":\"/organizador/eventos/evt_hixll6cv47eavowg\",\"h2\":[\"Evento\",\"Check-in\",\"Painel\",\"Cancelamento\"],\"buttons\":[\"Sair\",\"Salvar alterações\",\"Registrar entrada\",\"Cancelar evento\"],\"notice\":[],\"estado\":\"Estado: Publicado\",\"cancel\":[\"O cancelamento é irreversível: o evento sai da vitrine e da API de parceiros, os ingressos confirmados são estornados e os pendentes, cancelados.\"],\"forms\":[\"post /sair\",\"post /organizador/eventos/evt_hixll6cv47eavowg/editar\",\"post /organizador/eventos/evt_hixll6cv47eavowg/checkin#check-in\",\"get /organizador/eventos/evt_hixll6cv47eavowg/cancelar#cancelamento\"],\"scripts\":0}"
+published
+confirmed
+vitrine deslogada (curl) Seção 2019-b → 1
+- Page URL: http://localhost:3000/
+- Page Title: Vitrine — Catraca
+"[\"Se%E7%E3o 2019\",\"Seção 2019-b\"]"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\07-cancel-confirm-vitrine-deslogada.png)
+
+################ log-04-action
+[20:21:28.935] === cancel-action
+novo "Ação 2019" 4 30,00 → 303 http://localhost:3000/organizador/eventos/evt_jeegevpberqvq373?aviso=criado
+publicar evt_jeegevpberqvq373 → 303
+[20:21:29.274] cancelar EVA
+303 http://localhost:3000/organizador/eventos/evt_jeegevpberqvq373?aviso=cancelado
+200
+notice Evento cancelado → 1
+Estado Cancelado → 1
+cancel-status nota → 1
+Salvar|Publicar|Cancelar evento|Confirmar → 0
+actions:
+action="/sair"
+action="/organizador/eventos/evt_jeegevpberqvq373/checkin#check-in"
+[20:21:29.896] gestao EVA sem aviso
+200
+Evento cancelado → 0
+cancelled
+
+################ log-05-irreversible-draft
+[20:22:18.977] === cancel-irreversible (EVA)
+409 
+error → 1
+Estado Cancelado → 1
+303 http://localhost:3000/organizador/eventos/evt_jeegevpberqvq373
+409
+publicar: Evento cancelado não pode ser editado → 1
+409 
+editar: Evento cancelado não pode ser editado → 1
+cancelled|4|3000
+200
+actions:
+action="/sair"
+action="/organizador/eventos/evt_jeegevpberqvq373/checkin#check-in"
+[20:22:20.226] === cancel-draft-refused (EVD)
+409 
+error → 1
+Estado Rascunho → 1
+303 http://localhost:3000/organizador/eventos/evt_yxjumfljlwpianm4
+draft
+publicar evt_yxjumfljlwpianm4 → 303
+200
+>Cancelar evento</button> → 1
+
+################ log-06-isolation
+[20:22:31.010] === cancel-isolation
+novo "Isolado 2019" 4 30,00 → 303 http://localhost:3000/organizador/eventos/evt_u7j4j745ypbp2txj?aviso=criado
+publicar evt_u7j4j745ypbp2txj → 303
+303
+confirmed
+[20:22:36.933] B: cancelar
+404 
+  Evento não encontrado → 1; nome → 0; data-metric → 0; Cancelar evento → 0
+[20:22:37.399] B: confirmar
+404 
+  Evento não encontrado → 1; nome → 0; data-metric → 0; Cancelar evento → 0
+[20:22:37.856] P: cancelar
+403 
+  Acesso restrito a organizadores → 1; nome → 0
+[20:22:38.116] P: confirmar
+403 
+  Acesso restrito a organizadores → 1; nome → 0
+[20:22:38.386] sem cookie: POST
+303 http://localhost:3000/entrar?next=%2Forganizador%2Feventos%2Fevt_u7j4j745ypbp2txj%2Fcancelar
+[20:22:38.491] sem cookie: GET
+303 http://localhost:3000/entrar?next=%2Forganizador%2Feventos%2Fevt_u7j4j745ypbp2txj%2Fcancelar
+[20:22:38.590] A: evt_invalido
+404 
+  Evento não encontrado → 1
+[20:22:38.790] A: evt_aaaaaaaaaaaaaaaa
+404 
+  Evento não encontrado → 1
+published
+confirmed
+gestao evt_u7j4j745ypbp2txj → 200
+Confirmados: 1
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 3
+Receita: R$ 30,00
+Estornados: 0
+painel ⟶ ⟨1; 0; 0; 3; R$ 30,00; 0⟩
+
+################ log-07-sales-closed
+[20:23:02.090] === cancel-sales-closed
+novo "Fechado 2019" 3 30,00 → 303 http://localhost:3000/organizador/eventos/evt_tq3lqxbor5zrltjt?aviso=criado
+publicar evt_tq3lqxbor5zrltjt → 303
+vitrine (visitante) → 1
+200
+  >Comprar ingresso</button> → 1
+vagas → 3
+[20:23:02.896] navegador P: login e página pública aberta
+- Page URL: http://localhost:3000/entrar
+- Page Title: Entrar — Catraca
+- Page URL: http://localhost:3000/
+- Page Title: Vitrine — Catraca
+  diálogo/modal na saída do clique: 0
+- Page URL: http://localhost:3000/eventos/evt_tq3lqxbor5zrltjt
+- Page Title: Fechado 2019 — Catraca
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\09-cancel-sales-closed-pagina-aberta-antes.png)
+[20:23:07.636] cancelar EVC
+303 http://localhost:3000/organizador/eventos/evt_tq3lqxbor5zrltjt?aviso=cancelado
+vitrine (visitante) → 0; vitrine (P) → 0
+página pública (visitante) → 404; Evento não encontrado → 1
+página pública (p.jar) → 404; Evento não encontrado → 1
+página pública (a.jar) → 404; Evento não encontrado → 1
+404
+  Evento não disponível para compra → 1
+[20:23:08.650] navegador P: na página aberta antes, preencher o cartão e Comprar ingresso
+- Page URL: http://localhost:3000/eventos/evt_tq3lqxbor5zrltjt/comprar
+- Page Title: Não encontrado — Catraca
+  diálogo/modal na saída do clique: 0
+"{\"text\":\"Não encontrado\\n\\nEvento não disponível para compra\"}"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\10-cancel-sales-closed-compra-recusada.png)
+0
+vagas → ausente
+gestao evt_tq3lqxbor5zrltjt → 200
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 0,00
+Estornados: 0
+painel ⟶ ⟨0; 0; 0; 0; R$ 0,00; 0⟩
+
+################ log-08-conversion-late
+[20:23:33.374] === cancel-conversion
+novo "Conversão 2019" 10 40,00 → 303 http://localhost:3000/organizador/eventos/evt_x5tunobho2kbyi2v?aviso=criado
+publicar evt_x5tunobho2kbyi2v → 303
+303
+303
+303
+K1=4LPA3JHV K2=MR8QXAKM K3=XURT9ETJ
+[20:23:40.311] passados 5 s:
+4LPA3JHV|confirmed
+MR8QXAKM|confirmed
+XURT9ETJ|declined
+200
+  mensagem: Entrada liberada
+[20:23:40.960] P compra K4 com 0003
+303
+[20:23:41.547] buy K5 0004
+{"ticketId":"tkt_uh5ziob2wwjoypeh","code":"5C949UVA","status":"pending"}
+202
+K4=4F4FAQMT K5=5C949UVA K5T=tkt_uh5ziob2wwjoypeh
+gestao evt_x5tunobho2kbyi2v → 200
+Confirmados: 2
+Pendentes: 2
+Check-ins: 1
+Vagas disponíveis: 6
+Receita: R$ 80,00
+Estornados: 0
+painel ⟶ ⟨2; 2; 1; 6; R$ 80,00; 0⟩
+  segundos desde K4_AT: 1
+[20:23:42.477] cancelar EVK
+303 http://localhost:3000/organizador/eventos/evt_x5tunobho2kbyi2v?aviso=cancelado
+  resposta em 0.16 s
+4LPA3JHV|refunded|t
+MR8QXAKM|refunded|f
+XURT9ETJ|declined|f
+4F4FAQMT|cancelled|f
+5C949UVA|cancelled|f
+echo $(( $(date +%s) - T0 )) → 1
+segundos desde K4_AT no cancelamento: 1
+{"ticketId":"tkt_uh5ziob2wwjoypeh","code":"5C949UVA","eventId":"evt_x5tunobho2kbyi2v","status":"cancelled","checkedIn":false}
+4
+gestao evt_x5tunobho2kbyi2v → 200
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 0,00
+Estornados: 2
+painel ⟶ ⟨0; 0; 0; 0; R$ 0,00; 2⟩
+[20:23:43.983] === cancel-late-gateway: espera 45 s de K5_AT
+[20:24:26.359] passados 45 s de K5_AT (45 s de K4_AT)
+4F4FAQMT|cancelled|approved|t
+5C949UVA|cancelled|declined|t
+{"ticketId":"tkt_uh5ziob2wwjoypeh","code":"5C949UVA","eventId":"evt_x5tunobho2kbyi2v","status":"cancelled","checkedIn":false}
+gestao evt_x5tunobho2kbyi2v → 200
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 0,00
+Estornados: 2
+painel ⟶ ⟨0; 0; 0; 0; R$ 0,00; 2⟩
+[20:24:38.526] complemento: instantes do cancelamento e do processamento dos pagamentos de K4/K5
+4F4FAQMT|23:23:42.534|23:24:18.510|23:24:18.575
+5C949UVA|23:23:42.534|23:24:21.185|23:24:21.205
+[20:24:39.024] === cancel-my-tickets
+novo "Ingressos 2019" 5 50,00 → 303 http://localhost:3000/organizador/eventos/evt_uoshrjz5tmwxk7qa?aviso=criado
+publicar evt_uoshrjz5tmwxk7qa → 303
+303
+  J52HUGVD → confirmed após 2.90s de espera
+303
+V1=J52HUGVD V2=ZPUC39AD
+200
+  V1 → confirmado; V2 → pendente
+[20:24:43.802] cancelar EVM (0 s depois de V2_AT)
+303 http://localhost:3000/organizador/eventos/evt_uoshrjz5tmwxk7qa?aviso=cancelado
+200
+  V1 → estornado; V2 → cancelado; nome na entrada de V1 → 1; de V2 → 1
+[20:24:44.501] navegador P: Meus ingressos
+- Page URL: http://localhost:3000/meus-ingressos
+- Page Title: Meus ingressos — Catraca
+"[\"Ingressos 2019 05/01/2027 21:00 cancelado Código: ZPUC39AD Valor pago: R$ 50,00\",\"Ingressos 2019 05/01/2027 21:00 estornado Código: J52HUGVD Valor pago: R$ 50,00\"]"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\11-cancel-my-tickets-meus-ingressos.png)
+[20:24:47.962] espera 45 s de V2_AT
+[20:25:28.199] passados 45 s de V2_AT
+200
+  V1 → estornado; V2 → cancelado
+J52HUGVD|refunded|approved|t
+ZPUC39AD|cancelled|approved|t
+
+################ log-09-my-tickets
+[20:24:39.024] === cancel-my-tickets
+novo "Ingressos 2019" 5 50,00 → 303 http://localhost:3000/organizador/eventos/evt_uoshrjz5tmwxk7qa?aviso=criado
+publicar evt_uoshrjz5tmwxk7qa → 303
+303
+  J52HUGVD → confirmed após 2.90s de espera
+303
+V1=J52HUGVD V2=ZPUC39AD
+200
+  V1 → confirmado; V2 → pendente
+[20:24:43.802] cancelar EVM (0 s depois de V2_AT)
+303 http://localhost:3000/organizador/eventos/evt_uoshrjz5tmwxk7qa?aviso=cancelado
+200
+  V1 → estornado; V2 → cancelado; nome na entrada de V1 → 1; de V2 → 1
+[20:24:44.501] navegador P: Meus ingressos
+- Page URL: http://localhost:3000/meus-ingressos
+- Page Title: Meus ingressos — Catraca
+"[\"Ingressos 2019 05/01/2027 21:00 cancelado Código: ZPUC39AD Valor pago: R$ 50,00\",\"Ingressos 2019 05/01/2027 21:00 estornado Código: J52HUGVD Valor pago: R$ 50,00\"]"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\11-cancel-my-tickets-meus-ingressos.png)
+[20:24:47.962] espera 45 s de V2_AT
+[20:25:28.199] passados 45 s de V2_AT
+200
+  V1 → estornado; V2 → cancelado
+J52HUGVD|refunded|approved|t
+ZPUC39AD|cancelled|approved|t
+
+################ log-10-stale-page
+[20:25:37.078] === cancel-stale-page (navegador)
+novo "Antiga 2019" 5 20,00 → 303 http://localhost:3000/organizador/eventos/evt_xwmpzh6ylfkma7m4?aviso=criado
+publicar evt_xwmpzh6ylfkma7m4 → 303
+[20:25:37.429] navegador A: abre a gestão de EVS (sem recarregar daqui em diante)
+- Page URL: http://localhost:3000/organizador/eventos/evt_xwmpzh6ylfkma7m4
+- Page Title: Antiga 2019 — Catraca
+"{\"url\":\"/organizador/eventos/evt_xwmpzh6ylfkma7m4\",\"h2\":[\"Evento\",\"Check-in\",\"Painel\",\"Cancelamento\"],\"buttons\":[\"Sair\",\"Salvar alterações\",\"Registrar entrada\",\"Cancelar evento\"],\"notice\":[],\"estado\":\"Estado: Publicado\",\"cancel\":[\"O cancelamento é irreversível: o evento sai da vitrine e da API de parceiros, os ingressos confirmados são estornados e os pendentes, cancelados.\"],\"forms\":[\"post /sair\",\"post /organizador/eventos/evt_xwmpzh6ylfkma7m4/editar\",\"post /organizador/eventos/evt_xwmpzh6ylfkma7m4/checkin#check-in\",\"get /organizador/eventos/evt_xwmpzh6ylfkma7m4/cancelar#cancelamento\"],\"scripts\":0}"
+[20:25:40.198] P compra S1 0001; buy S2 0003
+303
+{"ticketId":"tkt_wxyx6j4dd33xkley","code":"RDEUVXR9","status":"pending"}
+202
+[20:25:46.012] passados 5 s:
+U5EAT4HM|confirmed
+RDEUVXR9|pending
+{"ticketId":"tkt_wxyx6j4dd33xkley","code":"RDEUVXR9","eventId":"evt_xwmpzh6ylfkma7m4","status":"pending","checkedIn":false}
+[20:25:46.581] na página aberta antes: Cancelar evento → Confirmar cancelamento
+- Page URL: http://localhost:3000/organizador/eventos/evt_xwmpzh6ylfkma7m4/cancelar?#cancelamento
+- Page Title: Antiga 2019 — Catraca
+  diálogo/modal na saída do clique: 0
+- Page URL: http://localhost:3000/organizador/eventos/evt_xwmpzh6ylfkma7m4?aviso=cancelado
+- Page Title: Antiga 2019 — Catraca
+  diálogo/modal na saída do clique: 0
+"{\"url\":\"/organizador/eventos/evt_xwmpzh6ylfkma7m4?aviso=cancelado\",\"h2\":[\"Evento\",\"Check-in\",\"Painel\",\"Cancelamento\"],\"buttons\":[\"Sair\",\"Registrar entrada\"],\"notice\":[\"Evento cancelado\"],\"estado\":\"Estado: Cancelado\",\"cancel\":[\"Este evento foi cancelado. O cancelamento não pode ser desfeito.\"],\"forms\":[\"post /sair\",\"post /organizador/eventos/evt_xwmpzh6ylfkma7m4/checkin#check-in\"],\"scripts\":0}"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\12-cancel-stale-page-evs.png)
+refunded
+cancelled
+[20:25:52.935] === cancel-stale-page (curl, EVS2)
+novo "Antiga2 2019" 5 20,00 → 303 http://localhost:3000/organizador/eventos/evt_tt7fwfoyo45na7k6?aviso=criado
+publicar evt_tt7fwfoyo45na7k6 → 303
+200 
+action="/organizador/eventos/evt_tt7fwfoyo45na7k6/cancelar"
+type=hidden → 0
+303
+{"ticketId":"tkt_lbgfekagxdxdld5j","code":"UWXSZNXG","status":"pending"}
+202
+confirmed
+pending
+303
+refunded
+cancelled
+
+################ log-11-rollback
+[20:26:08.795] === cancel-rollback
+novo "Falha 2019" 5 30,00 → 303 http://localhost:3000/organizador/eventos/evt_ghpud6xu4olxeick?aviso=criado
+publicar evt_ghpud6xu4olxeick → 303
+303
+  XBGEKKPD → confirmed após 2.87s de espera
+303
+XBGEKKPD|confirmed
+7QQC2US5|pending
+[20:26:13.679] gatilho temporário só neste evento
+CREATE FUNCTION
+CREATE TRIGGER
+[20:26:14.197] cancelar EVF (2 s depois da compra de F2)
+500 
+  Algo deu errado. Tente de novo em instantes. → 1
+published
+confirmed
+pending
+vitrine Falha 2019 → 1
+[20:26:15.367] remove o gatilho
+DROP TRIGGER
+DROP FUNCTION
+0
+0
+[20:26:16.907] cancelar EVF de novo (4 s depois da compra de F2)
+303 http://localhost:3000/organizador/eventos/evt_ghpud6xu4olxeick?aviso=cancelado
+refunded
+cancelled
+app-1  | {"level":50,"time":1796513174257,"pid":1,"hostname":"49f10e34e865","reqId":"req-an","err":{"type":"DatabaseError","message":"falha simulada","stack":"error: falha simulada\n    at /app/node_modules/pg/lib/client.js:694:17\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async refundConfirmedTickets (file:///app/src/cancellation/repository.ts:32:2
+
+################ log-12-e3
+[20:26:40.175] === Cenário E3 — passo 1
+novo "E3 2019" 5 50,00 → 303 http://localhost:3000/organizador/eventos/evt_hpmyiuvrkaxxmwom?aviso=criado
+publicar evt_hpmyiuvrkaxxmwom → 303
+vagas E3 → 5
+[20:26:40.657] passo 2: navegador A abre a gestão de E3 e a deixa aberta
+- Page URL: http://localhost:3000/organizador/eventos/evt_hpmyiuvrkaxxmwom
+- Page Title: E3 2019 — Catraca
+"{\"url\":\"/organizador/eventos/evt_hpmyiuvrkaxxmwom\",\"h2\":[\"Evento\",\"Check-in\",\"Painel\",\"Cancelamento\"],\"buttons\":[\"Sair\",\"Salvar alterações\",\"Registrar entrada\",\"Cancelar evento\"],\"notice\":[],\"estado\":\"Estado: Publicado\",\"cancel\":[\"O cancelamento é irreversível: o evento sai da vitrine e da API de parceiros, os ingressos confirmados são estornados e os pendentes, cancelados.\"],\"forms\":[\"post /sair\",\"post /organizador/eventos/evt_hpmyiuvrkaxxmwom/editar\",\"post /organizador/eventos/evt_hpmyiuvrkaxxmwom/checkin#check-in\",\"get /organizador/eventos/evt_hpmyiuvrkaxxmwom/cancelar#cancelamento\"],\"scripts\":0}"
+200
+xf15 antes: vitrine (visitante) E3 → 1
+[20:26:43.674] passo 3
+{"ticketId":"tkt_75o7ntgoxc6wi4t2","code":"M5KQNKB8","status":"pending"}
+202
+{"ticketId":"tkt_ngofoxfpg4bfwr5m","code":"7BTWA9MD","status":"pending"}
+202
+T5=tkt_75o7ntgoxc6wi4t2 C5=M5KQNKB8 T6=tkt_ngofoxfpg4bfwr5m C6=7BTWA9MD
+[20:26:44.637] passo 4
+  {"ticketId":"tkt_ngofoxfpg4bfwr5m","code":"7BTWA9MD","eventId":"evt_hpmyiuvrkaxxmwom","status":"confirmed","checkedIn":false} após 3.94s da compra
+{"ticketId":"tkt_75o7ntgoxc6wi4t2","code":"M5KQNKB8","eventId":"evt_hpmyiuvrkaxxmwom","status":"pending","checkedIn":false}
+vagas E3 → 3
+gestao evt_hpmyiuvrkaxxmwom → 200
+Confirmados: 1
+Pendentes: 1
+Check-ins: 0
+Vagas disponíveis: 3
+Receita: R$ 50,00
+Estornados: 0
+painel ⟶ ⟨1; 1; 0; 3; R$ 50,00; 0⟩
+segundos desde T5_AT: 5.20
+[20:26:49.125] passo 5: na página aberta no passo 2, Cancelar evento → Confirmar cancelamento
+- Page URL: http://localhost:3000/organizador/eventos/evt_hpmyiuvrkaxxmwom/cancelar?#cancelamento
+- Page Title: E3 2019 — Catraca
+  diálogo/modal na saída do clique: 0
+- Page URL: http://localhost:3000/organizador/eventos/evt_hpmyiuvrkaxxmwom?aviso=cancelado
+- Page Title: E3 2019 — Catraca
+  diálogo/modal na saída do clique: 0
+CANCEL_AT − T5_AT → 9
+[20:26:52.352] logo depois do passo 5
+{"ticketId":"tkt_ngofoxfpg4bfwr5m","code":"7BTWA9MD","eventId":"evt_hpmyiuvrkaxxmwom","status":"refunded","checkedIn":false}
+{"ticketId":"tkt_75o7ntgoxc6wi4t2","code":"M5KQNKB8","eventId":"evt_hpmyiuvrkaxxmwom","status":"cancelled","checkedIn":false}
+echo $(( $(date +%s) - CANCEL_AT )) → 0
+200
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 0,00
+Estornados: 1
+painel ⟶ ⟨0; 0; 0; 0; R$ 0,00; 1⟩
+receita 0,00 → 1 e 0
+"{\"url\":\"/organizador/eventos/evt_hpmyiuvrkaxxmwom?aviso=cancelado\",\"h2\":[\"Evento\",\"Check-in\",\"Painel\",\"Cancelamento\"],\"buttons\":[\"Sair\",\"Registrar entrada\"],\"notice\":[\"Evento cancelado\"],\"estado\":\"Estado: Cancelado\",\"cancel\":[\"Este evento foi cancelado. O cancelamento não pode ser desfeito.\"],\"forms\":[\"post /sair\",\"post /organizador/eventos/evt_hpmyiuvrkaxxmwom/checkin#check-in\"],\"scripts\":0}"
+"[\"Confirmados: 0\",\"Pendentes: 0\",\"Check-ins: 0\",\"Vagas disponíveis: 0\",\"Receita: R$ 0,00\",\"Estornados: 1\"]"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\13-xf-e3-passo5-cancelado.png)
+[20:27:07.845] === xf15 depois do passo 5
+vitrine (visitante) → 0; vitrine (P) → 0
+404
+  Evento não encontrado → 1
+200
+Meus eventos: E3 Cancelado → 1
+200
+  Salvar|Publicar → 0; <dl class="details"> → 1
+409 
+  Evento cancelado não pode ser editado → 1
+409
+  Evento cancelado não pode ser editado → 1
+cancelled|5|5000
+[20:27:09.568] navegador A: Meus eventos
+- Page URL: http://localhost:3000/organizador
+- Page Title: Meus eventos — Catraca
+"[\"E3 2019 05/01/2027 21:00 Cancelado\"]"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\14-xf15-meus-eventos.png)
+[20:27:12.983] navegador visitante: vitrine
+- Page URL: http://localhost:3000/
+- Page Title: Vitrine — Catraca
+"{\"e3\":false}"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\15-xf15-vitrine-deslogada.png)
+[20:27:16.305] === xf17
+vagas E3 → ausente
+{"error":"event_not_available"}
+404
+2
+{"error":"invalid_request"}
+422
+{"ticketId":"tkt_ngofoxfpg4bfwr5m","code":"7BTWA9MD","eventId":"evt_hpmyiuvrkaxxmwom","status":"refunded","checkedIn":false}
+{"ticketId":"tkt_75o7ntgoxc6wi4t2","code":"M5KQNKB8","eventId":"evt_hpmyiuvrkaxxmwom","status":"cancelled","checkedIn":false}
+[20:27:27.083] === xf16 (vitrine): E3V
+novo "E3V 2019" 5 50,00 → 303 http://localhost:3000/organizador/eventos/evt_psefia35grxbxqin?aviso=criado
+publicar evt_psefia35grxbxqin → 303
+303
+  JP9VPGZA → confirmed após 2.90s de espera
+303
+V1=JP9VPGZA V2=BQBUHSK5
+[20:27:31.605] cancelar E3V (0 s depois de V2_AT)
+303 http://localhost:3000/organizador/eventos/evt_psefia35grxbxqin?aviso=cancelado
+200
+  V1 → estornado; V2 → cancelado
+[20:27:32.068] navegador P: Meus ingressos
+- Page URL: http://localhost:3000/meus-ingressos
+- Page Title: Meus ingressos — Catraca
+"[\"E3V 2019 05/01/2027 21:00 cancelado Código: BQBUHSK5 Valor pago: R$ 50,00\",\"E3V 2019 05/01/2027 21:00 estornado Código: JP9VPGZA Valor pago: R$ 50,00\"]"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\16-xf16-meus-ingressos-e3v.png)
+[20:27:35.458] === xf18
+200
+  C6 → Evento cancelado; name="codigo" → 1
+200
+  C5 → Evento cancelado
+200
+  ZZZZZZZZ → Ingresso inválido para este evento
+200
+  V1 (E3V) → Ingresso inválido para este evento; name="codigo" → 1
+0
+[20:27:36.966] navegador A: check-in de C6 na gestão de E3
+- Page URL: http://localhost:3000/organizador/eventos/evt_hpmyiuvrkaxxmwom/checkin#check-in
+- Page Title: E3 2019 — Catraca
+  diálogo/modal na saída do clique: 0
+"{\"result\":\"Evento cancelado\",\"campo\":true}"
+- [Screenshot of full page](docs\F07-cancelamento-de-evento\avaliacoes\2026-12-05T2317Z-ceb82e9\17-xf18-checkin-c6.png)
+0
+[20:27:50.902] posição do resultado do check-in em relação ao campo (navegador)
+"{\"resultadoDepoisDoCampo\":true,\"yCampo\":263,\"yResultado\":291}"
+[20:27:52.289] espera 45 s de T5_AT
+[20:27:52.403] passados 69 s de T5_AT
+{"ticketId":"tkt_75o7ntgoxc6wi4t2","code":"M5KQNKB8","eventId":"evt_hpmyiuvrkaxxmwom","status":"cancelled","checkedIn":false}
+{"ticketId":"tkt_ngofoxfpg4bfwr5m","code":"7BTWA9MD","eventId":"evt_hpmyiuvrkaxxmwom","status":"refunded","checkedIn":false}
+approved|t
+23:27:21.088|23:26:51.006
+gestao evt_hpmyiuvrkaxxmwom → 200
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 0,00
+Estornados: 1
+painel ⟶ ⟨0; 0; 0; 0; R$ 0,00; 1⟩
+[20:27:53.807] espera 45 s de V2_AT (E3V)
+[20:28:16.704] passados 45 s de V2_AT
+200
+  V1 → estornado; V2 → cancelado
+JP9VPGZA|refunded|approved|t
+BQBUHSK5|cancelled|approved|t
