@@ -38,7 +38,7 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 
 ## Fase 3 — Wave 2: F02 Eventos e vitrine
 
-- [ ] Spec, plano e contrato (`spec-writer`) e commit na `main`
+- [x] Spec, plano e contrato (`spec-writer`) e commit na `main` — 23 critérios em 3 superfícies; cancelado travado já na F02, data no futuro em toda edição, evento passado continua na vitrine (`58a258f`)
 - [ ] Implementação (`implement-feature`): criar/editar/publicar (R01–R04), área do organizador com isolamento (R13), vitrine
 - [ ] Avaliação em contexto novo → CLEAN (com correções, se houver)
 - [ ] `npm run gates` verde na `main` e push
