@@ -16,6 +16,7 @@
     "gate:test-unit": "node scripts/runGate.mjs test-unit",
     "gate:test-integration": "node scripts/runGate.mjs test-integration",
     "seed": "node scripts/seed.mjs",
+    "fluxo": "node scripts/fluxo-avaliador.mjs",
     "start": "node src/server.ts",
     "check": "node scripts/check.mjs",
     "lint": "eslint . --max-warnings=0",
