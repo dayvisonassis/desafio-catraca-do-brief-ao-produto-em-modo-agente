@@ -129,6 +129,11 @@ formato de id) e `test/integration/access.test.ts`. Caminhos completos na seçã
 - Nome e local passam por `trim` e recusam caracteres de controle (mesma regra da F01).
 - Sem coluna de data de cancelamento nesta feature: a F07 acrescenta o que precisar em migração própria.
 
+> Decisão registrada depois da avaliação da F02 (2026-12-05): um corpo de formulário com
+> percent-encoding que não é UTF-8 válido (cliente em Latin-1, como o `curl` do Windows com "é" →
+> `%E9`) é aceito e gravado como veio (`Bar do Z%E9`). Navegadores e o `curl` do Linux enviam UTF-8,
+> e nenhum critério define essa entrada; o usuário decidiu manter o comportamento.
+
 ## 4. Component Overview
 
 **Backend (`src/`):**
