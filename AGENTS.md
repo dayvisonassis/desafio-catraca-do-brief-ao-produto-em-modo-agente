@@ -42,7 +42,8 @@ os repete.
 
 Status: implementados na F01. Os gates (`lint`, `typecheck`, `test-unit`, `test-integration`), o
 perfil de testes e a política de dados estão no [GATES.md](GATES.md); `npm run gates -- <ids>`
-roda só alguns gates.
+roda só alguns gates. Além deles, `npm run fluxo` executa os passos 2 a 16 do Fluxo do avaliador
+contra a stack no ar (seção 8).
 
 **Endereços e credenciais.** `$WEB` (produto), `$API` (API de parceiros), as credenciais da seed
 (organizador A, organizador B, participante) e a chave de parceiro são definidos na F01 e
@@ -61,18 +62,28 @@ documentados no README e na seção 11 deste arquivo.
 |---|---|
 | Brief e regras do desafio | `REGRAS_DESAFIO.md` |
 | Este arquivo / ponteiro para ferramentas | `AGENTS.md` / `CLAUDE.md` (importa este arquivo) |
-| README da entrega | `README.md` (criado na F01 com como rodar, endereços e credenciais; completado no fechamento, seção 12) |
+| README da entrega | `README.md` (criado na F01 com como rodar, endereços e credenciais; completo desde o fechamento, com as seções da seção 12) |
 | PRD | `docs/PRD.md` |
 | Arquivo de estado | `docs/progress.json` |
 | Roteiro de acompanhamento (checklist por fase, para o usuário) | `docs/ROTEIRO.md` — marque os itens ao concluir cada etapa |
-| Pasta de cada feature | `docs/F<NN>-<nome-kebab>/` |
-| Spec, plano e contrato | `docs/F<NN>-<nome>/spec.md`, `plan.md`, `contract.md` |
-| Relatórios de avaliação | `docs/F<NN>-<nome>/avaliacoes/<stamp>.md` (+ `<stamp>.json` e a pasta `<stamp>/` de evidências) |
+| Pasta de cada feature | uma por feature, na tabela abaixo |
+| Spec, plano e contrato | `spec.md`, `plan.md` e `contract.md` na pasta da feature (mais os checklists das test-writers, `unit-test.md` e `integration-test.md`) |
+| Relatórios de avaliação | `avaliacoes/<stamp>.md` na pasta da feature (+ `<stamp>.json` e a pasta `<stamp>/` de evidências) |
 | Gates | `GATES.md` e `scripts/runGate.mjs` (criados pelo `gate-builder`) |
+| Script do Fluxo do avaliador | `scripts/fluxo-avaliador.mjs` (`npm run fluxo`; seção 8) |
 | Skills do fluxo (cópias locais adaptadas) | `.claude/skills/` (seção 10) |
 
+| Feature | Pasta |
+|---|---|
+| F01 Fundação: plataforma, harness e contas | `docs/F01-fundacao-plataforma-harness-e-contas/` |
+| F02 Eventos e vitrine | `docs/F02-eventos-e-vitrine/` |
+| F03 Compra de ingressos e gateway simulado | `docs/F03-compra-de-ingressos-e-gateway-simulado/` |
+| F04 API de parceiros | `docs/F04-api-de-parceiros/` |
+| F05 Check-in | `docs/F05-check-in/` |
+| F06 Painel do evento | `docs/F06-painel-do-evento/` |
+| F07 Cancelamento de evento | `docs/F07-cancelamento-de-evento/` |
+
 `<stamp>` = `<data UTC>T<HHMM>Z-<sha curto do commit avaliado>`, por exemplo `2026-12-05T1432Z-3f9c2ab`.
-No fechamento, troque `F<NN>-<nome>` pelas pastas reais de cada feature.
 
 ## 4. Fluxo de trabalho
 
@@ -101,8 +112,8 @@ Ordem obrigatória. Cada etapa usa a skill indicada.
    disponível, o implementador aprova quando o plano segue a seção 8 e registra isso em `Deviations`.
 6. **Fechamento** (com todas as features CLEAN e integradas):
    1. Escreva o README completo (seção 12), com os links dos PRs da wave paralela, e atualize este
-      arquivo (remova "ainda não implementados", preencha endereços e credenciais na seção 11, liste
-      as pastas reais das features). Commit e push.
+      arquivo (sem avisos de comandos pendentes, com endereços e credenciais na seção 11 e as pastas
+      reais das features no mapa da seção 3). Commit e push.
    2. `git clone <URL do GitHub>` numa pasta vazia e rode o Fluxo do avaliador inteiro (passos 1 a 18
       de `REGRAS_DESAFIO.md`) **seguindo só o README**. Repita a rajada do passo 15 várias vezes em
       eventos novos.
@@ -440,7 +451,8 @@ Memória do projeto entre sessões; precisa bater com a realidade na entrega.
 - **Política de dados:** o banco local é descartável. Testes e avaliações criam os próprios dados
   (eventos, contas, compras) e não dependem de estado mutável da seed. Nunca altere as contas da seed.
 - Recomendado: um script que execute o Fluxo do avaliador (passos 2 a 16 de `REGRAS_DESAFIO.md`)
-  contra a stack no ar, para rodar ao final de cada wave e no fechamento.
+  contra a stack no ar, para rodar ao final de cada wave e no fechamento. É o `npm run fluxo`
+  (`scripts/fluxo-avaliador.mjs`; `--rajadas N` repete o passo 15 em N eventos novos).
 
 ## 9. Git, commits e PRs
 
@@ -534,7 +546,7 @@ Endereços e credenciais (definidos na F01, iguais aos do README):
 **Paralelismo e entrega**
 - [ ] Uma wave de ≥ 2 features implementada em branches separadas ao mesmo tempo; PRs mergeados e listados no README; o primeiro commit de cada PR é anterior ao último commit dos outros.
 - [ ] README com todas as seções da seção 12.
-- [ ] `AGENTS.md` atualizado: sem "ainda não implementados", com endereços, credenciais e as pastas reais das features.
+- [ ] `AGENTS.md` atualizado: sem avisos de comandos pendentes, com endereços, credenciais e as pastas reais das features.
 - [ ] Tudo na `main` de um repositório público no GitHub.
 - [ ] Fluxo do avaliador (passos 1 a 18) executado contra a `main` a partir de um `git clone` do GitHub numa pasta vazia, seguindo só o README, sem falhas, depois do último commit; a rajada do passo 15 repetida várias vezes em eventos novos.
 
