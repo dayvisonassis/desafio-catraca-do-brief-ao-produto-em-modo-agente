@@ -1,0 +1,233 @@
+Avaliação F02 — HTTP. Prefixo dos nomes: 'AV1754'. $FUT=2027-01-05T21:00 $ONTEM=2026-12-04T14:58 (horário de São Paulo, UTC-3).
+Data UTC: 2026-12-05T17:58:08Z
+
+=================== event-create-past-date (requisição) ===================
+$ POST /organizador/eventos nome='AV1754 DataPassada' inicio=2026-12-04T14:58 local='Bar do Zé' lotacao=2 preco=100,00 (a.jar)
+  status: 422
+  contém "A data de início precisa estar no futuro": sim
+<label>Data e hora de início <i
+<label>Data e hora de início <input name="inicio" type="datetime-local" value="2026-12-04T14:58"></label>
+<span class="field-error">A data de início precisa estar no futuro</span>
+$ psql "select count(*) from events where name = 'AV1754 DataPassada'"
+0
+
+=================== event-invalid-capacity ===================
+$ POST /organizador/eventos nome='AV1754 Lotacao0' inicio=2027-01-05T21:00 lotacao=0 preco=100,00
+  status: 422
+  contém "A lotação precisa ser um número inteiro maior ou igual a 1": sim
+$ POST /organizador/eventos nome='AV1754 Lotacao2.5' inicio=2027-01-05T21:00 lotacao=2.5 preco=100,00
+  status: 422
+  contém "A lotação precisa ser um número inteiro maior ou igual a 1": sim
+$ POST /organizador/eventos nome='AV1754 Lotacaoabc' inicio=2027-01-05T21:00 lotacao=abc preco=100,00
+  status: 422
+  contém "A lotação precisa ser um número inteiro maior ou igual a 1": sim
+$ psql "select count(*) from events where name in ('AV1754 Lotacao0','AV1754 Lotacao2.5','AV1754 Lotacaoabc')"
+0
+
+=================== event-invalid-price ===================
+$ POST /organizador/eventos nome='AV1754 Preco0' inicio=2027-01-05T21:00 lotacao=2 preco=0
+  status: 422
+  contém "O preço precisa ser maior que zero": sim
+$ POST /organizador/eventos nome='AV1754 Preco-10' inicio=2027-01-05T21:00 lotacao=2 preco=-10
+  status: 422
+  contém "O preço precisa ser maior que zero": sim
+$ POST /organizador/eventos nome='AV1754 Precoabc' inicio=2027-01-05T21:00 lotacao=2 preco=abc
+  status: 422
+  contém "O preço precisa ser maior que zero": sim
+$ psql "select count(*) from events where name in ('AV1754 Preco0','AV1754 Preco-10','AV1754 Precoabc')"
+0
+
+=================== event-invalid-fields ===================
+$ POST /organizador/eventos nome='' inicio='' local='' lotacao=37 preco=123,45
+  status: 422
+  contém "Informe o nome do evento": sim
+  contém "Informe a data e hora de início": sim
+  contém "Informe o local": sim
+  contém "name="lotacao" inputmode="numeric" value="37"": sim
+  contém "name="preco" inputmode="decimal" value="123,45"": sim
+
+=================== price-formats ===================
+$ POST /organizador/eventos nome='AV1754 PrecoFormato 150' preco=150
+  status: 303  Location: /organizador/eventos/evt_jahbqdhpozktkd6k?aviso=criado
+  GET /organizador/eventos/evt_jahbqdhpozktkd6k -> 200
+  contém "name="preco" inputmode="decimal" value="150,00"": sim
+$ POST /organizador/eventos nome='AV1754 PrecoFormato 150,00' preco=150,00
+  status: 303  Location: /organizador/eventos/evt_5m5kw3i37txqzeav?aviso=criado
+  GET /organizador/eventos/evt_5m5kw3i37txqzeav -> 200
+  contém "name="preco" inputmode="decimal" value="150,00"": sim
+$ POST /organizador/eventos nome='AV1754 PrecoFormato 150.00' preco=150.00
+  status: 303  Location: /organizador/eventos/evt_h4nmrr5ce6wjk3n6?aviso=criado
+  GET /organizador/eventos/evt_h4nmrr5ce6wjk3n6 -> 200
+  contém "name="preco" inputmode="decimal" value="150,00"": sim
+$ psql "select name, price_cents from events where name in ('AV1754 PrecoFormato 150','AV1754 PrecoFormato 150,00','AV1754 PrecoFormato 150.00') order by name"
+AV1754 PrecoFormato 150|15000
+AV1754 PrecoFormato 150,00|15000
+AV1754 PrecoFormato 150.00|15000
+
+=================== management-page ===================
+$ POST /organizador/eventos nome='AV1754 Gestao' inicio=2027-01-05T21:00 local='Bar do Zé' lotacao=2 preco=100,00
+  status: 303
+  Location: /organizador/eventos/evt_qzf5hmn4useelmrr?aviso=criado
+  id: evt_qzf5hmn4useelmrr (20 caracteres; parte depois de evt_: 16)
+$ GET /organizador/eventos/evt_qzf5hmn4useelmrr (a.jar) -> 200
+<title>AV1754 Gestao — Catraca</title>
+<h1>AV1754 Gestao</h1>
+  texto: Estado: Rascunho
+<input name="nome" value="AV1754 Gestao">
+<input name="inicio" type="datetime-local" value="2027-01-05T21:00">
+<input name="local" value="Bar do Z%E9">
+<input name="lotacao" inputmode="numeric" value="2">
+<input name="preco" inputmode="decimal" value="100,00">
+$ GET /organizador (a.jar) -> 200
+<li class="event"><a href="/organizador/eventos/evt_qzf5hmn4useelmrr">AV1754 Gestao</a>
+<span class="date">05/01/2027 21:00</span>
+<span class="status">Rascunho</span></li>
+
+=================== draft-hidden ===================
+(rascunho 'AV1754 Gestao', evt_qzf5hmn4useelmrr; sem cookie)
+$ GET / -> 200
+  não contém "AV1754 Gestao": ok
+$ GET /eventos/evt_qzf5hmn4useelmrr -> 404
+  contém "Evento não encontrado": sim
+  não contém "AV1754 Gestao": ok
+
+=================== public-page-unknown ===================
+$ GET /eventos/evt_aaaaaaaaaaaaaaaa -> 404
+  contém "Evento não encontrado": sim
+$ GET /eventos/qualquer -> 404
+  contém "Evento não encontrado": sim
+$ GET /eventos/%00 -> 404
+  contém "Evento não encontrado": sim
+
+=================== cancelled-locked ===================
+$ POST /organizador/eventos nome='AV1754 Travado' -> 303
+  id: evt_dcacb3bobw5n33z4
+$ POST /organizador/eventos/evt_dcacb3bobw5n33z4/publicar -> 303 http://localhost:3000/organizador/eventos/evt_dcacb3bobw5n33z4?aviso=publicado
+$ psql "select name, price_cents, capacity, status, starts_at, venue, updated_at from events where id = 'evt_dcacb3bobw5n33z4'"
+AV1754 Travado|10000|2|published|2027-01-06 00:00:00+00|Bar do Z%E9|2026-12-05 17:58:14.898506+00
+$ psql "update events set status = 'cancelled' where id = 'evt_dcacb3bobw5n33z4'"
+UPDATE 1
+$ psql "select name, price_cents, capacity, status, starts_at, venue, updated_at from events where id = 'evt_dcacb3bobw5n33z4'"
+AV1754 Travado|10000|2|cancelled|2027-01-06 00:00:00+00|Bar do Z%E9|2026-12-05 17:58:14.898506+00
+$ GET /organizador/eventos/evt_dcacb3bobw5n33z4 (a.jar) -> 200
+  texto: Estado: Cancelado
+  não contém "Salvar alterações": ok
+  não contém "Publicar": ok
+  contém "<form": SIM (indevido)
+$ GET /organizador (a.jar) -> 200
+<li class="event"><a href="/organizador/eventos/evt_dcacb3bobw5n33z4">AV1754 Travado</a>
+<span class="date">05/01/2027 21:00</span>
+<span class="status">Cancelado</span></li>
+$ POST /organizador/eventos/evt_dcacb3bobw5n33z4/editar (a.jar) nome='AV1754 Travado Editado' inicio=2027-02-01T20:00 local='Outro' lotacao=5 preco=200,00
+  status: 409
+  contém "Evento cancelado não pode ser editado": sim
+$ POST /organizador/eventos/evt_dcacb3bobw5n33z4/publicar (a.jar)
+  status: 409
+  contém "Evento cancelado não pode ser editado": sim
+$ psql "select name, price_cents, capacity, status, starts_at, venue, updated_at from events where id = 'evt_dcacb3bobw5n33z4'"
+AV1754 Travado|10000|2|cancelled|2027-01-06 00:00:00+00|Bar do Z%E9|2026-12-05 17:58:14.898506+00
+  antes = depois: sim
+
+=================== showcase-order ===================
+$ POST criar 'AV1754 OrdemTarde' inicio=2027-01-20T20:00 -> 303
+$ POST criar 'AV1754 OrdemCedo' inicio=2027-01-10T20:00 (criado depois, data anterior) -> 303
+$ publicar evt_37ekdoliknum7squ -> 303 http://localhost:3000/organizador/eventos/evt_37ekdoliknum7squ?aviso=publicado
+$ publicar evt_ei5xuwxskwqro73i -> 303 http://localhost:3000/organizador/eventos/evt_ei5xuwxskwqro73i?aviso=publicado
+$ GET / (sem cookie) -> 200
+44:<li class="event"><a href="/eventos/evt_ei5xuwxskwqro73i">AV1754 OrdemCedo</a>
+49:<li class="event"><a href="/eventos/evt_37ekdoliknum7squ">AV1754 OrdemTarde</a>
+  'AV1754 OrdemCedo' (10/01) aparece antes de 'AV1754 OrdemTarde' (20/01): sim (linhas 44 < 49)
+
+=================== cancelled-hidden ===================
+$ POST criar 'AV1754 SaiVitrine' -> 303
+  id: evt_ep3dr4t64mdozh4q
+$ publicar -> 303 http://localhost:3000/organizador/eventos/evt_ep3dr4t64mdozh4q?aviso=publicado
+$ GET / antes de cancelar -> 200
+  contém "AV1754 SaiVitrine": sim
+$ psql "update events set status = 'cancelled' where id = 'evt_ep3dr4t64mdozh4q'"
+UPDATE 1
+$ GET / (sem cookie) -> 200
+  não contém "AV1754 SaiVitrine": ok
+$ GET /eventos/evt_ep3dr4t64mdozh4q (sem cookie) -> 404
+  contém "Evento não encontrado": sim
+  não contém "AV1754 SaiVitrine": ok
+
+=================== past-event-listed ===================
+$ POST criar 'AV1754 Passado' -> 303
+  id: evt_d34hhdjjkvbefi2s
+$ publicar -> 303 http://localhost:3000/organizador/eventos/evt_d34hhdjjkvbefi2s?aviso=publicado
+$ psql "update events set starts_at = now() - interval '1 day' where id = 'evt_d34hhdjjkvbefi2s'"
+UPDATE 1
+$ psql "select status, starts_at < now() from events where id = 'evt_d34hhdjjkvbefi2s'"
+published|t
+$ GET / (sem cookie) -> 200
+  contém "AV1754 Passado": sim
+<li class="event"><a href="/eventos/evt_d34hhdjjkvbefi2s">AV1754 Passado</a>
+<span class="date">04/12/2026 14:58</span>
+<span class="venue">Bar do Z%E9</span>
+<span class="price">R$ 100,00</span>
+$ GET /eventos/evt_d34hhdjjkvbefi2s (sem cookie) -> 200
+  contém "AV1754 Passado": sim
+
+=================== isolation (evento de A com valores marcantes) ===================
+$ POST criar 'AV1754 Isolado' local='Local Secreto AV1754' lotacao=37 preco=123,45 -> 303
+  id: evt_cr25scp2loeggcho
+$ psql "select name, venue, capacity, price_cents, status, updated_at from events where id = 'evt_cr25scp2loeggcho'"
+AV1754 Isolado|Local Secreto AV1754|37|12345|draft|2026-12-05 17:58:20.553367+00
+
+--- isolation-list ---
+$ GET /organizador (b.jar) -> 200
+  não contém "AV1754": ok
+  não contém "evt_cr25scp2loeggcho": ok
+
+--- isolation-management-page ---
+$ GET /organizador/eventos/evt_cr25scp2loeggcho (b.jar) -> 404
+  contém "Evento não encontrado": sim
+  não contém "AV1754 Isolado": ok
+  não contém "Local Secreto": ok
+  não contém "value="37"": ok
+  não contém ">37<": ok
+  não contém "123,45": ok
+  texto da página: Não encontrado — Catraca body { font-family: system-ui, sans-serif; margin: 0; color: #1d1d1f; } header { display: flex; gap: 1.5rem; align-items: center; padding: 0.75rem 1.5rem; border-bottom: 1px solid #ddd; } header nav { display: flex; gap: 1rem; align-items: center; } main { padding: 1.5rem; max-width: 960px; } form.inline { display: inline; margin: 0; } form.stack { display: grid; gap: 0.75rem; max-width: 420px; } label { display: grid; gap: 0.25rem; } .error { color: #b00020; } .field-error { color: #b00020; font-size: 0.9rem; } .notice { padding: 0.5rem 0.75rem; background: #eef6ee; } ul.events { list-style: none; padding: 0; display: grid; gap: 0.75rem; } li.event { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0.5rem 0; border-bottom: 1px solid #eee; } section { margin-top: 1.5rem; } dl.details { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; } dl.details dd { margin: 0; } Catraca Vitrine Meus eventos Sair Organizador B Não encontrado Evento não encontrado 
+
+--- isolation-actions ---
+$ POST /organizador/eventos/evt_cr25scp2loeggcho/editar (b.jar) nome='Tomado por B' inicio=2027-02-01T20:00 local='Outro' lotacao=5 preco=200,00
+  status: 404
+  contém "Evento não encontrado": sim
+  não contém "AV1754 Isolado": ok
+$ POST /organizador/eventos/evt_cr25scp2loeggcho/publicar (b.jar)
+  status: 404
+  contém "Evento não encontrado": sim
+  não contém "AV1754 Isolado": ok
+$ psql "select name, venue, capacity, price_cents, status, updated_at from events where id = 'evt_cr25scp2loeggcho'"
+AV1754 Isolado|Local Secreto AV1754|37|12345|draft|2026-12-05 17:58:20.553367+00
+  antes = depois: sim
+
+--- isolation-participant-visitor ---
+$ GET /organizador/eventos/evt_cr25scp2loeggcho (p.jar) -> 403
+  contém "Acesso restrito a organizadores": sim
+  não contém "AV1754 Isolado": ok
+  não contém "Local Secreto": ok
+  não contém "123,45": ok
+$ POST /organizador/eventos/evt_cr25scp2loeggcho/editar (p.jar, campos válidos) -> 403
+  contém "Acesso restrito a organizadores": sim
+  não contém "AV1754 Isolado": ok
+$ POST /organizador/eventos/evt_cr25scp2loeggcho/publicar (p.jar) -> 403
+  contém "Acesso restrito a organizadores": sim
+  não contém "AV1754 Isolado": ok
+$ GET /organizador/eventos/evt_cr25scp2loeggcho (sem cookie) -> 303 Location: /entrar?next=%2Forganizador%2Feventos%2Fevt_cr25scp2loeggcho
+  não contém "AV1754 Isolado": ok
+$ POST /organizador/eventos/evt_cr25scp2loeggcho/editar (sem cookie) -> 303 Location: /entrar?next=%2Forganizador%2Feventos%2Fevt_cr25scp2loeggcho%2Feditar
+$ POST /organizador/eventos/evt_cr25scp2loeggcho/publicar (sem cookie) -> 303 Location: /entrar?next=%2Forganizador%2Feventos%2Fevt_cr25scp2loeggcho%2Fpublicar
+$ psql "select name, venue, capacity, price_cents, status, updated_at from events where id = 'evt_cr25scp2loeggcho'"
+AV1754 Isolado|Local Secreto AV1754|37|12345|draft|2026-12-05 17:58:20.553367+00
+  antes = depois: sim
+
+--- xf01 (parte HTTP) ---
+$ GET /organizador (p.jar) -> 403
+  contém "Acesso restrito a organizadores": sim
+$ GET /organizador (sem cookie) -> 303 Location: /entrar?next=%2Forganizador
+$ GET /organizador (a.jar) -> 200
+  linhas com o prefixo na lista de A: 10
+
+IDS: MID=evt_qzf5hmn4useelmrr CID=evt_dcacb3bobw5n33z4 O1=evt_37ekdoliknum7squ O2=evt_ei5xuwxskwqro73i XID=evt_ep3dr4t64mdozh4q PID=evt_d34hhdjjkvbefi2s IID=evt_cr25scp2loeggcho PF= evt_jahbqdhpozktkd6k evt_5m5kw3i37txqzeav evt_h4nmrr5ce6wjk3n6

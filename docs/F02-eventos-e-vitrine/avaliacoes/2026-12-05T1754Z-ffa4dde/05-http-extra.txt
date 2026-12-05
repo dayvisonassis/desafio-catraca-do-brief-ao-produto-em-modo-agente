@@ -1,0 +1,79 @@
+Avaliação F02 — verificações complementares por HTTP. Data UTC: 2026-12-05T18:02:07Z
+
+=== Observação sobre 'Bar do Z%E9' em 04-http.txt ===
+O curl do Windows (Git Bash) recebe o argumento 'Bar do Zé' na página de código ANSI e o codifica como %E9 (Latin-1),
+que não é UTF-8 válido; o servidor guardou o texto literal. É artefato do cliente: no navegador (UTF-8) o mesmo
+texto foi gravado como 'Bar do Zé' (E1 AV1754). Repetição com o corpo já codificado em UTF-8 (%C3%A9):
+
+=== management-page (repetição com corpo UTF-8) ===
+$ curl -s -b a.jar -D - -o /dev/null -d 'nome=AV1754+Gestao2&inicio=2027-01-05T21%3A00&local=Bar+do+Z%C3%A9&lotacao=2&preco=100%2C00' $WEB/organizador/eventos
+  status: 303
+  Location: /organizador/eventos/evt_m4yaaznu5pyu7zcs?aviso=criado
+  id: evt_m4yaaznu5pyu7zcs (parte depois de evt_: 16 caracteres)
+$ GET /organizador/eventos/evt_m4yaaznu5pyu7zcs (a.jar) -> 200
+<title>AV1754 Gestao2 — Catraca</title>
+<h1>AV1754 Gestao2</h1>
+Estado: <strong class="status">Rascunho</strong>
+<input name="nome" value="AV1754 Gestao2">
+<input name="inicio" type="datetime-local" value="2027-01-05T21:00">
+<input name="local" value="Bar do Zé">
+<input name="lotacao" inputmode="numeric" value="2">
+<input name="preco" inputmode="decimal" value="100,00">
+$ GET /organizador (a.jar) -> 200
+<li class="event"><a href="/organizador/eventos/evt_m4yaaznu5pyu7zcs">AV1754 Gestao2</a>
+<span class="date">05/01/2027 21:00</span>
+<span class="status">Rascunho</span></li>
+$ psql: draft|2|10000|Bar do Zé
+
+=== isolation-management-page — também com o evento publicado E1 AV1754 (evt_4tkfzw4t3vztvwvg) ===
+$ GET /organizador/eventos/evt_4tkfzw4t3vztvwvg (b.jar) -> 404
+  contém "Evento não encontrado": sim
+  contém "E1 AV1754": não
+  contém "Bar do Zé": não
+  contém "value="3"": não
+  contém "150,00": não
+  contém "R$ 150,00": não
+$ GET /organizador/eventos/evt_4tkfzw4t3vztvwvg (p.jar) -> 403
+  contém "Acesso restrito a organizadores": sim
+  contém "E1 AV1754": não
+  contém "Bar do Zé": não
+  contém "150,00": não
+
+=== showcase: espaço depois de 'R$' (bytes do preço de E1 na vitrine) ===
+   <   s   p   a   n       c   l   a   s   s   =   "   p   r   i
+   c   e   "   >   R   $       1   5   0   ,   0   0   <   /   s
+   p   a   n   >  \n
+
+=== showcase: E1 AV1754 depois da edição (preço 150,00) na vitrine e na página pública ===
+<li class="event"><a href="/eventos/evt_4tkfzw4t3vztvwvg">E1 AV1754</a>
+<span class="date">05/01/2027 21:00</span>
+<span class="venue">Bar do Zé</span>
+<span class="price">R$ 150,00</span>
+GET /eventos/evt_4tkfzw4t3vztvwvg -> 200
+<main>
+<h1>E1 AV1754</h1>
+<dl class="details">
+<dt>Data e hora de início</dt><dd class="date">05/01/2027 21:00</dd>
+<dt>Local</dt><dd class="venue">Bar do Zé</dd>
+<dt>Preço</dt><dd class="price">R$ 150,00</dd>
+</dl>
+
+</main>
+
+=== estado final dos eventos criados nesta avaliação ===
+          id          |            name            |  status   | capacity | price_cents |    inicio_sp     |        venue         |            email            
+----------------------+----------------------------+-----------+----------+-------------+------------------+----------------------+-----------------------------
+ evt_jahbqdhpozktkd6k | AV1754 PrecoFormato 150    | draft     |        2 |       15000 | 05/01/2027 21:00 | Bar do Z%E9          | organizador.a@catraca.local
+ evt_5m5kw3i37txqzeav | AV1754 PrecoFormato 150,00 | draft     |        2 |       15000 | 05/01/2027 21:00 | Bar do Z%E9          | organizador.a@catraca.local
+ evt_h4nmrr5ce6wjk3n6 | AV1754 PrecoFormato 150.00 | draft     |        2 |       15000 | 05/01/2027 21:00 | Bar do Z%E9          | organizador.a@catraca.local
+ evt_qzf5hmn4useelmrr | AV1754 Editado             | draft     |        4 |       12000 | 05/01/2027 21:00 | Teatro Municipal     | organizador.a@catraca.local
+ evt_dcacb3bobw5n33z4 | AV1754 Travado             | cancelled |        2 |       10000 | 05/01/2027 21:00 | Bar do Z%E9          | organizador.a@catraca.local
+ evt_37ekdoliknum7squ | AV1754 OrdemTarde          | published |        2 |       10000 | 20/01/2027 20:00 | Bar do Z%E9          | organizador.a@catraca.local
+ evt_ei5xuwxskwqro73i | AV1754 OrdemCedo           | published |        2 |       10000 | 10/01/2027 20:00 | Bar do Z%E9          | organizador.a@catraca.local
+ evt_ep3dr4t64mdozh4q | AV1754 SaiVitrine          | cancelled |        2 |       10000 | 05/01/2027 21:00 | Bar do Z%E9          | organizador.a@catraca.local
+ evt_d34hhdjjkvbefi2s | AV1754 Passado             | published |        2 |       10000 | 04/12/2026 14:58 | Bar do Z%E9          | organizador.a@catraca.local
+ evt_cr25scp2loeggcho | AV1754 Isolado             | draft     |       37 |       12345 | 05/01/2027 21:00 | Local Secreto AV1754 | organizador.a@catraca.local
+ evt_4tkfzw4t3vztvwvg | E1 AV1754                  | published |        3 |       15000 | 05/01/2027 21:00 | Bar do Zé            | organizador.a@catraca.local
+ evt_m4yaaznu5pyu7zcs | AV1754 Gestao2             | draft     |        2 |       10000 | 05/01/2027 21:00 | Bar do Zé            | organizador.a@catraca.local
+(12 rows)
+

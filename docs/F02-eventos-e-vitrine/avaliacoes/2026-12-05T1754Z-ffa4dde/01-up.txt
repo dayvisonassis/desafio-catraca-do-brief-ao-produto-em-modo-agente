@@ -1,0 +1,97 @@
+﻿
+> catraca@1.0.0 up
+> node scripts/up.mjs
+
+node.exe :  Image desafio-catraca-do-brief-ao-produto-em-modo-agente-app Building 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image desafio-...e-app Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+#1 [internal] load local bake definitions
+#1 reading from stdin 767B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B done
+#2 DONE 0.0s
+
+#3 [auth] library/node:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/node:24-alpine
+#4 DONE 1.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context:
+#5 transferring context: 103B done
+#5 DONE 0.3s
+
+#6 [internal] load build context
+#6 transferring context: 3.59kB 0.0s done
+#6 DONE 0.0s
+
+#7 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#7 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+#7 DONE 0.0s
+
+#8 [2/5] WORKDIR /app
+#8 CACHED
+
+#9 [4/5] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [3/5] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [5/5] COPY . .
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:9fd0ad65dda4e9f830d39f5a62196f43bdc0e25e903a9f406fa02e1e86b88ecc 0.0s done
+#12 exporting config sha256:e089aaa4014555250fbe7ac89cf7411d8e8e7c6ee855cfc970e18206ea994db6
+#12 exporting config sha256:e089aaa4014555250fbe7ac89cf7411d8e8e7c6ee855cfc970e18206ea994db6 0.0s done
+#12 exporting attestation manifest sha256:f2cec2af94b73118d62eb4db6cc8c97688301b52a31223215a586bcf482d45a6 0.0s done
+#12 exporting manifest list sha256:1aba6d99764e3cf79429ed948d3a5776a23157a8e9f336a01ae3be1f64435e6f 0.0s done
+#12 naming to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-app:latest
+#12 naming to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-app:latest done
+#12 unpacking to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-app:latest 0.0s done
+#12 DONE 0.2s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-app Built 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente_default Creating 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente_default Creating 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente_default Created 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente_default Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Starting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Started 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Waiting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Healthy 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Starting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Started 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Waiting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Waiting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Healthy 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Healthy 
+
+Catraca no ar.
+  $WEB  http://localhost:3000
+  $API  http://localhost:3000
+
+Contas da seed (senha catraca123):
+  Organizador A  organizador.a@catraca.local
+  Organizador B  organizador.b@catraca.local
+  Participante   participante@catraca.local
+
+Chave de parceiro (X-Api-Key): catraca-parceiro-local
+
+Para derrubar: npm run down
+

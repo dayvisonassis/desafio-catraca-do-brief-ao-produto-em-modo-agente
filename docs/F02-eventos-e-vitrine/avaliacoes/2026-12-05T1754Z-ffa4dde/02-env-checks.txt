@@ -1,0 +1,52 @@
+﻿## sha256 de src/ dentro do container app vs. working tree (commit ffa4dde)
+container: 33 arquivos; local: 33 arquivos
+idênticos
+
+## migrações aplicadas
+001_accounts.sql|2026-12-05 00:47:09.971867+00
+002_events.sql|2026-12-05 17:33:21.819894+00
+
+## \d events
+                                    Table "public.events"
+    Column    |           Type           | Collation | Nullable |          Default           
+--------------+--------------------------+-----------+----------+----------------------------
+ id           | text                     |           | not null | 
+ organizer_id | text                     |           | not null | 
+ name         | character varying(120)   |           | not null | 
+ starts_at    | timestamp with time zone |           | not null | 
+ venue        | character varying(200)   |           | not null | 
+ capacity     | integer                  |           | not null | 
+ price_cents  | integer                  |           | not null | 
+ status       | character varying(20)    |           | not null | 'draft'::character varying
+ created_at   | timestamp with time zone |           | not null | now()
+ updated_at   | timestamp with time zone |           | not null | now()
+Indexes:
+    "events_pkey" PRIMARY KEY, btree (id)
+    "ix_events_on_sale_starts_at" btree (starts_at) WHERE status::text = 'published'::text
+    "ix_events_organizer_starts_at" btree (organizer_id, starts_at)
+Check constraints:
+    "ck_events_capacity" CHECK (capacity >= 1 AND capacity <= 100000)
+    "ck_events_name_not_blank" CHECK (length(btrim(name::text)) > 0)
+    "ck_events_price_cents" CHECK (price_cents >= 1 AND price_cents <= 10000000)
+    "ck_events_status" CHECK (status::text = ANY (ARRAY['draft'::character varying, 'published'::character varying, 'cancelled'::character varying]::text[]))
+    "ck_events_venue_not_blank" CHECK (length(btrim(venue::text)) > 0)
+Foreign-key constraints:
+    "fk_events_organizer" FOREIGN KEY (organizer_id) REFERENCES users(id)
+
+
+## versões no host (Data UTC: 2026-12-05T18:03:18Z)
+$ docker --version: Docker version 29.9.3, build 5457199
+$ docker compose version: Docker Compose version v5.7.0
+$ node --version: v26.13.0
+$ git --version: git version 2.56.1.windows.2
+$ playwright-cli --version: 0.1.13
+
+## healthz e logins da seed (curl, cookie jar por conta)
+$ curl -s $WEB/healthz -> {"status":"ok"} [200]
+$ curl -s -c <jar> -o /dev/null -w '%{http_code} %{redirect_url}' -d 'email=organizador.a%40catraca.local&senha=catraca123' $WEB/entrar -> 303 http://localhost:3000/organizador
+$ curl -s -c <jar> -o /dev/null -w '%{http_code} %{redirect_url}' -d 'email=organizador.b%40catraca.local&senha=catraca123' $WEB/entrar -> 303 http://localhost:3000/organizador
+$ curl -s -c <jar> -o /dev/null -w '%{http_code} %{redirect_url}' -d 'email=participante%40catraca.local&senha=catraca123' $WEB/entrar -> 303 http://localhost:3000/
+
+## contêineres do projeto
+desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1	Up 8 minutes (healthy)	0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1	Up 8 minutes (healthy)	5432/tcp

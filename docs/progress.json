@@ -12,12 +12,12 @@
     },
     "F02": {
       "name": "Eventos e vitrine",
-      "state": "PENDING_EVALUATION",
-      "status": "aguardando avaliação",
+      "state": "CLEAN",
+      "status": "concluída",
       "attempt": 0,
-      "lastEvaluationReport": null,
-      "lastEvaluatedCommit": null,
-      "updatedAt": "2026-12-05T17:47:13Z"
+      "lastEvaluationReport": "docs/F02-eventos-e-vitrine/avaliacoes/2026-12-05T1754Z-ffa4dde.md",
+      "lastEvaluatedCommit": "ffa4dded332620983f1417e3bd5e2cb9236653cd",
+      "updatedAt": "2026-12-05T18:05:11Z"
     },
     "F03": {
       "name": "Compra de ingressos e gateway simulado",
