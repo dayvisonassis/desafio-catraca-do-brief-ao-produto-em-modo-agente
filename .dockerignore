@@ -1,0 +1,8 @@
+node_modules
+.git
+docs
+.claude
+.tmp
+*.log
+.env
+.playwright-cli
