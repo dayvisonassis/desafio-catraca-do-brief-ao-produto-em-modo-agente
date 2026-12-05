@@ -1,0 +1,28 @@
+## r07-burst-stack — inicio 2026-12-05T19:39:25Z
+A: 303
+P: 303
+
+== rodada 1: evento evt_7famegbb4vw6ht2e (lotação 5); publicar: 303
+$ seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -b p.jar -d cartao=4000000000000001 $WEB/eventos/evt_7famegbb4vw6ht2e/comprar | sort | uniq -c
+      5 303
+     25 409
+psql "select count(*) from tickets where event_id = 'evt_7famegbb4vw6ht2e' and status in ('pending','confirmed')" → 5
+psql total de ingressos do evento → 5
+6 s depois: confirmed|5  | página: <p class="seats">Vagas disponíveis: 0</p> <p class="sold-out">Ingressos esgotados</p> 
+
+== rodada 2: evento evt_aydxl6hjzr7qvral (lotação 5); publicar: 303
+$ seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -b p.jar -d cartao=4000000000000001 $WEB/eventos/evt_aydxl6hjzr7qvral/comprar | sort | uniq -c
+      5 303
+     25 409
+psql "select count(*) from tickets where event_id = 'evt_aydxl6hjzr7qvral' and status in ('pending','confirmed')" → 5
+psql total de ingressos do evento → 5
+6 s depois: confirmed|5  | página: <p class="seats">Vagas disponíveis: 0</p> <p class="sold-out">Ingressos esgotados</p> 
+
+== rodada 3: evento evt_4myzzy6odiyc32wl (lotação 5); publicar: 303
+$ seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -b p.jar -d cartao=4000000000000001 $WEB/eventos/evt_4myzzy6odiyc32wl/comprar | sort | uniq -c
+      5 303
+     25 409
+psql "select count(*) from tickets where event_id = 'evt_4myzzy6odiyc32wl' and status in ('pending','confirmed')" → 5
+psql total de ingressos do evento → 5
+6 s depois: confirmed|5  | página: <p class="seats">Vagas disponíveis: 0</p> <p class="sold-out">Ingressos esgotados</p> 
+EXIT=0  fim 2026-12-05T19:39:58Z

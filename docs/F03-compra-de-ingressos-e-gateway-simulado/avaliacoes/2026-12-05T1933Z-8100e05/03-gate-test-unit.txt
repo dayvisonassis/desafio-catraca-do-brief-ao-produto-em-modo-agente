@@ -1,0 +1,290 @@
+﻿## npm run gates -- test-unit — inicio 2026-12-05T19:36:11Z
+
+> catraca@1.0.0 gates
+> node scripts/runGate.mjs test-unit
+
+node.exe :  Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-2844_default Creating 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network desafi...fault Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-2844_default Creating 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-2844_default Created 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-2844_default Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-2844-db-test-1 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-2844-db-test-1 Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-2844-db-test-1 Starting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-2844-db-test-1 Started 
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 792B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 103B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 4.59kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.1s done
+#6 DONE 0.1s
+
+#7 [3/5] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [4/5] RUN npm ci --no-audit --no-fund
+#8 CACHED
+
+#9 [2/5] WORKDIR /app
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:2454688e25ef7941a8b96602f05fa82909c1ee006170d722708b86a0faa949ef 0.0s done
+#11 exporting config sha256:7c939d190ef97fdee90ea3f856a37f2a99c5bed8894e77403deaf0b4d06271f4 0.0s done
+#11 exporting attestation manifest sha256:ab9ec84cac45df70d6a6f9caddc397f5169aba0831bdde57bc99b59f4c7c2b22 0.1s done
+#11 exporting manifest list sha256:3dc0011a17c381ec9efcedd8e6d7fa15fd92283c597ef0873cb4a78e627dd2fd
+#11 exporting manifest list sha256:3dc0011a17c381ec9efcedd8e6d7fa15fd92283c597ef0873cb4a78e627dd2fd 0.0s done
+#11 naming to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local done
+#11 unpacking to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local 0.0s done
+#11 DONE 0.3s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Built 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-2844-db-test-1 Waiting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-2844-db-test-1 Healthy 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-2844-gates-run-29a59f52c3e4 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-2844-gates-run-29a59f52c3e4 Created 
+
+=== [test-unit] Testes unitários (node:test) ===
+▶ hashPartnerKey
+  ✔ devolve o SHA-256 em hexadecimal da chave da seed (2.648778ms)
+✔ hashPartnerKey (4.525429ms)
+▶ isValidEmail
+  ✔ aceita um e-mail bem formado (2.62811ms)
+  ✔ recusa um e-mail sem domínio depois do @ (0.64251ms)
+  ✔ recusa um e-mail com espaço (0.194627ms)
+  ✔ recusa um e-mail cujo domínio não tem ponto (0.390584ms)
+  ✔ aceita um e-mail com exatamente 254 caracteres (0.402714ms)
+  ✔ recusa um e-mail com 255 caracteres (0.160117ms)
+  ✔ recusa um e-mail com caractere de controle (NUL, tabulação, U+001F, U+007F) (0.229537ms)
+✔ isValidEmail (7.917106ms)
+▶ parseSignup
+  ✔ devolve o nome sem espaços nas pontas, o e-mail sem espaços e em minúsculas e a senha como veio (7.08302ms)
+  ✔ ignora campos além de nome, e-mail e senha (1.482607ms)
+  ✔ recusa nome só com espaços com "Informe seu nome" (2.706498ms)
+  ✔ aceita nome com 100 caracteres depois do trim (0.552361ms)
+  ✔ recusa nome com 101 caracteres com "O nome pode ter até 100 caracteres" (0.458443ms)
+  ✔ recusa e-mail inválido com "Informe um e-mail válido" (0.331365ms)
+  ✔ recusa senha de 5 caracteres com "A senha precisa ter pelo menos 6 caracteres" (0.374184ms)
+  ✔ aceita senha de exatamente 6 caracteres (0.406453ms)
+  ✔ recusa nome vazio, e-mail inválido e senha curta com as três mensagens e devolve os valores digitados sem a senha (0.314105ms)
+  ✔ recusa campos ausentes ou que não são texto com a mensagem de cada campo e valores vazios (0.502352ms)
+  ✔ recusa nome com caractere de controle (NUL, tabulação, U+001F, U+007F) com "Informe seu nome" (0.580271ms)
+  ✔ aceita nome com tabulação só nas pontas, que o trim remove (0.171928ms)
+✔ parseSignup (16.559721ms)
+▶ parseLogin
+  ✔ devolve o e-mail sem espaços e em minúsculas e a senha como veio (0.241797ms)
+  ✔ devolve null quando falta o e-mail (0.109978ms)
+  ✔ devolve null quando o e-mail só tem espaços (0.109388ms)
+  ✔ devolve null quando a senha está vazia (0.100229ms)
+  ✔ devolve null quando os campos não são texto (0.127678ms)
+  ✔ devolve null quando o e-mail tem caractere de controle (NUL, tabulação, U+001F, U+007F) (0.152627ms)
+✔ parseLogin (1.130952ms)
+▶ hasControlChars
+  ✔ devolve true para NUL, tabulação, U+001F e U+007F (0.152528ms)
+  ✔ devolve false para texto comum e para os vizinhos da faixa (espaço U+0020, ~ U+007E, U+0080) (0.100829ms)
+✔ hasControlChars (0.369774ms)
+▶ isValidCardNumber
+  ✔ aceita exatamente 16 dígitos, inclusive com espaços nas pontas (34.541499ms)
+  ✔ recusa 15 e 17 dígitos, número curto, letras, espaços ou hífens no meio e vazio (0.529252ms)
+  ✔ recusa dígitos fora de 0-9 (árabe-índicos e de largura total) (0.390564ms)
+  ✔ recusa valor que não é texto (0.618451ms)
+✔ isValidCardNumber (71.946437ms)
+▶ cardLast4
+  ✔ devolve os 4 últimos dígitos, depois de tirar os espaços das pontas (0.315315ms)
+✔ cardLast4 (0.526081ms)
+▶ CARD_MESSAGE
+  ✔ é a mensagem da spec para cartão sem 16 dígitos (0.518252ms)
+✔ CARD_MESSAGE (37.860548ms)
+▶ readGatewayDelayFactor
+  ✔ usa 1 quando a variável não existe (1.573377ms)
+  ✔ usa 1 quando a variável está vazia ou só com espaços (0.599111ms)
+  ✔ aceita valores em (0, 1], como 0.05, 0.5 com espaços e 1 (0.359414ms)
+  ✔ recusa 0, negativo e acima de 1 com erro que nomeia a variável (0.787678ms)
+  ✔ recusa valor não numérico com erro que nomeia a variável (0.509432ms)
+  ✔ recusa hexadecimal, expoente e sinal, que não são decimal simples (0.374844ms)
+  ✔ aceita a forma decimal com ponto no início ou no fim (".5" e "1.") (0.295106ms)
+✔ readGatewayDelayFactor (33.3079ms)
+▶ loadConfig
+  ✔ lê o banco, a porta 3000 por padrão e o fator 1 sem a variável (1.694404ms)
+  ✔ lê a porta e o fator de atraso do ambiente (0.315365ms)
+  ✔ falha ao subir com fator de atraso inválido, nomeando a variável (0.543161ms)
+  ✔ falha sem DATABASE_URL (0.314555ms)
+  ✔ falha com porta que não é inteiro positivo (0.272576ms)
+✔ loadConfig (9.278025ms)
+▶ parseStartsAt
+  ✔ interpreta o valor do datetime-local (AAAA-MM-DDTHH:MM) no horário de São Paulo (2.197956ms)
+  ✔ aceita segundos (AAAA-MM-DDTHH:MM:SS) (0.346285ms)
+  ✔ aceita DD/MM/AAAA HH:MM (0.271926ms)
+  ✔ ignora espaços nas pontas (0.177728ms)
+  ✔ aceita os limites do relógio e o 29/02 de ano bissexto (0.384404ms)
+  ✔ devolve null para formato desconhecido (0.483283ms)
+  ✔ devolve null para data que não existe no calendário (12.161587ms)
+  ✔ devolve null para hora, minuto ou segundo fora da faixa (0.62145ms)
+  ✔ devolve null para ano de 0 a 99 (que o Date levaria para 1900+) (4.805795ms)
+✔ parseStartsAt (29.694743ms)
+▶ formatDateTime
+  ✔ formata como DD/MM/AAAA HH:MM no horário de São Paulo (0.565042ms)
+  ✔ completa dia, mês, hora e minuto com zero à esquerda, inclusive na virada do ano (0.126938ms)
+✔ formatDateTime (1.115432ms)
+▶ toDateTimeLocalValue
+  ✔ devolve o valor do campo datetime-local no horário de São Paulo (0.155297ms)
+  ✔ completa com zero à esquerda, inclusive na virada do ano (0.096618ms)
+✔ toDateTimeLocalValue (0.371944ms)
+▶ parseEventForm
+  ✔ aceita um evento válido e devolve os campos convertidos (3.457306ms)
+  ✔ tira os espaços das pontas de nome, local e lotação (0.484262ms)
+  ✔ recusa data de início no passado e devolve os valores como foram digitados (0.319885ms)
+  ✔ recusa data de início igual ao instante atual e aceita um minuto depois (0.314035ms)
+  ✔ recusa data vazia ou em formato desconhecido com "Informe a data e hora de início" (0.578371ms)
+  ✔ recusa lotação vazia, zero, negativa ou não inteira (0.647249ms)
+  ✔ aceita lotação de 1 a 100.000 e recusa 100.001 com a mensagem de máximo (0.276696ms)
+  ✔ recusa preço vazio, zero, negativo ou mal formado (0.833937ms)
+  ✔ aceita o preço como "150", "150,00" e "150.00", gravando 15000 centavos nos três (1.190712ms)
+  ✔ aceita preço de R$ 0,01 a R$ 100.000,00 e recusa R$ 100.000,01 com a mensagem de máximo (0.64155ms)
+  ✔ recusa nome vazio, só com espaços ou com caractere de controle (0.279496ms)
+  ✔ aceita nome de 120 caracteres (contados como o Postgres conta) e recusa 121 (0.287136ms)
+  ✔ recusa local vazio ou com caractere de controle, aceita 200 caracteres e recusa 201 (0.251526ms)
+  ✔ com todos os campos ausentes ou de outro tipo, devolve as cinco mensagens e valores vazios (0.187747ms)
+✔ parseEventForm (13.016236ms)
+▶ decidePayment
+  ✔ segue o final do cartão: 0001 e 0003 aprovam, 0002, 0004 e qualquer outro recusam (45.324801ms)
+  ✔ sorteia o atraso rápido (finais 0001, 0002 e outro) entre 2000 e 4000 ms (12.968098ms)
+  ✔ sorteia o atraso lento (finais 0003 e 0004) entre 30000 e 40000 ms (0.396474ms)
+  ✔ multiplica o atraso pelo fator: com 0.05, rápido de 100 a 200 ms e lento de 1500 a 2000 ms (0.336015ms)
+  ✔ sem sorteio nem fator, usa Math.random e o fator 1 (1.365449ms)
+  ✔ ignora espaços nas pontas do cartão ao ler o final (0.304015ms)
+✔ decidePayment (64.570583ms)
+▶ sweepIntervalMs
+  ✔ é 100 ms no fator 1 (e sem fator) e escala com o fator (0.330024ms)
+  ✔ nunca fica abaixo de 20 ms (10.470446ms)
+✔ sweepIntervalMs (11.229665ms)
+▶ html
+  ✔ escapa interpolações de texto (2.54246ms)
+  ✔ insere o conteúdo de raw() sem escapar (0.387404ms)
+  ✔ insere o resultado de outro html sem escapar de novo (0.300565ms)
+  ✔ junta uma lista de fragmentos html sem separador (0.476862ms)
+  ✔ escapa cada texto de uma lista (0.300405ms)
+  ✔ não escreve nada para null, undefined e false (0.333305ms)
+  ✔ escreve o número 0 e o booleano true como texto (0.310726ms)
+✔ html (7.63715ms)
+▶ escapeHtml
+  ✔ escapa os cinco caracteres especiais do HTML (0.295426ms)
+  ✔ mantém sem mudança um texto sem caracteres especiais (0.261786ms)
+✔ escapeHtml (1.000364ms)
+▶ newId
+  ✔ usa o prefixo e transforma os bytes 0..15 em abcdefghijklmnop (1.28089ms)
+  ✔ pede 16 bytes à fonte (1.115373ms)
+  ✔ usa os 5 bits baixos de cada byte (0.401544ms)
+  ✔ não repete em 10 000 chamadas com a fonte padrão (224.199124ms)
+✔ newId (229.304574ms)
+▶ isId
+  ✔ aceita o prefixo seguido de 16 caracteres do alfabeto de newId (0.686159ms)
+  ✔ recusa outro prefixo e o prefixo sem o sublinhado (0.739998ms)
+  ✔ recusa parte aleatória com 15 ou 17 caracteres, ou vazia (0.617531ms)
+  ✔ recusa caracteres fora de a-z e 2-7 (maiúscula, 0, 1, 8, 9, sublinhado, NUL) (1.350629ms)
+  ✔ recusa valor que não é string (0.816707ms)
+✔ isId (6.072435ms)
+▶ parsePriceToCents
+  ✔ converte "150" em 15000 centavos (6.053266ms)
+  ✔ converte "150,00" (vírgula decimal) em 15000 centavos (0.471463ms)
+  ✔ converte "150.00" (ponto decimal) em 15000 centavos (0.164087ms)
+  ✔ aceita o prefixo "R$", com ou sem espaço (0.154567ms)
+  ✔ completa uma casa decimal com zero ("150,5" → 15050) e lê o menor valor ("0,01" → 1) (0.156708ms)
+  ✔ ignora espaços nas pontas (0.343935ms)
+  ✔ devolve null para letras, sinal, mais de duas casas, milhar e formato incompleto (2.187516ms)
+  ✔ devolve 0 para "0" e "0,00": o limite mínimo é da validação, não da conversão (0.66039ms)
+✔ parsePriceToCents (25.60906ms)
+▶ formatBRL
+  ✔ formata centavos como "R$ 100,00", "R$ 350,00", "R$ 0,00" e "R$ 0,05" (1.069954ms)
+  ✔ separa o milhar com ponto (0.507353ms)
+  ✔ usa espaço comum (U+0020) depois de "R$", nunca o espaço não separável (3.033773ms)
+✔ formatBRL (5.17306ms)
+▶ formatPriceInput
+  ✔ devolve o valor do campo de preço sem "R$" e sem milhar (0.225406ms)
+✔ formatPriceInput (0.328005ms)
+▶ verifyPassword
+  ✔ confere a senha do hash guardado (172.250807ms)
+  ✔ recusa uma senha diferente (183.462731ms)
+  ✔ recusa hash guardado que não tem seis partes (0.410363ms)
+  ✔ recusa hash guardado com outro algoritmo no prefixo (0.175157ms)
+  ✔ recusa hash guardado com N, r ou p que não é inteiro (0.211147ms)
+  ✔ recusa hash guardado com o sal vazio (0.189047ms)
+  ✔ recusa hash guardado com o hash vazio (0.183217ms)
+  ✔ recusa hash guardado cuja parte do hash decodifica para 0 bytes (0.222836ms)
+  ✔ recusa hash guardado cujo sal decodifica para 0 bytes (0.259126ms)
+  ✔ recusa hash guardado com N, r ou p igual a zero (0.347424ms)
+  ✔ recusa hash guardado com N vazio (0.168327ms)
+  ✔ recusa sem lançar hash guardado com N que não é potência de 2 (0.260256ms)
+  ✔ recusa sem lançar hash guardado com N grande demais para o limite de memória do scrypt (0.231096ms)
+✔ verifyPassword (361.592585ms)
+▶ hashPassword
+  ✔ gera scrypt$16384$8$1$<sal>$<hash> com o sal tirado da fonte (165.136236ms)
+  ✔ pede 16 bytes de sal à fonte (62.025921ms)
+  ✔ gera um hash que verifyPassword confere (129.84946ms)
+  ✔ usa um sal novo da fonte a cada chamada (145.446106ms)
+✔ hashPassword (503.403998ms)
+▶ safeNext
+  ✔ devolve sem mudança um caminho relativo (3.104471ms)
+  ✔ mantém a query string de um caminho relativo (0.479313ms)
+  ✔ troca por / um caminho que começa com // (0.186587ms)
+  ✔ troca por / uma URL absoluta (0.182047ms)
+  ✔ troca por / uma string vazia (0.199797ms)
+  ✔ troca por / um caminho com barra invertida (0.232446ms)
+  ✔ troca por / um valor que não é texto (0.333135ms)
+  ✔ troca por / um caminho com tabulação, quebra de linha ou retorno de carro (0.505672ms)
+  ✔ troca por / um caminho com caractere de controle nos limites da faixa (U+0000, U+001F, U+007F) (0.759128ms)
+✔ safeNext (9.562071ms)
+▶ availableSeats
+  ✔ é a lotação menos as vagas ocupadas, em evento publicado ou rascunho (1.28559ms)
+  ✔ é zero quando as ocupadas igualam a lotação (0.253646ms)
+  ✔ nunca é negativo: ocupadas acima da lotação dão zero (0.187897ms)
+  ✔ é zero em evento cancelado, com ou sem vagas ocupadas (0.350204ms)
+✔ availableSeats (4.398031ms)
+▶ newTicketCode
+  ✔ usa 8 caracteres do alfabeto sem 0, O, 1 e I (2.948334ms)
+  ✔ pede 8 bytes à fonte (0.452822ms)
+  ✔ usa os 5 bits baixos de cada byte (0.283186ms)
+✔ newTicketCode (5.885428ms)
+▶ TICKET_CODE_PATTERN
+  ✔ aceita 8 caracteres do alfabeto e recusa 0, O, 1, I, minúscula, 7 e 9 caracteres (0.369495ms)
+✔ TICKET_CODE_PATTERN (0.563681ms)
+ℹ tests 145
+ℹ suites 29
+ℹ pass 145
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1395.012805
+
+Resumo dos gates:
+  ✓ test-unit
+EXIT=0  duracao=9.2s

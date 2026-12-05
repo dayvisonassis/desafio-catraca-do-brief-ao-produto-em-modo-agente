@@ -1,0 +1,61 @@
+## gateway na stack do up (modo padrão) — inicio 2026-12-05T19:37:26Z
+eventos: ET=evt_tssdydbps6eqvkma EI=evt_mp62xf6tdzsegpac EPO=evt_flqsjboyixmm3v4b ESEAT=evt_f5eibxwbbncy7hvz ER=evt_rncysacw6lrl4q5h,evt_oiqs3h3hggotkd5v,evt_6rqkrxhefm4orih2
+transicoes-0001: compra 4000000000000001 → 303 /meus-ingressos?aviso=compra em 52.5 ms; código 7JDNGMG6, primeira leitura "pendente"
+transicoes-0002: compra 4000000000000002 → 303 /meus-ingressos?aviso=compra em 11.1 ms; código WYF7HCRY, primeira leitura "pendente"
+transicoes-0009: compra 4000000000000009 → 303 /meus-ingressos?aviso=compra em 10.1 ms; código DJUJ43PB, primeira leitura "pendente"
+transicoes-0003: compra 4000000000000003 → 303 /meus-ingressos?aviso=compra em 11.2 ms; código 66ZFSY38, primeira leitura "pendente"
+transicoes-0004: compra 4000000000000004 → 303 /meus-ingressos?aviso=compra em 9.6 ms; código L5ZS755N, primeira leitura "pendente"
+independente-0003: compra 4000000000000003 → 303 /meus-ingressos?aviso=compra em 14.6 ms; código 8JA34BF3, primeira leitura "pendente"
+independente-0001: compra 4000000000000001 → 303 /meus-ingressos?aviso=compra em 6.6 ms; código 88FCNDVX, primeira leitura "pendente"
+so-pendente-0003: compra 4000000000000003 → 303 /meus-ingressos?aviso=compra em 8.7 ms; código 38EDNA92, primeira leitura "pendente"
+vagas-0002: compra 4000000000000002 → 303 /meus-ingressos?aviso=compra em 9.6 ms; código 462FLTFG, primeira leitura "pendente"
+vagas: antes "Vagas disponíveis: 2"; 0.010 s depois da compra "Vagas disponíveis: 1"
+so-pendente: 2.62 s depois da compra, update tickets set status='cancelled' where code='38EDNA92' → cancelled; pagamento processado? / prazo: f|31.054
+vagas: 5.022 s depois da compra, página "Vagas disponíveis: 2"; Meus ingressos 462FLTFG "recusado"
+rep1-0001: compra 4000000000000001 → 303 /meus-ingressos?aviso=compra em 11.7 ms; código 2X9YVXYA, primeira leitura "pendente"
+rep1-0002: compra 4000000000000002 → 303 /meus-ingressos?aviso=compra em 14.2 ms; código 4K3S7NZ9, primeira leitura "pendente"
+rep1-0009: compra 4000000000000009 → 303 /meus-ingressos?aviso=compra em 15.0 ms; código MSA356S2, primeira leitura "pendente"
+rep2-0001: compra 4000000000000001 → 303 /meus-ingressos?aviso=compra em 8.8 ms; código FJZRNUJ3, primeira leitura "pendente"
+rep2-0002: compra 4000000000000002 → 303 /meus-ingressos?aviso=compra em 6.7 ms; código GF3CGBYE, primeira leitura "pendente"
+rep2-0009: compra 4000000000000009 → 303 /meus-ingressos?aviso=compra em 6.7 ms; código GWDL9AHW, primeira leitura "pendente"
+rep3-0001: compra 4000000000000001 → 303 /meus-ingressos?aviso=compra em 12.4 ms; código 3R4P83XW, primeira leitura "pendente"
+rep3-0002: compra 4000000000000002 → 303 /meus-ingressos?aviso=compra em 11.4 ms; código FN9Y7NQK, primeira leitura "pendente"
+rep3-0009: compra 4000000000000009 → 303 /meus-ingressos?aviso=compra em 11.3 ms; código CNGNXFFR, primeira leitura "pendente"
+leituras de "Meus ingressos": 405 (intervalo ~100 ms), duração 45.7 s
+
+== Linha do tempo por ingresso (t = segundos desde a resposta da compra) ==
+{"label":"transicoes-0001","code":"7JDNGMG6","card":"0001","leitura_1_5s":"1.58s:pendente","leitura_29s":"29.02s:confirmado","ultima_pendente":"3.541","primeira_resolvida":"3.649s:confirmado","banco_status_final4_prazo_atualizado_processado":"confirmed|0001|3.513|3.569|3.569"}
+{"label":"transicoes-0002","code":"WYF7HCRY","card":"0002","leitura_1_5s":"1.56s:pendente","leitura_29s":"29.10s:recusado","ultima_pendente":"1.770","primeira_resolvida":"2.734s:recusado","banco_status_final4_prazo_atualizado_processado":"declined|0002|2.408|2.519|2.519"}
+{"label":"transicoes-0009","code":"DJUJ43PB","card":"0009","leitura_1_5s":"1.54s:pendente","leitura_29s":"29.09s:recusado","ultima_pendente":"1.753","primeira_resolvida":"2.717s:recusado","banco_status_final4_prazo_atualizado_processado":"declined|0009|2.306|2.387|2.387"}
+{"label":"transicoes-0003","code":"66ZFSY38","card":"0003","leitura_1_5s":"1.52s:pendente","leitura_29s":"29.07s:pendente","ultima_pendente":"37.597","primeira_resolvida":"37.704s:confirmado","banco_status_final4_prazo_atualizado_processado":"confirmed|0003|37.556|37.619|37.619"}
+{"label":"transicoes-0004","code":"L5ZS755N","card":"0004","leitura_1_5s":"1.50s:pendente","leitura_29s":"29.05s:pendente","ultima_pendente":"33.328","primeira_resolvida":"33.437s:recusado","banco_status_final4_prazo_atualizado_processado":"declined|0004|33.310|33.348|33.348"}
+{"label":"independente-0003","code":"8JA34BF3","card":"0003","leitura_1_5s":"1.59s:pendente","leitura_29s":"29.03s:pendente","ultima_pendente":"38.658","primeira_resolvida":"38.768s:confirmado","banco_status_final4_prazo_atualizado_processado":"confirmed|0003|38.621|38.700|38.700"}
+{"label":"independente-0001","code":"88FCNDVX","card":"0001","leitura_1_5s":"1.57s:pendente","leitura_29s":"29.01s:confirmado","ultima_pendente":"1.681","primeira_resolvida":"2.644s:confirmado","banco_status_final4_prazo_atualizado_processado":"confirmed|0001|2.070|2.099|2.099"}
+{"label":"so-pendente-0003","code":"38EDNA92","card":"0003","leitura_1_5s":"1.56s:pendente","leitura_29s":"29.00s:cancelado","ultima_pendente":"1.667","primeira_resolvida":"2.631s:cancelado","banco_status_final4_prazo_atualizado_processado":"cancelled|0003|31.054|0.000|31.066"}
+{"label":"vagas-0002","code":"462FLTFG","card":"0002","leitura_1_5s":"1.54s:pendente","leitura_29s":"29.09s:recusado","ultima_pendente":"1.644","primeira_resolvida":"2.607s:recusado","banco_status_final4_prazo_atualizado_processado":"declined|0002|2.234|2.283|2.283"}
+{"label":"rep1-0001","code":"2X9YVXYA","card":"0001","leitura_1_5s":"1.61s:pendente","leitura_29s":"29.09s:confirmado","ultima_pendente":"2.403","primeira_resolvida":"2.523s:confirmado","banco_status_final4_prazo_atualizado_processado":"confirmed|0001|2.347|2.435|2.435"}
+{"label":"rep1-0002","code":"4K3S7NZ9","card":"0002","leitura_1_5s":"1.59s:pendente","leitura_29s":"29.07s:recusado","ultima_pendente":"3.054","primeira_resolvida":"3.177s:recusado","banco_status_final4_prazo_atualizado_processado":"declined|0002|3.110|3.129|3.129"}
+{"label":"rep1-0009","code":"MSA356S2","card":"0009","leitura_1_5s":"1.57s:pendente","leitura_29s":"29.05s:recusado","ultima_pendente":"3.156","primeira_resolvida":"3.270s:recusado","banco_status_final4_prazo_atualizado_processado":"declined|0009|3.153|3.219|3.219"}
+{"label":"rep2-0001","code":"FJZRNUJ3","card":"0001","leitura_1_5s":"1.62s:pendente","leitura_29s":"29.08s:confirmado","ultima_pendente":"2.813","primeira_resolvida":"2.919s:confirmado","banco_status_final4_prazo_atualizado_processado":"confirmed|0001|2.849|2.901|2.901"}
+{"label":"rep2-0002","code":"GF3CGBYE","card":"0002","leitura_1_5s":"1.61s:pendente","leitura_29s":"29.06s:recusado","ultima_pendente":"2.151","primeira_resolvida":"2.260s:recusado","banco_status_final4_prazo_atualizado_processado":"declined|0002|2.091|2.169|2.169"}
+{"label":"rep2-0009","code":"GWDL9AHW","card":"0009","leitura_1_5s":"1.60s:pendente","leitura_29s":"29.05s:recusado","ultima_pendente":"2.353","primeira_resolvida":"2.464s:recusado","banco_status_final4_prazo_atualizado_processado":"declined|0009|2.342|2.365|2.365"}
+{"label":"rep3-0001","code":"3R4P83XW","card":"0001","leitura_1_5s":"1.52s:pendente","leitura_29s":"-","ultima_pendente":"2.616","primeira_resolvida":"2.725s:confirmado","banco_status_final4_prazo_atualizado_processado":"confirmed|0001|2.628|2.633|2.633"}
+{"label":"rep3-0002","code":"FN9Y7NQK","card":"0002","leitura_1_5s":"1.62s:pendente","leitura_29s":"-","ultima_pendente":"3.265","primeira_resolvida":"3.389s:recusado","banco_status_final4_prazo_atualizado_processado":"declined|0002|3.282|3.332|3.332"}
+{"label":"rep3-0009","code":"CNGNXFFR","card":"0009","leitura_1_5s":"1.60s:pendente","leitura_29s":"-","ultima_pendente":"2.900","primeira_resolvida":"3.011s:recusado","banco_status_final4_prazo_atualizado_processado":"declined|0009|2.926|3.000|3.000"}
+
+== Transições: "Meus ingressos" e psql, na ordem 0001, 0002, 0009, 0003, 0004 ==
+Meus ingressos: 7JDNGMG6=confirmado, WYF7HCRY=recusado, DJUJ43PB=recusado, 66ZFSY38=confirmado, L5ZS755N=recusado
+psql "select p.card_last4, t.status from tickets t join payments p on p.ticket_id = t.id where t.event_id = 'evt_tssdydbps6eqvkma' order by t.created_at":
+0001|confirmed
+0002|declined
+0009|declined
+0003|confirmed
+0004|declined
+
+== Independência ==
+0001 (88FCNDVX) resolvido em 2.644 s como "confirmado"; 0003 (8JA34BF3) no mesmo instante: "pendente"; 0003 resolvido em 38.768 s
+
+== Só pendente ==
+psql "select t.status, p.processed_at is not null from tickets t join payments p on p.ticket_id = t.id where t.code = '38EDNA92'" (53.7 s depois da compra) → cancelled|t
+Meus ingressos: 38EDNA92 = cancelado
+EXIT=0  fim 2026-12-05T19:38:20Z

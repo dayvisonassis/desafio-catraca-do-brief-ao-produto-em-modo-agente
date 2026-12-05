@@ -1,0 +1,46 @@
+## critérios por HTTP e banco — inicio 2026-12-05T19:38:33Z
+## sessões
+A: 303 http://localhost:3000/organizador
+P: 303 http://localhost:3000/
+
+## purchase-pending (curl)
+evento evt_wwuw2s6xet23wbvp; publicar: 303 http://localhost:3000/organizador/eventos/evt_wwuw2s6xet23wbvp?aviso=publicado
+303 http://localhost:3000/meus-ingressos?aviso=compra time_total=0.011822
+psql "select status, channel, price_cents from tickets where code = 'R78BSEEW'" → pending|web|10000
+
+## purchase-card-invalid
+evento evt_yhjnzxcynogetqxo; publicar: 303 http://localhost:3000/organizador/eventos/evt_yhjnzxcynogetqxo?aviso=publicado
+antes: 0
+cartao=123 ? 422 | <span class="field-error">O número do cartão precisa ter 16 dígitos</span>
+cartao=400000000000000 ? 422 | <span class="field-error">O número do cartão precisa ter 16 dígitos</span>
+cartao=40000000000000011 ? 422 | <span class="field-error">O número do cartão precisa ter 16 dígitos</span>
+cartao=4000abcd00000001 ? 422 | <span class="field-error">O número do cartão precisa ter 16 dígitos</span>
+depois: 0
+
+## purchase-not-available
+rascunho evt_6hz2n2xj56zs7zh6
+GET /eventos/evt_6hz2n2xj56zs7zh6 ? 404 | Evento não encontrado | forms de compra: 0
+POST /eventos/evt_6hz2n2xj56zs7zh6/comprar ? 404 | <p class="error">Evento não disponível para compra</p>
+ingressos do rascunho: 0
+publicar: 303 http://localhost:3000/organizador/eventos/evt_6hz2n2xj56zs7zh6?aviso=publicado
+GET /eventos/evt_6hz2n2xj56zs7zh6 ? 200 | forms de compra: 1 | Número do cartão
+POST /eventos/evt_6hz2n2xj56zs7zh6/comprar ? 303 http://localhost:3000/meus-ingressos?aviso=compra
+ingressos depois de publicado: 1
+outro evento evt_cgzbnyebvkmnbk7m; publicar: 303 http://localhost:3000/organizador/eventos/evt_cgzbnyebvkmnbk7m?aviso=publicado
+psql "update events set status = 'cancelled' where id = 'evt_cgzbnyebvkmnbk7m'" → cancelled
+UPDATE 1
+POST /eventos/evt_cgzbnyebvkmnbk7m/comprar (cancelado) ? 404 | <p class="error">Evento não disponível para compra</p>
+ingressos do cancelado: 0
+POST /eventos/evt_aaaaaaaaaaaaaaaa/comprar ? 404 | <p class="error">Evento não disponível para compra</p>
+
+## purchase-visitor-login (curl, sem cookie)
+evento evt_jssiyilutbjtue2p; publicar: 303 http://localhost:3000/organizador/eventos/evt_jssiyilutbjtue2p?aviso=publicado
+GET /eventos/evt_jssiyilutbjtue2p sem cookie ? 200 | <button type="submit">Entrar para comprar</button> | <form method="get" action="/entrar" class="inline"> | <input type="hidden" name="next" value="/eventos/evt_jssiyilutbjtue2p">
+303 http://localhost:3000/entrar?next=%2Feventos%2Fevt_jssiyilutbjtue2p
+ingressos: 0
+
+## purchase-organizer (curl como A)
+GET /eventos/evt_jssiyilutbjtue2p como A ? 200 | <p class="purchase-note">Compras são feitas com uma conta de participante.</p> | forms de compra: 0
+POST /eventos/evt_jssiyilutbjtue2p/comprar como A ? 403 | <p class="error">Acesso restrito a participantes</p>
+ingressos: 0
+EXIT=0  fim 2026-12-05T19:38:46Z

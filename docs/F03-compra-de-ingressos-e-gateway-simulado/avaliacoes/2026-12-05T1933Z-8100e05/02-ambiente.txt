@@ -1,0 +1,51 @@
+## ambiente — 2026-12-05T19:40:31Z
+$ docker --version; docker compose version; node --version; git --version; playwright-cli --version
+Docker version 29.9.3, build 5457199
+Docker Compose version v5.7.0
+v26.13.0
+git version 2.56.1.windows.2
+0.1.13
+$ docker compose ps
+NAME                                                       SERVICE   STATUS                   PORTS
+desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1   app       Up 6 minutes (healthy)   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1    db        Up 6 minutes (healthy)   5432/tcp
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select * from schema_migrations order by 1"
+001_accounts.sql|2026-12-05 00:47:09.971867+00
+002_events.sql|2026-12-05 17:33:21.819894+00
+003_tickets.sql|2026-12-05 19:00:38.953358+00
+$ ... -c "\d payments"
+                         Table "public.payments"
+    Column    |           Type           | Collation | Nullable | Default 
+--------------+--------------------------+-----------+----------+---------
+ id           | text                     |           | not null | 
+ ticket_id    | text                     |           | not null | 
+ card_last4   | character(4)             |           | not null | 
+ outcome      | character varying(10)    |           | not null | 
+ due_at       | timestamp with time zone |           | not null | 
+ processed_at | timestamp with time zone |           |          | 
+ created_at   | timestamp with time zone |           | not null | now()
+Indexes:
+    "payments_pkey" PRIMARY KEY, btree (id)
+    "ix_payments_due" btree (due_at) WHERE processed_at IS NULL
+    "ux_payments_ticket_id" UNIQUE, btree (ticket_id)
+Check constraints:
+    "ck_payments_card_last4" CHECK (card_last4 ~ '^[0-9]{4}$'::text)
+    "ck_payments_outcome" CHECK (outcome::text = ANY (ARRAY['approved'::character varying, 'declined'::character varying]::text[]))
+Foreign-key constraints:
+    "fk_payments_ticket" FOREIGN KEY (ticket_id) REFERENCES tickets(id)
+
+$ curl -s -w " %{http_code}" $WEB/healthz
+{"status":"ok"} 200
+$ logins da seed (POST /entrar)
+organizador.a@catraca.local ? 303 http://localhost:3000/organizador
+organizador.b@catraca.local ? 303 http://localhost:3000/organizador
+participante@catraca.local ? 303 http://localhost:3000/
+$ sha256 de src/ no container app × no commit avaliado
+44
+idênticos (44 arquivos)
+34:e4ee7b14214c9ab75b1e572c81e2fe6b03c1651ffeaba2b17b4b0abe38dc579c  src/tickets/gateway.ts
+22:export const FAST_DELAY: Readonly<DelayRange> = { minMs: 2000, spanMs: 2000 };
+27:export const SWEEP_INTERVAL_MS = 100;
+28:export const MIN_SWEEP_INTERVAL_MS = 20;
+$ git status --porcelain
+?? docs/F03-compra-de-ingressos-e-gateway-simulado/avaliacoes/2026-12-05T1933Z-8100e05/

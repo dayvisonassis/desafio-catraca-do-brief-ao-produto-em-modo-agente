@@ -1,0 +1,78 @@
+## gateway-delay-env — 2026-12-05T19:40:18Z
+(docker compose com -f <raiz>/docker-compose.yml: o projeto é o mesmo da stack do up)
+$ docker compose config | grep -c CATRACA_GATEWAY_DELAY_FACTOR
+0
+EXIT=1 (grep: 0 linhas, saída 1 = nenhuma ocorrência)
+$ docker compose config (bloco environment do app)
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      PORT: "3000"
+    networks:
+      default: null
+    build:
+      context: C:\angular\MBA\desafio-catraca-do-brief-ao-produto-em-modo-agente\desafio-catraca-do-brief-ao-produto-em-modo-agente
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+        required: true
+    healthcheck:
+$ docker compose exec -T app printenv CATRACA_GATEWAY_DELAY_FACTOR
+EXIT=1 (saída vazia)
+$ docker compose exec -T app printenv | cut -d= -f1 (nomes das variáveis do app)
+DATABASE_URL HOME HOSTNAME NODE_VERSION PATH PORT YARN_VERSION 
+$ git grep -n CATRACA_GATEWAY_DELAY_FACTOR -- . ":!docs"
+GATES.md:36:| 4 | `test-integration` | `CATRACA_GATEWAY_DELAY_FACTOR=0.05 node --test --test-reporter=spec --test-concurrency=1 <test/integration/**/*.test.ts>` | Teste de integração falhando (o de concorrência da R07 incluído), ou suíte vazia |
+GATES.md:38:**Variável de atraso do gateway (F03).** `CATRACA_GATEWAY_DELAY_FACTOR` multiplica os atrasos do
+GATES.md:96:  (definida pelo compose dos gates) e `CATRACA_GATEWAY_DELAY_FACTOR=0.05` (definida pelo comando do
+GATES.md:127:  `CATRACA_GATEWAY_DELAY_FACTOR=0.05` (ver "Gates") e esperam o worker por consulta repetida com
+scripts/check.mjs:7:// CATRACA_GATEWAY_DELAY_FACTOR (F03) encurta os atrasos do gateway simulado e a varredura do worker
+scripts/check.mjs:14:const GATEWAY_DELAY_FACTOR_VAR = 'CATRACA_GATEWAY_DELAY_FACTOR';
+src/app.ts:31:  /** Fator de atraso do gateway simulado; padrão: `CATRACA_GATEWAY_DELAY_FACTOR` (ou 1). */
+src/config.ts:9:export const GATEWAY_DELAY_FACTOR_VAR = 'CATRACA_GATEWAY_DELAY_FACTOR';
+test/integration/gateway.test.ts:3:// gates. O gate roda com CATRACA_GATEWAY_DELAY_FACTOR=0.05: rápido 100 a 200 ms, lento 1,5 a 2 s,
+test/integration/purchase.test.ts:3:// Postgres dos gates (worker ligado, CATRACA_GATEWAY_DELAY_FACTOR=0.05).
+test/unit/config.test.ts:5:const VAR = 'CATRACA_GATEWAY_DELAY_FACTOR';
+test/unit/config.test.ts:26:      assert.throws(() => readGatewayDelayFactor({ [VAR]: value }), /CATRACA_GATEWAY_DELAY_FACTOR inválida/, `valor ${value}`);
+test/unit/config.test.ts:32:      assert.throws(() => readGatewayDelayFactor({ [VAR]: value }), /CATRACA_GATEWAY_DELAY_FACTOR inválida/, `valor ${value}`);
+test/unit/config.test.ts:38:      assert.throws(() => readGatewayDelayFactor({ [VAR]: value }), /CATRACA_GATEWAY_DELAY_FACTOR inválida/, `valor ${value}`);
+test/unit/config.test.ts:62:    assert.throws(() => loadConfig({ DATABASE_URL, [VAR]: '2' }), /CATRACA_GATEWAY_DELAY_FACTOR inválida: 2/);
+$ git grep -n -E "DELAY_FACTOR|delayFactor" -- docker-compose.yml docker-compose.gates.yml Dockerfile scripts/up.mjs scripts/lib
+EXIT=1 (1 = nenhuma ocorrência)
+$ ls .env
+ls: cannot access '/c/angular/MBA/desafio-catraca-do-brief-ao-produto-em-modo-agente/desafio-catraca-do-brief-ao-produto-em-modo-agente/.env': No such file or directory
+$ sed -n 14,25p scripts/check.mjs; sed -n 52,60p scripts/check.mjs
+const GATEWAY_DELAY_FACTOR_VAR = 'CATRACA_GATEWAY_DELAY_FACTOR';
+const INTEGRATION_GATEWAY_DELAY_FACTOR = '0.05';
+
+/** Ambiente do processo sem a variável de atraso do gateway, mais `extra`. */
+function gateEnv(extra = {}) {
+  const env = { ...process.env };
+  delete env[GATEWAY_DELAY_FACTOR_VAR];
+  return { ...env, ...extra };
+}
+
+function sh(command, args, env = gateEnv()) {
+  const result = spawnSync(command, args, { stdio: 'inherit', env });
+  { id: 'lint', label: 'Lint (ESLint, zero warnings)', run: (_files) => sh('npx', ['--no-install', 'eslint', '.', '--max-warnings=0']) },
+  { id: 'typecheck', label: 'Typecheck (tsc --noEmit)', run: (_files) => sh('npx', ['--no-install', 'tsc', '--noEmit']) },
+  { id: 'test-unit', label: 'Testes unitários (node:test)', run: (files) => suite('test/unit', [], files) },
+  {
+    id: 'test-integration',
+    label: 'Testes de integração (node:test, Postgres real)',
+    run: (files) =>
+      suite('test/integration', ['--test-concurrency=1'], files, gateEnv({ [GATEWAY_DELAY_FACTOR_VAR]: INTEGRATION_GATEWAY_DELAY_FACTOR })),
+  },
+$ sed -n 38,49p GATES.md
+**Variável de atraso do gateway (F03).** `CATRACA_GATEWAY_DELAY_FACTOR` multiplica os atrasos do
+gateway de pagamento simulado e o intervalo de varredura do worker de pagamentos (mínimo de 20 ms).
+- Sem ela (ou vazia), o fator é 1: os tempos do brief (`0001`/`0002`/outro final em 2 a 4 s;
+  `0003`/`0004` em 30 a 40 s; varredura a cada 100 ms).
+- **Só o comando do gate `test-integration` a define**, com `0.05` (rápido 100 a 200 ms, lento 1,5 a
+  2 s, varredura 20 ms), em `scripts/check.mjs`; os outros gates rodam com ela removida do ambiente,
+  e um valor do host não entra no container dos gates.
+- O `npm run up`, o `docker-compose.yml` e nenhum arquivo versionado da stack a definem: a stack do
+  `up` roda sempre com os tempos do brief.
+- Valor fora de `(0, 1]` ou que não é decimal simples faz o app falhar ao subir, com uma mensagem que
+  nomeia a variável.
+

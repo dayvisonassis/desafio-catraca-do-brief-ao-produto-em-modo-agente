@@ -1,0 +1,114 @@
+## Navegador real — playwright-cli 0.1.13 (Chrome headless), 2026-12-05 ~19:41Z a ~19:45Z
+## Saídas copiadas do terminal do avaliador (comandos `playwright-cli -s=<sessão> ...`).
+## Sessões: part (P, participante@catraca.local), org (A, organizador.a@catraca.local),
+##           vis (sem cookies, perfil em memória novo), nova (conta criada em /cadastro).
+## Eventos criados por A nesta avaliação (HTTP, formulários da F02), todos publicados:
+##   PP=evt_2gtmgrjobtx3w2nh (lot. 2, R$ 100,00)  SO=evt_jfyuhlha77fwe7ra (lot. 1)
+##   VIS=evt_sg63b5belhpxckfq (lot. 2)  CAP=evt_utf3zijr6unn3bq2 (lot. 2, R$ 100,00)
+##   XF=evt_btgcpnczxnv6k7zu (lot. 5, R$ 90,00)  SEAT=evt_a4lodng7l4ayhcnt (lot. 2)
+
+### purchase-pending (sessão part)
+$ playwright-cli -s=part open http://localhost:3000/entrar ; fill email/senha de P ; click submit
+- Page URL: http://localhost:3000/
+$ playwright-cli -s=part goto http://localhost:3000/eventos/evt_2gtmgrjobtx3w2nh
+$ eval main.innerText
+"AV1933 UI PP im6i\nData e hora de início\n25/02/2027 20:00\nLocal\nSala AV\nPreço\nR$ 100,00\n\nVagas disponíveis: 2\n\nIngressos\nNúmero do cartão\nComprar ingresso"
+  → ui-01-purchase-pending-pagina.png
+$ fill input[name=cartao] 4000000000000001 ; click "Comprar ingresso"
+- Page URL: http://localhost:3000/meus-ingressos?aviso=compra
+"Meus ingressos |  | Compra registrada. Aguardando o pagamento. |  | AV1933 UI PP im6i 25/02/2027 20:00 pendente Código: ZEZQZX99 Valor pago: R$ 100,00 | ..."
+  → ui-02-purchase-pending-meus-ingressos.png
+
+### purchase-organizer (sessão org)
+$ playwright-cli -s=org ... login A → Page URL: http://localhost:3000/organizador
+$ goto http://localhost:3000/eventos/evt_2gtmgrjobtx3w2nh ; eval
+{"text":"AV1933 UI PP im6i\nData e hora de início\n25/02/2027 20:00\nLocal\nSala AV\nPreço\nR$ 100,00\n\nVagas disponíveis: 1\n\nIngressos\n\nCompras são feitas com uma conta de participante.","purchaseForms":0,"cartao":0}
+  → ui-03-organizador-pagina-publica.png
+
+### purchase-sold-out (sessão part, duas abas; sessão vis)
+aba 0: goto /eventos/evt_jfyuhlha77fwe7ra
+"AV1933 UI SO im6i | ... | R$ 100,00 | Vagas disponíveis: 1 | Ingressos | Número do cartão | Comprar ingresso"
+fill cartao 4000000000000001 (sem enviar)  → ui-04-sold-out-aba1-antes.png
+$ tab-new http://localhost:3000/eventos/evt_jfyuhlha77fwe7ra  (aba 1, current)
+aba 1: fill cartao 4000000000000001 ; click "Comprar ingresso"
+- Page URL: http://localhost:3000/meus-ingressos?aviso=compra
+"Meus ingressos | Compra registrada. Aguardando o pagamento. | AV1933 UI SO im6i 25/02/2027 20:00 pendente Código: Z8753VWW Valor pago: R$ 100,00"
+aba 1: goto http://localhost:3000/  (vitrine) ; item do evento:
+"AV1933 UI SO im6i / 25/02/2027 20:00 / Sala AV / R$ 100,00 / Ingressos esgotados"
+  → ui-05-sold-out-vitrine-item.png
+aba 1: goto /eventos/evt_jfyuhlha77fwe7ra (recarregada)
+{"text":"AV1933 UI SO im6i | Data e hora de início | 25/02/2027 20:00 | Local | Sala AV | Preço | R$ 100,00 | Vagas disponíveis: 0 | Ingressos | Ingressos esgotados","purchaseForms":0}
+  → ui-06-sold-out-pagina-recarregada.png
+$ tab-select 0  → "- 0: (current) [AV1933 UI SO im6i — Catraca](http://localhost:3000/eventos/evt_jfyuhlha77fwe7ra)"
+aba 0: eval → "formulário presente, valor 4000000000000001"
+aba 0: run-code (click "Comprar ingresso" e captura da resposta):
+{"status":409,"url":"http://localhost:3000/eventos/evt_jfyuhlha77fwe7ra/comprar","text":"AV1933 UI SO im6i | Data e hora de início | 25/02/2027 20:00 | Local | Sala AV | Preço | R$ 100,00 | Vagas disponíveis: 0 | Ingressos | Ingressos esgotados","purchaseForms":0}
+  → ui-07-sold-out-resposta-409.png
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select count(*) from tickets where event_id = 'evt_jfyuhlha77fwe7ra'"
+1
+sessão vis (sem cookies): open /eventos/evt_jfyuhlha77fwe7ra ; eval
+{"text":"AV1933 UI SO im6i | Data e hora de início | 25/02/2027 20:00 | Local | Sala AV | Preço | R$ 100,00 | Vagas disponíveis: 0 | Ingressos | Ingressos esgotados","forms":0}
+  → ui-08-sold-out-visitante.png
+
+### purchase-visitor-login (sessão vis)
+goto /eventos/evt_sg63b5belhpxckfq
+"AV1933 UI VIS im6i | ... | Vagas disponíveis: 2 | Ingressos | Entrar para comprar"   → ui-09-visitante-entrar-para-comprar.png
+click "Entrar para comprar"
+- Page URL: http://localhost:3000/entrar?next=%2Feventos%2Fevt_sg63b5belhpxckfq   → ui-10-visitante-login.png
+fill email/senha de P ; click submit
+- Page URL: http://localhost:3000/eventos/evt_sg63b5belhpxckfq
+{"text":"AV1933 UI VIS im6i | ... | Vagas disponíveis: 2 | Ingressos | Número do cartão | Comprar ingresso","cartao":1}
+  → ui-11-visitante-volta-ao-evento.png
+
+### seats-occupancy (sessão part, um run-code com tempos)
+"antes: Vagas disponíveis: 2
+compra 303 -> http://localhost:3000/meus-ingressos?aviso=compra | AV1933 UI SEAT im6i 25/02/2027 20:00 pendente Código: GY4CQYJJ Valor pago: R$ 100,00
+92 ms depois da resposta: Vagas disponíveis: 1                                   → ui-12-seats-occupancy-pendente.png
+5080 ms: Meus ingressos AV1933 UI SEAT im6i 25/02/2027 20:00 recusado Código: GY4CQYJJ Valor pago: R$ 100,00   → ui-13-seats-occupancy-recusado.png
+5252 ms: Vagas disponíveis: 2"                                                   → ui-14-seats-occupancy-vagas-2.png
+
+### capacity-below-occupied e price-per-purchase (sessões part e org)
+part: run-code, compras em evt_utf3zijr6unn3bq2:
+"4000000000000003 -> 303 http://localhost:3000/meus-ingressos?aviso=compra | AV1933 UI CAP im6i 25/02/2027 20:00 pendente Código: E5U6U4MW Valor pago: R$ 100,00
+ 4000000000000001 -> 303 http://localhost:3000/meus-ingressos?aviso=compra | AV1933 UI CAP im6i 25/02/2027 20:00 pendente Código: KB5QREB5 Valor pago: R$ 100,00"
+psql "select capacity, price_cents, <ocupadas> from events ..." → 2|10000|2
+org: goto /organizador/eventos/evt_utf3zijr6unn3bq2 ; formulário:
+[{"action":"/organizador/eventos/evt_utf3zijr6unn3bq2/editar","fields":["nome=AV1933 UI CAP im6i","inicio=2027-02-25T20:00","local=Sala AV","lotacao=2","preco=100,00","=Salvar alterações"]}]
+org: fill lotacao 1 ; click "Salvar alterações"
+- Page URL: http://localhost:3000/organizador/eventos/evt_utf3zijr6unn3bq2/editar
+{"erro":["A lotação não pode ficar menor que as vagas ocupadas (2)"],"vizinho":"<label>Lotação <input name=\"lotacao\" inputmode=\"numeric\" value=\"1\"></label>","depoisDoCampo":"<span class=\"field-error\">A lotação não pode ficar menor que as vagas ocupadas (2)</span>"}
+  → ui-15-capacity-below-occupied.png
+psql "select capacity from events where id = 'evt_utf3zijr6unn3bq2'" → 2
+org: fill lotacao 3 ; click "Salvar alterações"
+- Page URL: http://localhost:3000/organizador/eventos/evt_utf3zijr6unn3bq2?aviso=salvo
+"notice: Alterações salvas."   → ui-16-capacity-aumento-3.png
+psql capacity → 3
+org: preco era "100,00 / lotação 3"; fill preco 150,00 (lotacao 3) ; click "Salvar alterações"
+- Page URL: http://localhost:3000/organizador/eventos/evt_utf3zijr6unn3bq2?aviso=salvo
+"notice: Alterações salvas. | preco=150,00"   → ui-17-preco-150.png
+psql "select capacity, price_cents from events ..." → 3|15000
+part: run-code, página pública e nova compra:
+"AV1933 UI CAP im6i | ... | Preço | R$ 150,00 | Vagas disponíveis: 1 | Ingressos | Número do cartão | Comprar ingresso
+ 303 http://localhost:3000/meus-ingressos?aviso=compra
+ AV1933 UI CAP im6i 25/02/2027 20:00 pendente Código: CWDGRFSP Valor pago: R$ 150,00
+ AV1933 UI CAP im6i 25/02/2027 20:00 confirmado Código: KB5QREB5 Valor pago: R$ 100,00
+ AV1933 UI CAP im6i 25/02/2027 20:00 confirmado Código: E5U6U4MW Valor pago: R$ 100,00"
+  → ui-18-price-per-purchase-meus-ingressos.png
+psql "select code, price_cents from tickets where event_id = 'evt_utf3zijr6unn3bq2' order by created_at":
+E5U6U4MW|10000
+KB5QREB5|10000
+CWDGRFSP|15000
+
+### mytickets-xf02 (sessão nova)
+conta: av1933-xf02-1796499854@avaliacao.local
+open /cadastro ; fill nome "Avaliador XF02", email, senha ; click submit
+- Page URL: http://localhost:3000/
+header: "Catraca | Vitrine | Meus ingressos | Sair | Avaliador XF02"
+run-code (compra de evt_btgcpnczxnv6k7zu com 4000000000000001 e recargas de "Meus ingressos" a cada ~150 ms):
+"compra 303 -> http://localhost:3000/meus-ingressos?aviso=compra | AV1933 UI XF im6i 25/02/2027 20:00 pendente Código: NTSVGJSV Valor pago: R$ 90,00   → ui-19-xf02-pendente.png
+ recarregando: "confirmado" 3565 ms depois da resposta da compra (15 recargas) | AV1933 UI XF im6i 25/02/2027 20:00 confirmado Código: NTSVGJSV Valor pago: R$ 90,00"   → ui-20-xf02-confirmado.png
+click "Sair" → Page URL: http://localhost:3000/ ; /entrar com av1933-q-mxatg52m@avaliacao.local (conta Q) → Page URL: http://localhost:3000/
+goto /meus-ingressos ; eval
+{"header":"Catraca | Vitrine | Meus ingressos | Sair | Avaliador Q","temCodigo":false,"temEvento":false,"itens":2}
+  → ui-21-xf02-outra-conta.png
+psql "select t.code, t.status, u.email, updated_at - created_at ..." → NTSVGJSV|confirmed|av1933-xf02-1796499854@avaliacao.local|3.368

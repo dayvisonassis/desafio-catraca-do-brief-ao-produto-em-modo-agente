@@ -1,0 +1,14 @@
+﻿## gateway-restart — inicio 2026-12-05T19:45:17Z (node v22.15.0, pela PowerShell)
+[1] evento evt_nnjytaqu66e6ron4; compra 4000000000000003 → 303 /meus-ingressos?aviso=compra; código 4ASNEJPN; prazo gravado 30.973 s depois da criação
+[1] psql status logo depois → pending
+[1] 4.6 s: npm run down → EXIT=0 (3.9 s) « Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Removed  /  Network desafio-catraca-do-brief-ao-produto-em-modo-agente_default Removing  /  Network desafio-catraca-do-brief-ao-produto-em-modo-agente_default Removed»; containers do projeto: nenhum; /healthz: sem resposta (ECONNRESET)
+[1] 17.8 s: npm run up → EXIT=0 (13.0 s); /healthz: 200
+[1] 17.8 s: psql status → pending
+[1] 45.5 s: psql "select status from tickets where code = '4ASNEJPN'" → confirmed; processado em 31.052 s
+[2] evento evt_vfxmg3q66es7xyww; compra 4000000000000003 → 303 /meus-ingressos?aviso=compra; código QEMW43VB; prazo gravado 39.578 s depois da criação
+[2] psql status logo depois → pending
+[2] 5.0 s: npm run down → EXIT=0 (4.2 s); containers do projeto: nenhum; /healthz: sem resposta (ECONNRESET)
+[2] 41.6 s: o prazo (39.578 s) venceu com a stack parada
+[2] 54.7 s: npm run up → EXIT=0 (13.1 s); /healthz: 200
+[2] 55.2 s: psql status → confirmed; processado em 50.362 s
+EXIT=0  fim 2026-12-05T19:47:00Z

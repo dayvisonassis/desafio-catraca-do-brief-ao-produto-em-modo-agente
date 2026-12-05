@@ -1,0 +1,35 @@
+## mytickets-list — inicio 2026-12-05T19:39:10Z
+conta nova Q: av1933-q-mxatg52m@avaliacao.local (POST /cadastro → 303)
+eventos: E1=evt_wr3h7gfk6ctxkchq (01/03/2027 19:00, R$ 80,00)  E2=evt_v6bl3l3mmgytamfx (15/03/2027 21:30, R$ 120,50)
+P compra evt_wr3h7gfk6ctxkchq com 4000000000000001 → 303 /meus-ingressos?aviso=compra
+Q compra evt_wr3h7gfk6ctxkchq com 4000000000000002 → 303 /meus-ingressos?aviso=compra
+P compra evt_v6bl3l3mmgytamfx com 4000000000000003 → 303 /meus-ingressos?aviso=compra
+Q compra evt_v6bl3l3mmgytamfx com 4000000000000001 → 303 /meus-ingressos?aviso=compra
+banco: códigos de P nos dois eventos LT99W5MA, DEM9S5UQ; de Q 6BPGZ8TD, 8BBGT56Y
+
+== Meus ingressos de P: 200, 97 itens analisados (97 <li class="ticket">)
+  AV1933 Lista2 mxatg52m | 15/03/2027 21:30 | pendente | Código: DEM9S5UQ | Valor pago: R$ 120,50
+  AV1933 Lista1 mxatg52m | 01/03/2027 19:00 | confirmado | Código: LT99W5MA | Valor pago: R$ 80,00
+  AV1933 Rascunho 99514 | 12/03/2027 20:00 | confirmado | Código: UKFGV8SL | Valor pago: R$ 100,00
+  AV1933 Pendente 99514 | 12/03/2027 20:00 | confirmado | Código: R78BSEEW | Valor pago: R$ 100,00
+  códigos da outra conta na página: 0
+  próprios desta avaliação na página: 2 de 2
+  ordem da página = created_at desc do banco: true
+  todos os códigos com 8 caracteres do alfabeto: true
+  rótulos encontrados: pendente, confirmado, recusado, cancelado (todos exatos: true)
+  "Valor pago: R$ n,nn" em todos: true
+  data no formato dd/mm/aaaa hh:mm em todos: true
+
+== Meus ingressos de Q: 200, 2 itens analisados (2 <li class="ticket">)
+  AV1933 Lista2 mxatg52m | 15/03/2027 21:30 | confirmado | Código: 8BBGT56Y | Valor pago: R$ 120,50
+  AV1933 Lista1 mxatg52m | 01/03/2027 19:00 | recusado | Código: 6BPGZ8TD | Valor pago: R$ 80,00
+  códigos da outra conta na página: 0
+  próprios desta avaliação na página: 2 de 2
+  ordem da página = created_at desc do banco: true
+  todos os códigos com 8 caracteres do alfabeto: true
+  rótulos encontrados: confirmado, recusado (todos exatos: true)
+  "Valor pago: R$ n,nn" em todos: true
+  data no formato dd/mm/aaaa hh:mm em todos: true
+
+psql "select count(*) = count(distinct code) from tickets" → t (116 ingressos)
+EXIT=0

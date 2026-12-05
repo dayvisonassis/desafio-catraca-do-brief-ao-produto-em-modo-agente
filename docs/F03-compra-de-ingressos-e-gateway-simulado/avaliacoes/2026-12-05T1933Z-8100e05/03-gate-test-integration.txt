@@ -1,0 +1,333 @@
+﻿## npm run gates -- test-integration — inicio 2026-12-05T19:36:20Z
+
+> catraca@1.0.0 gates
+> node scripts/runGate.mjs test-integration
+
+node.exe :  Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-37860_default Creating 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network desafi...fault Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-37860_default Creating 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-37860_default Created 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-37860_default Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-37860-db-test-1 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-37860-db-test-1 Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-37860-db-test-1 Starting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-37860-db-test-1 Started 
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 793B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 103B 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 4.59kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.1s done
+#6 DONE 0.1s
+
+#7 [3/5] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [4/5] RUN npm ci --no-audit --no-fund
+#8 CACHED
+
+#9 [2/5] WORKDIR /app
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:4e7435448ad59b4c2d3b16868524c3101039151d3160ce5a7288c968b8e1ee97 0.0s done
+#11 exporting config sha256:73e99fb702e985a2256bc0b5e31b9748d390ea5bd4d412e5a3e9aab59c0cb013 0.0s done
+#11 exporting attestation manifest sha256:5c20c4d53725c943171c800821e5bbd0006b83ad1f0da7d907ef47e6d2786095
+#11 exporting attestation manifest sha256:5c20c4d53725c943171c800821e5bbd0006b83ad1f0da7d907ef47e6d2786095 0.0s done
+#11 exporting manifest list sha256:054c714ff4a760ed085c17dafe04bf2e3fe1ad9ae82d6ce1b9e53ae7c84c0a65 0.0s done
+#11 naming to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local done
+#11 unpacking to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local 0.0s done
+#11 DONE 0.3s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Built 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-37860-db-test-1 Waiting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-37860-db-test-1 Healthy 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-37860-gates-run-5a05c5d9a007 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-37860-gates-run-5a05c5d9a007 Created 
+
+=== [test-integration] Testes de integração (node:test, Postgres real) ===
+▶ guarda da área de organizador
+  ✔ visitante em GET /organizador vai para /entrar?next=%2Forganizador (13.192501ms)
+  ✔ visitante em GET /organizador/eventos/evt_x vai para /entrar com o caminho codificado em next (7.992895ms)
+  ✔ visitante em POST numa ação da área vai para /entrar (a guarda vale para qualquer método) (11.197553ms)
+  ✔ participante em GET /organizador recebe 403 "Acesso restrito a organizadores" sem dados de evento (23.668699ms)
+  ✔ participante em GET /organizador/eventos/evt_x recebe 403 "Acesso restrito a organizadores" sem o id pedido (32.536677ms)
+  ✔ participante em POST numa ação da área recebe 403 "Acesso restrito a organizadores" (8.669025ms)
+  ✔ organizador em GET /organizador recebe 200 com o título "Meus eventos" e o cabeçalho de organizador (13.824923ms)
+  ✔ organizador passa pela guarda: rota inexistente da área responde 404 "Página não encontrada" (11.096006ms)
+✔ guarda da área de organizador (743.212649ms)
+▶ GET /meus-ingressos
+  ✔ visitante vai para /entrar?next=%2Fmeus-ingressos (7.910167ms)
+  ✔ participante recebe 200 com o título "Meus ingressos" e "Você ainda não tem ingressos." (12.497254ms)
+  ✔ organizador recebe 200 com a lista vazia (4.946853ms)
+  ✔ visitante levado ao login volta à página pedida depois de entrar (122.067314ms)
+✔ GET /meus-ingressos (149.191217ms)
+▶ sessão
+  ✔ sessão expirada vale como visitante (65.328189ms)
+  ✔ cookie de sessão desconhecido vale como visitante (9.053426ms)
+✔ sessão (75.215691ms)
+▶ rota inexistente
+  ✔ GET /api/nada responde 404 {"error":"not_found"} em JSON (3.781881ms)
+  ✔ GET fora de /api responde 404 com a página "Página não encontrada" (2.847156ms)
+  ✔ POST /api/nada com JSON malformado responde 404 {"error":"not_found"} (11.610857ms)
+✔ rota inexistente (18.829405ms)
+▶ GET /cadastro
+  ✔ mostra o formulário com nome, e-mail e senha e sem campo de papel (93.578104ms)
+✔ GET /cadastro (540.510985ms)
+▶ POST /cadastro
+  ✔ com nome, e-mail e senha válidos cria participante e responde 303 / com o cookie de sessão (98.23282ms)
+  ✔ deixa o participante logado: o cabeçalho mostra "Meus ingressos" e "Sair" (82.389937ms)
+  ✔ guarda o e-mail sem espaços e em minúsculas (54.967502ms)
+  ✔ ignora role=organizer e cria participante (53.539794ms)
+  ✔ com o mesmo e-mail em maiúsculas responde 409 "Este e-mail já está cadastrado" e não cria outra conta (101.39831ms)
+  ✔ com nome vazio responde 422 "Informe seu nome" e não cria a conta (8.26173ms)
+  ✔ com e-mail "ana@" responde 422 "Informe um e-mail válido" e não cria a conta (8.021972ms)
+  ✔ com senha "12345" responde 422 "A senha precisa ter pelo menos 6 caracteres" e não cria a conta (4.858024ms)
+  ✔ aceita senha de exatamente 6 caracteres (53.249039ms)
+  ✔ com nome só de espaços responde 422 "Informe seu nome" e não cria a conta (5.09689ms)
+  ✔ sem os campos nome, e-mail e senha responde 422 com as três mensagens (4.123144ms)
+  ✔ com o campo email repetido (tipo errado) responde 422 "Informe um e-mail válido" e não cria a conta (4.608837ms)
+  ✔ aceita nome de 100 caracteres (50.1224ms)
+  ✔ recusa nome de 101 caracteres com 422 "O nome pode ter até 100 caracteres" (diverge da spec) (6.004976ms)
+  ✔ aceita e-mail de 254 caracteres (56.277261ms)
+  ✔ recusa e-mail de 255 caracteres com 422 "Informe um e-mail válido" (7.459772ms)
+  ✔ ao recusar mantém o nome e o e-mail digitados e não devolve a senha (5.323966ms)
+  ✔ guarda HTML do nome como texto e o exibe escapado (65.612142ms)
+  ✔ com next=/meus-ingressos redireciona para /meus-ingressos (50.229318ms)
+  ✔ com next externo (//evil.example e https://evil.example) redireciona para / (108.26433ms)
+  ✔ com next contendo caractere de controle (tabulação, CR/LF) cria a conta e redireciona para / (97.371893ms)
+  ✔ com JSON malformado responde 400 com a página HTML "Requisição inválida" (12.884166ms)
+  ✔ com byte NUL no nome responde 422 "Informe seu nome" e não cria a conta (11.915742ms)
+  ✔ com byte NUL no e-mail responde 422 "Informe um e-mail válido" e não cria a conta (7.548391ms)
+✔ POST /cadastro (962.072286ms)
+▶ POST /entrar
+  ✔ com senha errada para participante@catraca.local responde 401 "E-mail ou senha inválidos" sem sessão (56.33876ms)
+  ✔ com e-mail inexistente (ninguem@catraca.local) responde 401 "E-mail ou senha inválidos" sem sessão (91.051184ms)
+  ✔ com e-mail vazio responde 401 "E-mail ou senha inválidos" (1.848381ms)
+  ✔ com senha vazia responde 401 "E-mail ou senha inválidos" (56.481328ms)
+  ✔ com o campo email repetido (tipo errado) responde 401 "E-mail ou senha inválidos" (51.689013ms)
+  ✔ com SQL no e-mail e na senha responde 401 "E-mail ou senha inválidos" (52.442682ms)
+  ✔ com byte NUL no e-mail responde 401 "E-mail ou senha inválidos" sem criar sessão (52.399163ms)
+  ✔ aceita o e-mail com maiúsculas e espaços (110.033333ms)
+  ✔ organizador.a@catraca.local vai para /organizador, que mostra o título "Meus eventos" (55.75527ms)
+  ✔ organizador com next=/meus-ingressos vai para /organizador (88.280275ms)
+  ✔ participante com next=/meus-ingressos vai para /meus-ingressos (104.235793ms)
+  ✔ participante com next externo (//evil.example e https://evil.example) vai para / (150.310066ms)
+  ✔ participante com next contendo caractere de controle (tabulação, CR/LF, NUL) vai para / (209.697939ms)
+  ✔ cria sessão de 7 dias ligada à conta, com cookie HttpOnly, SameSite=Lax e Path=/ (160.558706ms)
+✔ POST /entrar (1243.020331ms)
+▶ GET /entrar
+  ✔ guarda o next seguro no campo oculto do formulário (4.034136ms)
+  ✔ troca next externo por / no campo oculto do formulário (2.172485ms)
+✔ GET /entrar (13.187822ms)
+▶ POST /sair
+  ✔ encerra a sessão: 303 /, cookie expirado, sessão apagada e cabeçalho de visitante (70.783952ms)
+  ✔ depois de sair, entrar com o e-mail e a senha do cadastro volta logado (113.079114ms)
+  ✔ sem sessão responde 303 / (1.828881ms)
+  ✔ GET /sair responde 404 e não encerra a sessão (102.509152ms)
+✔ POST /sair (288.71531ms)
+▶ POST /organizador/eventos/:id/editar com ingressos
+  ✔ com 2 vagas ocupadas (uma pendente, uma confirmada), lotação 1 é recusada com "(2)" junto do campo e nada muda (AC-F03-10) (82.973099ms)
+  ✔ lotação igual às vagas ocupadas é aceita (48.550654ms)
+  ✔ aumentar a lotação para 3 com 2 ocupadas é aceito, com "Alterações salvas." e "Vagas disponíveis: 1" na página pública (AC-F03-10) (54.145965ms)
+  ✔ ingresso recusado não conta como vaga ocupada: com um recusado e um confirmado, lotação 1 é aceita (R05) (246.719703ms)
+  ✔ com 2 ocupadas, recusa lotação 1, aceita preço R$ 150,00 e lotação 3, e só a compra seguinte registra R$ 150,00 (AC-F03-11, XF-04) (64.764639ms)
+✔ POST /organizador/eventos/:id/editar com ingressos (963.963488ms)
+▶ POST /organizador/eventos
+  ✔ cria o evento em rascunho e redireciona para a página de gestão dele (68.897223ms)
+  ✔ ignora estado e dono enviados no corpo: nasce rascunho do organizador da sessão (65.023732ms)
+  ✔ com a data de ontem responde 422 "A data de início precisa estar no futuro" e não grava (14.679049ms)
+  ✔ com lotação 0, 2.5 ou abc responde 422 com a mensagem de lotação e não grava (26.373764ms)
+  ✔ com preço 0, -10 ou abc responde 422 com a mensagem de preço e não grava (24.507743ms)
+  ✔ com nome, data e local vazios mostra as três mensagens e mantém lotação e preço digitados (13.210891ms)
+  ✔ aceita o preço como "150", "150,00" e "150.00" e grava 15000 centavos nos três (51.648075ms)
+  ✔ acima dos limites (nome com 121, lotação 100001, preço 100000,01) mostra as mensagens de máximo (11.5329ms)
+✔ POST /organizador/eventos (674.139576ms)
+▶ POST /organizador/eventos — entradas hostis e de outro tipo
+  ✔ guarda HTML e SQL do nome e do local como texto e os mostra escapados (13.494625ms)
+  ✔ com o campo nome repetido (chega como lista) responde 422 "Informe o nome do evento" (4.794845ms)
+✔ POST /organizador/eventos — entradas hostis e de outro tipo (18.886041ms)
+▶ GET /organizador/eventos/novo
+  ✔ mostra o formulário com os cinco campos e o botão "Criar evento" (9.774654ms)
+✔ GET /organizador/eventos/novo (10.440774ms)
+▶ GET /organizador
+  ✔ lista o evento criado com link para a gestão, a data formatada e o estado "Rascunho" (19.151518ms)
+  ✔ sem eventos mostra "Você ainda não tem eventos." e o link "Novo evento" (129.188681ms)
+  ✔ lista os três estados pela data de início: Publicado, Rascunho e Cancelado (139.658374ms)
+✔ GET /organizador (288.857689ms)
+▶ GET /organizador/eventos/:id
+  ✔ em evento publicado mostra "Estado: Publicado", o link "Ver na vitrine" e nenhum "Publicar" (17.77517ms)
+  ✔ em evento cancelado mostra "Estado: Cancelado" e os dados só para leitura, sem formulário (15.489545ms)
+✔ GET /organizador/eventos/:id (33.680259ms)
+▶ GET /organizador/eventos/:id — não encontrado e avisos
+  ✔ com id inexistente, sem o formato evt_ ou com byte NUL responde 404 "Evento não encontrado" (13.87851ms)
+  ✔ ignora um aviso desconhecido no endereço, sem repeti-lo na página (13.652456ms)
+✔ GET /organizador/eventos/:id — não encontrado e avisos (27.936659ms)
+▶ POST /organizador/eventos/:id/editar
+  ✔ salva os novos valores do rascunho e volta à gestão com "Alterações salvas." (25.166603ms)
+  ✔ com a data de ontem responde 422 "A data de início precisa estar no futuro" e não muda nada (10.507374ms)
+  ✔ em evento publicado aceita preço 150,00 e lotação 3, mostra "Alterações salvas." e continua publicado (21.503992ms)
+  ✔ com lotação 0 e preço abc responde 422 com as duas mensagens, mantém o digitado e não muda nada (14.052207ms)
+  ✔ em evento cancelado responde 409 "Evento cancelado não pode ser editado", com campos válidos ou não (20.378418ms)
+  ✔ com id inexistente ou sem o formato evt_ responde 404 "Evento não encontrado" (10.555204ms)
+✔ POST /organizador/eventos/:id/editar (102.872045ms)
+▶ POST /organizador/eventos/:id/publicar
+  ✔ publica o rascunho e volta à gestão com "Evento publicado." (18.299082ms)
+  ✔ em evento já publicado volta à gestão sem aviso e sem mudar nada (23.560837ms)
+  ✔ em evento cancelado responde 409 "Evento cancelado não pode ser editado" e não muda nada (12.779199ms)
+  ✔ com id inexistente ou sem o formato evt_ responde 404 "Evento não encontrado" (9.011238ms)
+✔ POST /organizador/eventos/:id/publicar (64.356285ms)
+▶ área de organizador com a sessão de outro organizador
+  ✔ "Meus eventos" de outro organizador não lista o evento do dono (29.96121ms)
+  ✔ a página de gestão do evento alheio responde 404 "Evento não encontrado" sem nenhum dado dele (19.878118ms)
+  ✔ editar o evento alheio responde 404 "Evento não encontrado", com campos válidos ou não, e nada muda (26.7282ms)
+  ✔ publicar o evento alheio responde 404 "Evento não encontrado" e ele continua rascunho (17.712842ms)
+✔ área de organizador com a sessão de outro organizador (737.558876ms)
+▶ área de organizador com sessão de participante e sem sessão
+  ✔ participante recebe 403 "Acesso restrito a organizadores" na gestão, ao editar e ao publicar, sem dados (18.326704ms)
+  ✔ visitante é levado ao login na gestão, ao editar e ao publicar, e nada muda (12.257006ms)
+  ✔ participante e visitante não criam evento: 403 e 303, e nada é gravado (7.120869ms)
+✔ área de organizador com sessão de participante e sem sessão (38.489567ms)
+▶ XF-01 (F01 → F02): contas da seed na área de organizador
+  ✔ o organizador A da seed chega a "Meus eventos" com o próprio evento; o participante da seed e o visitante não (169.377843ms)
+✔ XF-01 (F01 → F02): contas da seed na área de organizador (169.952823ms)
+▶ worker de pagamentos com o app no ar
+  ✔ final 0001 fica confirmado (R08) (310.289463ms)
+  ✔ finais 0002 e 0009 ficam recusados (R08) (246.519671ms)
+  ✔ finais 0003 e 0004 continuam pendentes quando um pagamento rápido já foi processado, e depois ficam confirmado e recusado (1812.208069ms)
+  ✔ cartão lento não atrasa outro: 0001 comprado depois de um 0003 confirma enquanto o 0003 segue pendente (AC-F03-09) (182.795211ms)
+  ✔ pendente ocupa vaga até o gateway responder e a recusa libera a vaga para outra compra (R05, R08) (1777.848478ms)
+  ✔ dez pagamentos vencidos ao mesmo tempo se resolvem todos (304.674089ms)
+  ✔ resposta do gateway só muda ingresso pendente: cancelado e estornado continuam como estão (R11) (2029.089232ms)
+  ✔ evento cancelado não recebe a resposta do gateway: o ingresso continua pendente e o pagamento é marcado processado (1639.039776ms)
+✔ worker de pagamentos com o app no ar (8839.278165ms)
+▶ pagamento pendente quando o app para (AC-F03-12)
+  ✔ pagamento pendente com o app parado é resolvido pelo worker do app que sobe depois (1940.097756ms)
+✔ pagamento pendente quando o app para (AC-F03-12) (1984.441396ms)
+✔ harness: o app sobe contra o banco de teste e responde em /healthz (302.922311ms)
+▶ GET /healthz
+  ✔ responde 503 {"status":"unavailable"} quando o banco não responde (258.831335ms)
+✔ GET /healthz (261.07336ms)
+▶ migrate
+  ✔ num banco vazio aplica as migrações em ordem e, rodado de novo, não aplica nada (104.647289ms)
+  ✔ num banco já migrado não aplica nada e não duplica o registro da 001 (11.235524ms)
+  ✔ duas execuções simultâneas terminam sem erro e sem aplicar nada (16.711066ms)
+✔ migrate (177.636317ms)
+▶ esquema da migração 001
+  ✔ users recusa e-mail com maiúsculas (ck_users_email_lower) (6.587265ms)
+  ✔ users recusa papel fora de organizer e participant (ck_users_role) (3.191981ms)
+  ✔ sessions recusa usuário inexistente (fk_sessions_user) (13.806052ms)
+  ✔ apagar a conta apaga as sessões dela (ON DELETE CASCADE) (67.093731ms)
+✔ esquema da migração 001 (91.734954ms)
+▶ GET /meus-ingressos
+  ✔ lista só os ingressos da conta, do mais recente ao mais antigo (381.813714ms)
+  ✔ cada item mostra o nome e a data do evento, o rótulo exato do status, o código e o valor pago (334.557102ms)
+  ✔ sem ingressos mostra "Você ainda não tem ingressos." e nenhuma lista (125.930104ms)
+  ✔ mostra "Compra registrada. Aguardando o pagamento." só com aviso=compra; outro aviso é ignorado (151.617142ms)
+  ✔ compra feita pela API com o e-mail do participante não aparece em Meus ingressos dele (144.902678ms)
+  ✔ os códigos de dez compras têm 8 caracteres do alfabeto, são distintos e o banco tem índice único (216.180717ms)
+  ✔ conta criada pela interface compra e vê o ingresso pendente e depois confirmado; outra conta não o vê (XF-02) (380.933473ms)
+✔ GET /meus-ingressos (2075.193505ms)
+▶ requirePartnerKey
+  ✔ sem o cabeçalho X-Api-Key responde 401 {"error":"unauthorized"} (90.262468ms)
+  ✔ com X-Api-Key vazio responde 401 {"error":"unauthorized"} (9.736948ms)
+  ✔ com chave errada responde 401 {"error":"unauthorized"} (23.133235ms)
+  ✔ com a chave da seed em outra caixa responde 401 (comparação exata) (10.286819ms)
+  ✔ com SQL na chave (' OR '1'='1) responde 401 (10.095562ms)
+  ✔ com sessão de organizador e sem chave responde 401 (a sessão não substitui a chave) (189.144891ms)
+  ✔ com a chave catraca-parceiro-local deixa a requisição seguir até a rota (9.974154ms)
+✔ requirePartnerKey (543.785588ms)
+▶ POST /eventos/:id/comprar
+  ✔ compra na vitrine nasce pendente e vai a Meus ingressos com o aviso (97.581253ms)
+  ✔ compra responde antes do gateway: o ingresso está pendente logo depois da resposta (21.715449ms)
+  ✔ cartão sem 16 dígitos (123, 15 e 17 dígitos, letras) responde 422 com a mensagem junto do campo, sem criar ingresso (47.969735ms)
+  ✔ cartão ausente, vazio ou repetido no corpo responde 422 com a mensagem, sem criar ingresso (31.515153ms)
+  ✔ cartão com espaços ou hífens no meio é recusado e com espaços nas pontas é aceito (30.259075ms)
+  ✔ rascunho não tem página nem vende, e depois de publicado vende (XF-03) (32.905921ms)
+  ✔ evento cancelado, inexistente, com id mal formado ou com byte NUL responde 404 "Evento não disponível para compra" (34.677993ms)
+  ✔ cartão inválido em evento que não está à venda responde 404 "Evento não disponível para compra" (14.69867ms)
+✔ POST /eventos/:id/comprar (878.741803ms)
+▶ POST /eventos/:id/comprar — sem vaga, papéis e entrada hostil
+  ✔ tentativa enviada de uma página carregada antes do esgotamento recebe 409 "Ingressos esgotados" sem criar ingresso (27.425099ms)
+  ✔ organizador não compra: 403 "Acesso restrito a participantes", sem criar ingresso (12.997855ms)
+  ✔ visitante que envia a compra vai ao login e volta à página do evento depois de entrar (AC-F03-13) (60.820052ms)
+  ✔ entrada hostil no cartão (HTML e SQL) responde 422 sem repetir o texto na página (19.649291ms)
+✔ POST /eventos/:id/comprar — sem vaga, papéis e entrada hostil (121.582496ms)
+▶ GET /eventos/:id e GET / — vagas e área de compra
+  ✔ visitante vê "Vagas disponíveis: 2" e o botão "Entrar para comprar" que leva ao login com next (14.677318ms)
+  ✔ participante vê "Vagas disponíveis: 2", o campo "Número do cartão" e o botão "Comprar ingresso" (16.984814ms)
+  ✔ organizador vê "Vagas disponíveis: 2" e o aviso de que compras são de participante, sem formulário (16.272724ms)
+  ✔ com vaga, o item da vitrine não tem a marca "Ingressos esgotados" (19.140248ms)
+  ✔ sem vaga, a vitrine marca o item e a página mostra "Vagas disponíveis: 0" e "Ingressos esgotados" no lugar da compra, para qualquer sessão (63.268144ms)
+  ✔ pendente ocupa vaga e recusado a libera: "Vagas disponíveis" vai de 2 a 1 e volta a 2 (AC-F03-06) (169.036438ms)
+✔ GET /eventos/:id e GET / — vagas e área de compra (300.47787ms)
+▶ POST /eventos/:id/comprar sob concorrência (R07)
+  ✔ rodada 1: 30 compras simultâneas num evento novo de lotação 5 aceitam exatamente 5 e recusam 25 com "Ingressos esgotados" (565.611905ms)
+  ✔ rodada 2: 30 compras simultâneas num evento novo de lotação 5 aceitam exatamente 5 e recusam 25 com "Ingressos esgotados" (264.593015ms)
+  ✔ rodada 3: 30 compras simultâneas num evento novo de lotação 5 aceitam exatamente 5 e recusam 25 com "Ingressos esgotados" (213.211102ms)
+  ✔ rodada 4: 30 compras simultâneas num evento novo de lotação 5 aceitam exatamente 5 e recusam 25 com "Ingressos esgotados" (218.613628ms)
+  ✔ rodada 5: 30 compras simultâneas num evento novo de lotação 5 aceitam exatamente 5 e recusam 25 com "Ingressos esgotados" (129.376054ms)
+✔ POST /eventos/:id/comprar sob concorrência (R07) (1878.280636ms)
+▶ seed
+  ✔ cria os dois organizadores e o participante com nomes, e-mails e papéis fixos (6.707395ms)
+  ✔ guarda a chave catraca-parceiro-local só como SHA-256 hex (3.536144ms)
+  ✔ rodada mais duas vezes continua com 3 contas @catraca.local e 1 chave de parceiro (10.719971ms)
+  ✔ rodada de novo não altera ids, hashes de senha nem a chave (9.059478ms)
+✔ seed (289.211776ms)
+▶ POST /entrar com as contas da seed
+  ✔ organizador.a@catraca.local entra com catraca123 e vai para /organizador (146.741008ms)
+  ✔ organizador.b@catraca.local entra com catraca123 e vai para /organizador (56.483652ms)
+  ✔ participante@catraca.local entra com catraca123 e vai para / (58.9947ms)
+✔ POST /entrar com as contas da seed (263.076937ms)
+▶ GET / (vitrine)
+  ✔ não mostra o evento em rascunho para o visitante (67.860257ms)
+  ✔ mostra o evento publicado com link, data e hora, local e preço "R$ 100,00" (29.19614ms)
+  ✔ ordena pela data de início: o evento de data anterior vem antes, mesmo criado depois (58.905356ms)
+  ✔ não mostra o evento cancelado (19.320067ms)
+  ✔ continua mostrando o evento publicado cuja data de início já passou (29.477968ms)
+  ✔ mostra o nome com HTML escapado (22.774351ms)
+✔ GET / (vitrine) (707.049497ms)
+▶ GET /eventos/:id (página pública)
+  ✔ mostra nome, data e hora, local e preço do evento publicado (20.44071ms)
+  ✔ responde 404 "Evento não encontrado" sem dados para rascunho (inclusive ao dono) e cancelado (25.38208ms)
+  ✔ responde 404 "Evento não encontrado" para id inexistente, sem o formato evt_ ou com byte NUL (6.869471ms)
+✔ GET /eventos/:id (página pública) (53.49512ms)
+ℹ tests 174
+ℹ suites 36
+ℹ pass 174
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34996.854283
+
+Resumo dos gates:
+  ✓ test-integration
+EXIT=0  duracao=42.6s
