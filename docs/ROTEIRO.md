@@ -27,11 +27,11 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 - [x] Estágio 1 — projeto e harness: Dockerfile, compose, `npm run up` / `down` / `seed`, servidor mínimo (`af71aa3`)
 - [x] Estágio 2 — banco e seed: migrações, 3 contas fixas, chave de parceiro (`f4b5c21`)
 - [x] Estágio 3 — contas e acesso: cadastro, login, logout, guarda de `/organizador` (`a39e351`)
-- [ ] Estágio 4a — gates com `gate-builder`: `npm run gates`, `GATES.md`, harness de testes
-- [ ] Estágio 4b — testes unitários e de integração com as test-writers
-- [ ] Estágio 4c — README inicial e `AGENTS.md` atualizado (comandos, endereços, credenciais)
-- [ ] Estágio 4d — conferência do harness: clone limpo + `up`, `down` sem sobras, nova subida, gates com a stack no ar e parada
-- [ ] Verificação final do `implement-feature` e `progress.json` → "aguardando avaliação"
+- [x] Estágio 4a — gates com `gate-builder`: `npm run gates`, `GATES.md`, harness de testes (`43c7afb`)
+- [x] Estágio 4b — testes unitários (67) e de integração (85) com as test-writers, mais as correções que eles revelaram (`43c7afb`)
+- [x] Estágio 4c — README inicial e `AGENTS.md` atualizado (comandos, endereços, credenciais) (`43c7afb`)
+- [x] Estágio 4d — conferência do harness: clone limpo + `up`, `down` sem sobras, nova subida, gates com a stack no ar e parada, porta configurável
+- [x] Verificação final do `implement-feature` e `progress.json` → "aguardando avaliação"
 - [ ] Avaliação por agente de contexto novo (`evaluator`) → relatório em `docs/F01-.../avaliacoes/`
 - [ ] Correção e nova avaliação até o relatório mais recente aprovar tudo (CLEAN)
 - [ ] Push
