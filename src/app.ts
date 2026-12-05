@@ -1,6 +1,9 @@
 import cookie from '@fastify/cookie';
 import formbody from '@fastify/formbody';
 import Fastify, { type FastifyInstance } from 'fastify';
+import { organizerAreaGuard } from './auth/guards.ts';
+import { authRoutes } from './auth/routes.ts';
+import { SESSION_COOKIE, resolveSession } from './auth/sessions.ts';
 import type { SessionUser } from './auth/types.ts';
 import type { Pool } from './db/pool.ts';
 import { sendPage } from './web/layout.ts';
@@ -34,6 +37,16 @@ export async function buildApp({ pool, logger = false }: AppOptions): Promise<Fa
 
   await app.register(cookie);
   await app.register(formbody);
+
+  // Resolve o usuário da sessão em toda requisição fora da API de parceiros (que usa só a chave).
+  app.addHook('onRequest', async (request) => {
+    if (isApiPath(request.url)) return;
+    request.user = await resolveSession(app.db, request.cookies[SESSION_COOKIE]);
+  });
+  // Guarda de todo o prefixo /organizador, antes do roteamento (vale também para rotas inexistentes).
+  app.addHook('onRequest', organizerAreaGuard);
+
+  await app.register(authRoutes);
   await app.register(webRoutes);
 
   app.setNotFoundHandler((request, reply) => {
