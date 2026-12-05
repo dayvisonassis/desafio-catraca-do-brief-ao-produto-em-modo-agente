@@ -71,11 +71,7 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 
 - [x] Spec, plano e contrato (`spec-writer`, auto-accept) e commit na `main` — 12 critérios em 3 superfícies; uma consulta agregada; seção "Painel" depois do check-in
 - [x] Implementação (agente implementador novo, `implement-feature`): seis números com rótulos exatos, receita pelo preço de cada compra (R12), uma consulta agregada — `a876d55`, `d4d762c`, `f2c6c9a`; "aguardando avaliação" (`d21d46b`)
-- [x] Avaliação em contexto novo → `avaliacoes/2026-12-05T2217Z-d21d46b.md`: **CLEAN, 34 de 34** (`10f35b5`); achado: o checklist `integration-test.md` tinha o documento colado no meio da linha do XF-12 (`replace` com "## Fase 6 — Wave 5: F06 Painel do evento
-
-- [x] Spec, plano e contrato (`spec-writer`, auto-accept) e commit na `main` — 12 critérios em 3 superfícies; uma consulta agregada; seção "Painel" depois do check-in
-- [x] Implementação (agente implementador novo, `implement-feature`): seis números com rótulos exatos, receita pelo preço de cada compra (R12), uma consulta agregada — `a876d55`, `d4d762c`, `f2c6c9a`; "aguardando avaliação" (`d21d46b`)
-"), consertado sem mudar o conteúdo dos testes
+- [x] Avaliação em contexto novo → `avaliacoes/2026-12-05T2217Z-d21d46b.md`: **CLEAN, 34 de 34** (`10f35b5`); achado: o checklist `integration-test.md` tinha o documento colado no meio da linha do XF-12 (`replace` com "$`"), consertado sem mudar o conteúdo dos testes
 - [x] `npm run gates` verde na `main` (rodado pelo avaliador em `d21d46b`: 179 unitários, 243 de integração) e push
 
 ## Fase 7 — Wave 6: F07 Cancelamento de evento
