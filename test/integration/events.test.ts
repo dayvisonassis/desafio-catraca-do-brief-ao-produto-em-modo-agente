@@ -422,7 +422,7 @@ describe('POST /organizador/eventos/:id/editar', () => {
     assert.deepEqual(await readEvent(id), before);
   });
 
-  test('em evento publicado aceita preço 150,00 e lotação 3, e o evento continua publicado', async () => {
+  test('em evento publicado aceita preço 150,00 e lotação 3, mostra "Alterações salvas." e continua publicado', async () => {
     const id = await createEvent(organizerCookie, validForm());
     await publish(organizerCookie, id);
     const name = (await readEvent(id))?.name ?? '';
@@ -433,8 +433,13 @@ describe('POST /organizador/eventos/:id/editar', () => {
     });
 
     assert.equal(response.status, 303);
+    assert.equal(response.location, `/organizador/eventos/${id}?aviso=salvo`);
     const row = await readEvent(id);
     assert.deepEqual(row && [row.price_cents, row.capacity, row.status], [15000, 3, 'published']);
+    const page = await request(ctx.baseUrl, response.location ?? '', { cookie: organizerCookie });
+    const main = mainOf(page.text);
+    assert.ok(main.includes('<p class="notice">Alterações salvas.</p>'), 'aviso');
+    assert.ok(main.includes('Estado: <strong class="status">Publicado</strong>'), 'continua Publicado');
   });
 
   test('com lotação 0 e preço abc responde 422 com as duas mensagens, mantém o digitado e não muda nada', async () => {

@@ -55,7 +55,7 @@ estavam.
 |---|---|---|---|
 | salva os novos valores do rascunho e volta à gestão com "Alterações salvas." | `event-edit` / AC-F02-06 | os 5 campos novos (`2030-07-15T19:45`, Teatro, 4, `120,00`) | `303` `?aviso=salvo`; linha com os novos valores, `2030-07-15T22:45Z`, 12000, `draft`; GET com o aviso e os `value` |
 | com a data de ontem responde 422 "A data de início precisa estar no futuro" e não muda nada | `event-edit-past-date` / AC-F02-02 | `inicio` = ontem | `422`, mensagem; linha igual à de antes (inclusive `updated_at`) |
-| em evento publicado aceita preço 150,00 e lotação 3, e o evento continua publicado | `event-edit-published` / AC-F02-06 | publicado; `150,00`, `3` | `303`; 15000, 3, `published` |
+| em evento publicado aceita preço 150,00 e lotação 3, mostra "Alterações salvas." e continua publicado | `event-edit-published` / AC-F02-06 | publicado; `150,00`, `3` | `303` `?aviso=salvo`; 15000, 3, `published`; GET com "Alterações salvas." e "Estado: Publicado" (despacho 3) |
 | com lotação 0 e preço abc responde 422 com as duas mensagens, mantém o digitado e não muda nada | validação na edição | `0`, `abc` | `422`; as duas mensagens; `value="0"`, `value="abc"`; linha igual |
 | em evento cancelado responde 409 "Evento cancelado não pode ser editado", com campos válidos ou não | `cancelled-locked` (ordem: cancelado antes de campo) | `cancelled`; form válido e com lotação `0` | `409` e a mensagem nos dois; linha igual |
 | com id inexistente ou sem o formato evt_ responde 404 "Evento não encontrado" (editar) | não encontrado | `evt_aaaaaaaaaaaaaaaa`, `qualquer` | `404` e a mensagem |
@@ -163,3 +163,9 @@ nenhum teste de crescimento e nenhum resultado registrado.
   de gates sobrou. Restaurado da cópia: 9 passaram.
 - Despacho 2, suíte inteira (dentro de `npm run gates`): 130 executados, 130 passaram, 0 falharam,
   `duration_ms` 9522.
+- Despacho 3 (escrita dirigida na verificação final do `implement-feature`: o critério
+  `event-edit-published` cita "Alterações salvas.", que o teste não conferia): o teste de edição de
+  evento publicado ganhou o `Location` com `?aviso=salvo` e a leitura da gestão com o aviso e o estado.
+  Lote de um: `npm run gates -- test-integration test/integration/events.test.ts` → 28 executados, 28
+  passaram. Vermelho (só esse teste invertido): 28 executados, 27 passaram, 1 falhou — ele, 1
+  `ERR_ASSERTION`. Restaurado: 28 passaram.
