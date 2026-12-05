@@ -170,7 +170,7 @@ Check-in **não é status**: é o campo à parte `checkedIn` (booleano na API).
 - **O status final aparece dentro do prazo, contando a latência do worker:** final 0001 está
   confirmado em até 5 s depois da resposta da compra (o fluxo confere isso nos passos 5 e 8). Os
   finais 0003 e 0004 ficam `pending` por pelo menos 30 s e se resolvem antes de 45 s (passos 7 e 8).
-  Para caber, sorteie o atraso rápido entre 2 e cerca de 4,5 s e agende cada resposta ou faça polling
+  Para caber, sorteie o atraso rápido entre 2 e 4 s (a F03 usa 2 a 4 s com varredura de 100 ms) e agende cada resposta ou faça polling
   a cada 250 ms ou menos.
 - **Cada pagamento segue o seu prazo, em paralelo com os outros:** um cartão lento nunca atrasa
   outro (no passo 12, T6 confirma enquanto T5 espera), e 30 pagamentos pendentes se resolvem juntos

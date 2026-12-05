@@ -258,7 +258,7 @@ no modo simulado sem nenhuma chave de pagamento.
 - A reserva de vaga e a criação do ingresso são uma operação atômica no banco: as vagas ocupadas nunca passam da lotação, nem com compras simultâneas (R07). A prova é um teste automatizado dos gates, por HTTP, contra o mesmo motor de banco e a mesma configuração do `up`.
 - A compra nasce pendente, já ocupa vaga e é respondida sem esperar o gateway (R06).
 - Gateway simulado, conforme o final do cartão: `0001` aprovado em 2 a 5 s; `0002` recusado em 2 a 5 s; `0003` aprovado em 30 a 40 s; `0004` recusado em 30 a 40 s; qualquer outro final recusado em 2 a 5 s.
-- O status final aparece dentro do prazo, contando a latência do processamento: final `0001` confirmado em até 5 s depois da resposta da compra; finais `0003` e `0004` pendentes por pelo menos 30 s e resolvidos antes de 45 s. Os atrasos rápidos são sorteados entre 2 e 4,5 s.
+- O status final aparece dentro do prazo, contando a latência do processamento: final `0001` confirmado em até 5 s depois da resposta da compra; finais `0003` e `0004` pendentes por pelo menos 30 s e resolvidos antes de 45 s. Os atrasos rápidos são sorteados entre 2 e 4 s, e o processamento varre os pagamentos vencidos a cada 100 ms.
 - Cada pagamento é registrado no banco com o seu prazo e processado de forma independente e em paralelo: um cartão lento nunca atrasa outro, e 30 pagamentos pendentes se resolvem juntos.
 - Um pagamento pendente sobrevive a `down`/`up`: depois de subir, ele recebe a resposta do gateway.
 - Aprovado → confirmado; recusado → recusado e a vaga é liberada (R08). A transição só acontece se o ingresso ainda estiver pendente.
