@@ -58,7 +58,7 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 
 ## Fase 5 — Wave 4 (paralela): F04 API de parceiros + F05 Check-in
 
-- [ ] Specs das duas features (`spec-writer` em modo batch) e commit na `main`
+- [x] Specs das duas features (`spec-writer` em modo batch, um sub-agente por feature, com auto-accept) e commit na `main` — F04: 18 critérios em 5 superfícies, teste de concorrência pela API; F05: 16 critérios em 3 superfícies, check-in atômico
 - [ ] Uma worktree e uma branch por feature (`feat/F04-…`, `feat/F05-…`), criadas a partir da `main` atualizada
 - [ ] Implementação **ao mesmo tempo** nas duas branches, com o primeiro commit de cada uma feito cedo (sem rebase, amend nem force-push)
 - [ ] Avaliação de cada feature na própria branch, em contexto novo → CLEAN
