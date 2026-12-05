@@ -1,0 +1,98 @@
+
+> catraca@1.0.0 gates
+> node scripts/runGate.mjs test-integration test/integration/dashboard.test.ts
+
+node.exe :  Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-41444_default Creating 
+No C:\Program Files\nodejs\npm.ps1:29 caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network desafi...fault Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-41444_default Creating 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-41444_default Created 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-41444_default Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-41444-db-test-1 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-41444-db-test-1 Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-41444-db-test-1 Starting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-41444-db-test-1 Started 
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 793B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 103B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 6.12kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+#6 DONE 0.1s
+
+#7 [3/5] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [2/5] WORKDIR /app
+#8 CACHED
+
+#9 [4/5] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:a2d2946d6ef025e1672be1d3bf35c2217e99f7ea5765a7ce934269544f3e8798 0.0s done
+#11 exporting config sha256:2784c469b29a5b672224140252ce5e0ab3c333448c99dd001b2f301a778c8845
+#11 exporting config sha256:2784c469b29a5b672224140252ce5e0ab3c333448c99dd001b2f301a778c8845 0.0s done
+#11 exporting attestation manifest sha256:5674ffc1d9cefd9d76543b6366dfa5a94be288f93abdb67e9cc5a6ec6dcb6bf1 0.0s done
+#11 exporting manifest list sha256:0f00e5ab79c193b24fc10acbf3a6e0ae575a354be21ebd8fb6ce57358016979c 0.0s done
+#11 naming to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local done
+#11 unpacking to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local 0.0s done
+#11 DONE 0.2s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Built 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-41444-db-test-1 Waiting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-41444-db-test-1 Healthy 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-41444-gates-run-d1ea0e4e321e Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-41444-gates-run-d1ea0e4e321e Created 
+
+=== [test-integration] Testes de integração (node:test, Postgres real) ===
+▶ painel na página de gestão (/organizador/eventos/:id)
+  ✔ a gestão do dono mostra a seção Painel depois do Check-in, com os seis rótulos na ordem, em rascunho, publicado e cancelado (AC-F06-01) (86.747511ms)
+  ✔ o painel aparece na resposta do check-in e nas recusas da edição (AC-F06-01) (25.780942ms)
+  ✔ o painel aparece nas recusas da edição e da publicação de evento cancelado (409) (217.113063ms)
+  ✔ evento sem vendas mostra zeros, Vagas disponíveis igual à lotação e Receita R$ 0,00 (AC-F06-05) (20.108721ms)
+  ✔ Confirmados inclui os que têm check-in, Check-ins só confirmados com check-in, Pendentes os pendentes e Vagas disponíveis segue a R05 (AC-F06-02) (262.327701ms)
+  ✔ Receita soma só os confirmados pelo preço pago, com espaço comum; pendente, recusado, cancelado e estornado não entram (AC-F06-03) (264.837158ms)
+  ✔ com dois confirmados a R$ 100,00 e um depois da mudança para R$ 150,00, a Receita é R$ 350,00 (AC-F06-04) (426.899811ms)
+  ✔ em evento cancelado Vagas disponíveis é 0 e, com a conversão dos ingressos, a Receita volta a R$ 0,00 (AC-F06-02, AC-F06-03) (207.5384ms)
+  ✔ o painel vem de uma só consulta agregada, qualquer que seja o número de ingressos (103.671862ms)
+  ✔ loadDashboardCounts devolve null para id mal formado sem consultar e para evento de outro organizador, e a gestão não é montada sem o dono (A4) (70.349258ms)
+✔ painel na página de gestão (/organizador/eventos/:id) (2295.394696ms)
+ℹ tests 10
+ℹ suites 1
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3418.167582
+
+Resumo dos gates:
+  ✓ test-integration
+EXIT=0

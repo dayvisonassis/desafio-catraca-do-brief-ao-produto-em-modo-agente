@@ -1,0 +1,84 @@
+# Funções dos `verify` do contrato da F06 (convenções do contrato, seção "Convenções dos verify").
+R="<repo>"
+W="<scratch>/work"
+mkdir -p "$W"
+WEB="${WEB:-http://localhost:3000}"
+API="${API:-http://localhost:3000}"
+KEY="catr…"  # chave de parceiro do README, mascarada
+FUT="$(date -d '+1 month' +%Y-%m-%dT21:00)"
+HORA="${HORA:-$(date +%H%M%S)}"
+STATE="$W/state.env"
+
+ts() { date +%H:%M:%S.%3N; }
+log() { echo "[$(ts)] $*"; }
+
+psql() { docker compose -f "$R/docker-compose.yml" --project-directory "$R" exec -T db psql -U catraca -d catraca -tAc "$1" | tr -d '\r'; }
+
+login() { # login <jar> <email>
+  curl -s -c "$W/$1" -o /dev/null -w "%{http_code}\n" -d "email=$(echo "$2" | sed 's/@/%40/')&senha=catraca123" "$WEB/entrar"
+}
+
+# novo <jar> <nome> <lotação> <preço>  → imprime "code redirect" e define NEWID
+novo() {
+  local out
+  out=$(curl -s -b "$W/$1" -o /dev/null -w "%{http_code} %{redirect_url}" --data-urlencode "nome=$2" --data-urlencode "inicio=$FUT" -d "local=Bar+do+Z%C3%A9" --data-urlencode "lotacao=$3" --data-urlencode "preco=$4" "$WEB/organizador/eventos")
+  echo "novo \"$2\" $3 $4 ($1) → $out" >&2
+  NEWID=$(echo "$out" | sed -E 's#.*/organizador/eventos/([^?]*)\?.*#\1#')
+}
+publicar() { # publicar <jar> <ev>
+  local out; out=$(curl -s -b "$W/$1" -o /dev/null -w "%{http_code}" -X POST "$WEB/organizador/eventos/$2/publicar")
+  echo "publicar $2 ($1) → $out" >&2
+}
+# editar <ev> <nome> <lotação> <preço> [jar]
+editar() {
+  curl -s -b "$W/${5:-a.jar}" -o "$W/e.html" -w "%{http_code} %{redirect_url}\n" --data-urlencode "nome=$2" --data-urlencode "inicio=$FUT" -d "local=Bar+do+Z%C3%A9" --data-urlencode "lotacao=$3" --data-urlencode "preco=$4" "$WEB/organizador/eventos/$1/editar"
+}
+comprar() { # comprar <jar> <ev> <cartão>
+  curl -s -b "$W/$1" -o /dev/null -w "%{http_code}\n" -d "cartao=$3" "$WEB/eventos/$2/comprar"
+}
+ultimo_codigo() { psql "select code from tickets where event_id = '$1' order by created_at desc limit 1"; }
+buy() { # buy <ev> <email> <cartão> → corpo e status em linhas separadas
+  curl -s -w '\n%{http_code}\n' -X POST "$API/api/partner/events/$1/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d "{\"buyerEmail\":\"$2\",\"cardNumber\":\"$3\"}"
+}
+ticket_api() { curl -s -H "X-Api-Key: $KEY" "$API/api/partner/tickets/$1"; echo; }
+checkin() { # checkin <ev> <código> [jar]
+  curl -s -b "$W/${3:-a.jar}" -o "$W/ci.html" -w "%{http_code}\n" --data-urlencode "codigo=$2" "$WEB/organizador/eventos/$1/checkin"
+}
+msg_checkin() { grep -o 'class="checkin-result"[^>]*><strong>[^<]*' "$W/ci.html" | sed 's/.*<strong>//'; }
+gestao() { # gestao <ev> [jar]
+  curl -s -b "$W/${2:-a.jar}" -o "$W/g.html" -w "%{http_code}\n" "$WEB/organizador/eventos/$1"
+}
+painel() { # painel <arquivo>
+  grep -o '<dt>[^<]*</dt><dd data-metric="[a-z_]*">[^<]*</dd>' "$1" | sed -E 's#<dt>([^<]*)</dt><dd[^>]*>([^<]*)</dd>#\1: \2#'
+}
+# painel_de <ev> → gestao + painel numa linha "⟨…⟩" e as linhas cruas
+painel_de() {
+  local code; code=$(gestao "$1" "${2:-a.jar}")
+  echo "gestao $1 → $code"
+  painel "$W/g.html"
+}
+receita() { # receita <arquivo> <valor>
+  local a b
+  a=$(grep -c "data-metric=\"revenue\">R\\$ $2</dd>" "$1")
+  b=$(LC_ALL=C grep -c "$(printf '\302\240')" "$1")
+  echo "receita $2 → $a e $b"
+}
+vagas() {
+  curl -s -H "X-Api-Key: $KEY" "$API/api/partner/events" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const e=JSON.parse(s).find(x=>x.id===process.argv[1]);console.log(e?e.availableSeats:"ausente")})' "$1"
+}
+# espera <código> <status> <limite s> → imprime o tempo decorrido
+espera() {
+  local start=$(date +%s.%N) st
+  while :; do
+    st=$(psql "select status from tickets where code = '$1'")
+    local now=$(date +%s.%N)
+    local el=$(echo "$now - $start" | awk '{print $1-$3}' 2>/dev/null)
+    el=$(node -e "console.log(($now-$start).toFixed(2))")
+    if [ "$st" = "$2" ]; then echo "  $1 → $st após ${el}s de espera"; return 0; fi
+    if node -e "process.exit(($now-$start) > $3 ? 0 : 1)"; then echo "  $1 ainda $st após ${el}s (limite $3 s)"; return 1; fi
+    sleep 0.5
+  done
+}
+save() { echo "$1=$2" >> "$STATE"; }
+agora() { date +%s.%N; }
+desde() { node -e "console.log(($(date +%s.%N)-$1).toFixed(2))"; }

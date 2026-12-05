@@ -1,0 +1,672 @@
+===== s1.sh =====
+[19:20:04.797] HORA=192004 FUT=2027-01-05T21:00
+login A → 303
+login B → 303
+login P → 303
+
+[19:20:05.708] ### dashboard-labels
+novo "Painel 192004" 10 80,00 (a.jar) → 303 http://localhost:3000/organizador/eventos/evt_27uiihr6lngm2j43?aviso=criado
+publicar evt_27uiihr6lngm2j43 (a.jar) → 303
+novo "Rascunho 192004" 10 80,00 (a.jar) → 303 http://localhost:3000/organizador/eventos/evt_acqqg2ua3qk7xza4?aviso=criado
+gestao $EV → 200
+<h2>Painel</h2> em g.html: 1
+ordem das seções:
+id="check-in"
+id="painel"
+painel g.html:
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 10
+Receita: R$ 0,00
+Estornados: 0
+(linhas: 6)
+gestao $EVD → 200
+painel g.html:
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 10
+Receita: R$ 0,00
+Estornados: 0
+Estado: <strong class="status">Rascunho
+checkin $EV ZZZZZZZZ → 200 mensagem: Ingresso inválido para este evento
+painel ci.html:
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 10
+Receita: R$ 0,00
+Estornados: 0
+editar $EV lotação abc → 422 
+painel e.html:
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 10
+Receita: R$ 0,00
+Estornados: 0
+
+[19:20:08.061] ### dashboard-empty
+novo "Vazio 192004" 7 25,00 (a.jar) → 303 http://localhost:3000/organizador/eventos/evt_g4ffgvvhm3uxdg5t?aviso=criado
+gestao $EV0 → 200
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 7
+Receita: R$ 0,00
+Estornados: 0
+receita 0,00 → 1 e 0
+Estado: <strong class="status">Rascunho
+publicar evt_g4ffgvvhm3uxdg5t (a.jar) → 303
+gestao $EV0 → 200
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 7
+Receita: R$ 0,00
+Estornados: 0
+receita 0,00 → 1 e 0
+Estado: <strong class="status">Publicado
+
+===== s2.sh =====
+[19:20:57.067] ### dashboard-labels — evento cancelado pelo banco
+psql update events set status='cancelled' → UPDATE 1
+gestao $EV → 200
+Estado: <strong class="status">Cancelado
+id="check-in"
+id="painel"
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 0,00
+Estornados: 0
+(linhas: 6)
+
+===== s3.sh =====
+[19:21:12.140] ### dashboard-counts
+novo "Contagem 192112" 10 80,00 (a.jar) → 303 http://localhost:3000/organizador/eventos/evt_5yxgf7qkzwuuog6v?aviso=criado
+publicar evt_5yxgf7qkzwuuog6v (a.jar) → 303
+P compra K1 (0001) → 303
+P compra K2 (0001) → 303
+P compra K3 (0001) → 303
+P compra K4 (0002) → 303
+[19:21:15.708] K1=W833R87K K2=LDGUU9AL K3=MDB74ALL K4=869MJ3ED
+  W833R87K → confirmed após 2.23s de espera
+  LDGUU9AL → confirmed após 0.62s de espera
+  MDB74ALL → confirmed após 0.75s de espera
+  869MJ3ED → declined após 0.72s de espera
+checkin $EV K1 → 200 mensagem: Entrada liberada
+P compra K5 (0003) → 303
+[19:21:22.190] K5=6K5PZGYU (compra respondida)
+gestao evt_5yxgf7qkzwuuog6v → 200
+Confirmados: 3
+Pendentes: 1
+Check-ins: 1
+Vagas disponíveis: 6
+Receita: R$ 240,00
+Estornados: 0
+confirmed|f|2
+confirmed|t|1
+declined|f|1
+pending|f|1
+psql refund K1 → UPDATE 1
+gestao evt_5yxgf7qkzwuuog6v → 200
+Confirmados: 2
+Pendentes: 1
+Check-ins: 0
+Vagas disponíveis: 7
+Receita: R$ 160,00
+Estornados: 1
+status K5 agora: pending — 2 s depois da compra de K5
+
+[19:21:24.828] ### dashboard-revenue
+novo "Receita 192112" 10 100,00 (a.jar) → 303 http://localhost:3000/organizador/eventos/evt_5mlibgwcvygtmhnd?aviso=criado
+publicar evt_5mlibgwcvygtmhnd (a.jar) → 303
+P compra R3 (0001) → 303
+P compra R4 (0001) → 303
+P compra R2 (0002) → 303
+[19:21:27.522] R3=KXC38EKN R4=THAYZHSA R2=SA2EKLUU
+  KXC38EKN → confirmed após 2.37s de espera
+  THAYZHSA → confirmed após 0.84s de espera
+  SA2EKLUU → declined após 0.70s de espera
+P compra R1 (0003) → 303
+[19:21:33.157] R1=L6DR9TGT
+gestao evt_5mlibgwcvygtmhnd → 200
+Confirmados: 2
+Pendentes: 1
+Check-ins: 0
+Vagas disponíveis: 7
+Receita: R$ 200,00
+Estornados: 0
+receita 200,00 → 1 e 0
+psql refund R3 → UPDATE 1
+gestao evt_5mlibgwcvygtmhnd → 200
+Confirmados: 1
+Pendentes: 1
+Check-ins: 0
+Vagas disponíveis: 8
+Receita: R$ 100,00
+Estornados: 1
+psql cancel R1 → UPDATE 1
+gestao evt_5mlibgwcvygtmhnd → 200
+Confirmados: 1
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 9
+Receita: R$ 100,00
+Estornados: 1
+psql refund R4 → UPDATE 1
+gestao evt_5mlibgwcvygtmhnd → 200
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 10
+Receita: R$ 0,00
+Estornados: 2
+receita 0,00 → 1 e 0
+(R1 cancelado 3 s depois da compra)
+KXC38EKN|refunded|10000
+THAYZHSA|refunded|10000
+SA2EKLUU|declined|10000
+L6DR9TGT|cancelled|10000
+
+===== s4.sh =====
+[19:21:50.060] ### dashboard-price-history
+novo "Preço 192150" 3 100,00 (a.jar) → 303 http://localhost:3000/organizador/eventos/evt_4xrmvlgu4ars3m3c?aviso=criado
+publicar evt_4xrmvlgu4ars3m3c (a.jar) → 303
+P compra P1 (0001) → 303
+P compra P2 (0001) → 303
+  J5XUHVVS → confirmed após 2.11s de espera
+  XFY7LYJM → confirmed após 0.68s de espera
+gestao evt_4xrmvlgu4ars3m3c → 200
+Confirmados: 2
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 1
+Receita: R$ 200,00
+Estornados: 0
+editar $EVP preço 150,00 → 303 http://localhost:3000/organizador/eventos/evt_4xrmvlgu4ars3m3c?aviso=salvo
+gestao evt_4xrmvlgu4ars3m3c → 200
+Confirmados: 2
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 1
+Receita: R$ 200,00
+Estornados: 0
+P compra P3 (0001) → 303
+  BLBFKE6C → confirmed após 4.90s de espera
+gestao evt_4xrmvlgu4ars3m3c → 200
+Confirmados: 3
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 350,00
+Estornados: 0
+receita 350,00 → 1 e 0
+10000
+10000
+15000
+
+[19:22:02.379] ### dashboard-cancelled-event
+novo "Cancelado 192150" 5 40,00 (a.jar) → 303 http://localhost:3000/organizador/eventos/evt_cjeb6svab6gafhdi?aviso=criado
+publicar evt_cjeb6svab6gafhdi (a.jar) → 303
+P compra X1 (0001) → 303
+P compra X2 (0001) → 303
+  RKYYAB2G → confirmed após 3.67s de espera
+  2MKQ23T2 → confirmed após 0.59s de espera
+P compra X3 (0003) → 303
+[19:22:09.640] X3=NG93XK8K
+psql cancel event → UPDATE 1
+gestao $EVC → 200
+Estado: <strong class="status">Cancelado</strong>
+<h2>Painel</h2>
+Confirmados: 2
+Pendentes: 1
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 80,00
+Estornados: 0
+status X3: pending (2 s depois da compra)
+psql pendentes→cancelled → UPDATE 1
+psql confirmados→refunded → UPDATE 2
+gestao evt_cjeb6svab6gafhdi → 200
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 0,00
+Estornados: 2
+RKYYAB2G|refunded
+2MKQ23T2|refunded
+NG93XK8K|cancelled
+
+===== s5.sh =====
+[19:22:52.947] ### dashboard-isolation
+novo "Isolado 192252" 4 30,00 (a.jar) → 303 http://localhost:3000/organizador/eventos/evt_mcvzld7cz6c7qhht?aviso=criado
+publicar evt_mcvzld7cz6c7qhht (a.jar) → 303
+P compra (0001) → 303
+  U9UUZ5AZ → confirmed após 3.20s de espera
+painel (A):
+gestao evt_mcvzld7cz6c7qhht → 200
+Confirmados: 1
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 3
+Receita: R$ 30,00
+Estornados: 0
+gestao $EV b.jar → 404
+  'Evento não encontrado': 1; ocorrências (devem ser 0):
+   id="painel"            0
+   data-metric            0
+   Confirmados            0
+   Vagas disponíveis     0
+   Receita                0
+   Estornados             0
+   Isolado 192252         0
+  painel g.html → []
+B checkin → 404
+  data-metric=0 nome=0
+B editar (válido) → 404
+  data-metric=0 nome=0
+B publicar → 404
+  data-metric=0 nome=0
+lotação no banco: 4
+lista de B contém o nome? 0
+novo "Evento de B 192252" 2 50,00 (b.jar) → 303 http://localhost:3000/organizador/eventos/evt_h4oivlukfon2juty?aviso=criado
+publicar evt_h4oivlukfon2juty (b.jar) → 303
+painel (B, $EVB):
+gestao evt_h4oivlukfon2juty → 200
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 2
+Receita: R$ 0,00
+Estornados: 0
+gestao $EV p.jar → 403
+  'Acesso restrito a organizadores': 1 data-metric=0 nome=0
+sem cookie → 303 http://localhost:3000/entrar?next=%2Forganizador%2Feventos%2Fevt_mcvzld7cz6c7qhht
+painel (A) de novo:
+gestao evt_mcvzld7cz6c7qhht → 200
+Confirmados: 1
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 3
+Receita: R$ 30,00
+Estornados: 0
+
+===== s6.sh =====
+[19:23:31.154] ### xf11-capacity-edit
+novo "Lotacao 192331" 3 60,00 (a.jar) → 303 http://localhost:3000/organizador/eventos/evt_sx7osmjzazqurt6m?aviso=criado
+publicar evt_sx7osmjzazqurt6m (a.jar) → 303
+P compra Q1 (0001) → 303
+P compra Q2 (0001) → 303
+  THAFNXS5 → confirmed após 3.14s de espera
+  S5EU3Z4M → confirmed após 0.48s de espera
+gestao evt_sx7osmjzazqurt6m → 200
+Confirmados: 2
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 1
+Receita: R$ 120,00
+Estornados: 0
+vagas $EVK → 1
+editar lotação 6 → 303 http://localhost:3000/organizador/eventos/evt_sx7osmjzazqurt6m?aviso=salvo
+gestao evt_sx7osmjzazqurt6m → 200
+Confirmados: 2
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 4
+Receita: R$ 120,00
+Estornados: 0
+vagas $EVK → 4
+editar lotação 1 → 422 
+  e.html contém a mensagem: 1
+  painel e.html:
+Confirmados: 2
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 4
+Receita: R$ 120,00
+Estornados: 0
+capacity no banco → 6
+vagas $EVK → 4
+editar lotação 2 → 303 http://localhost:3000/organizador/eventos/evt_sx7osmjzazqurt6m?aviso=salvo
+gestao evt_sx7osmjzazqurt6m → 200
+Confirmados: 2
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 120,00
+Estornados: 0
+vagas $EVK → 0
+
+===== s7.sh =====
+[19:24:03.681] ### xf12-edit-purchase-dashboard (E1)
+novo "E1 192403" 2 100,00 (a.jar) → 303 http://localhost:3000/organizador/eventos/evt_who6uqxkzf2k5bpp?aviso=criado
+publicar evt_who6uqxkzf2k5bpp (a.jar) → 303
+gestao evt_who6uqxkzf2k5bpp → 200
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 2
+Receita: R$ 0,00
+Estornados: 0
+conta nova N → 303
+N compra C1 (0001) → 303
+[19:24:04.670] C1=PRDYDULS
+  PRDYDULS → confirmed após 2.96s de espera
+  (C1 confirmed 3.66 s depois da resposta da compra)
+gestao evt_who6uqxkzf2k5bpp → 200
+Confirmados: 1
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 1
+Receita: R$ 100,00
+Estornados: 0
+buy T2 (0004) → {"ticketId":"tkt_efgndqgul6vmjanu","code":"VQ88EEFS","status":"pending"} 202 
+gestao evt_who6uqxkzf2k5bpp → 200
+Confirmados: 1
+Pendentes: 1
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 100,00
+Estornados: 0
+vagas $E1 → 0
+  (lido 0.62 s depois da compra de T2; T2 no banco: pending)
+[19:24:09.307] esperando 45 s desde a compra de T2…
+  t+1.83s T2=pending
+  t+5.02s T2=pending
+  t+8.25s T2=pending
+  t+11.51s T2=pending
+  t+14.73s T2=pending
+  t+17.99s T2=pending
+  t+21.21s T2=pending
+  t+24.43s T2=pending
+  t+27.63s T2=pending
+  t+30.95s T2=pending
+  t+34.15s T2=pending
+  t+37.33s T2=declined
+  t+40.57s T2=declined
+  t+43.78s T2=declined
+consulta $T2 (t+46.54s) → {"ticketId":"tkt_efgndqgul6vmjanu","code":"VQ88EEFS","eventId":"evt_who6uqxkzf2k5bpp","status":"declined","checkedIn":false}
+gestao evt_who6uqxkzf2k5bpp → 200
+Confirmados: 1
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 1
+Receita: R$ 100,00
+Estornados: 0
+vagas $E1 → 1
+buy T3 (0001) → {"ticketId":"tkt_dmcr3jki64fnt6ua","code":"4DV4ZTUK","status":"pending"} 202 
+  4DV4ZTUK → confirmed após 2.96s de espera
+  (T3 confirmed 3.39 s depois da resposta)
+gestao evt_who6uqxkzf2k5bpp → 200
+Confirmados: 2
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 200,00
+Estornados: 0
+editar lotação 1 → 422 
+  mensagem: 1
+Confirmados: 2
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 200,00
+Estornados: 0
+editar lotação 3 preço 150,00 → 303 http://localhost:3000/organizador/eventos/evt_who6uqxkzf2k5bpp?aviso=salvo
+gestao evt_who6uqxkzf2k5bpp → 200
+Confirmados: 2
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 1
+Receita: R$ 200,00
+Estornados: 0
+buy T4 (0001) → {"ticketId":"tkt_j46zizhzoqtdakev","code":"CVFMN2G2","status":"pending"} 202 
+  CVFMN2G2 → confirmed após 3.23s de espera
+  (T4 confirmed 3.69 s depois da resposta)
+gestao evt_who6uqxkzf2k5bpp → 200
+Confirmados: 3
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 350,00
+Estornados: 0
+receita 350,00 → 1 e 0
+web|confirmed|10000
+api|declined|10000
+api|confirmed|10000
+api|confirmed|15000
+
+===== s8.sh =====
+[19:25:28.209] ### xf14-checkin-dashboard (E1=evt_who6uqxkzf2k5bpp, C1=PRDYDULS, C2=VQ88EEFS)
+recarregar:
+gestao evt_who6uqxkzf2k5bpp → 200
+Confirmados: 3
+Pendentes: 0
+Check-ins: 1
+Vagas disponíveis: 0
+Receita: R$ 350,00
+Estornados: 0
+checkin $E1 C1 de novo → 200 mensagem: Ingresso já utilizado
+Confirmados: 3
+Pendentes: 0
+Check-ins: 1
+Vagas disponíveis: 0
+Receita: R$ 350,00
+Estornados: 0
+checkin $E1 C2 → 200 mensagem: Ingresso não confirmado
+Confirmados: 3
+Pendentes: 0
+Check-ins: 1
+Vagas disponíveis: 0
+Receita: R$ 350,00
+Estornados: 0
+checkin $E1 ZZZZZZZZ → 200 mensagem: Ingresso inválido para este evento
+Confirmados: 3
+Pendentes: 0
+Check-ins: 1
+Vagas disponíveis: 0
+Receita: R$ 350,00
+Estornados: 0
+psql count checked_in → 1
+
+===== s7b.sh =====
+[19:25:34.178] ### xf12-edit-purchase-dashboard (E1b)
+novo "E1b 192534" 2 100,00 (a.jar) → 303 http://localhost:3000/organizador/eventos/evt_mjzatmamxgcjfek4?aviso=criado
+publicar evt_mjzatmamxgcjfek4 (a.jar) → 303
+gestao evt_mjzatmamxgcjfek4 → 200
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 2
+Receita: R$ 0,00
+Estornados: 0
+conta nova N → 303
+N compra C1 (0001) → 303
+[19:25:35.204] C1=2UZ9H4DW
+  2UZ9H4DW → confirmed após 2.98s de espera
+  (C1 confirmed 3.70 s depois da resposta da compra)
+gestao evt_mjzatmamxgcjfek4 → 200
+Confirmados: 1
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 1
+Receita: R$ 100,00
+Estornados: 0
+buy T2 (0004) → {"ticketId":"tkt_ljpaeidkhrsb6cge","code":"LNVG2EAK","status":"pending"} 202 
+gestao evt_mjzatmamxgcjfek4 → 200
+Confirmados: 1
+Pendentes: 1
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 100,00
+Estornados: 0
+vagas $E1 → 0
+  (lido 0.65 s depois da compra de T2; T2 no banco: pending)
+[19:25:40.024] esperando 45 s desde a compra de T2…
+  t+1.85s T2=pending
+  t+5.09s T2=pending
+  t+8.27s T2=pending
+  t+11.48s T2=pending
+  t+14.69s T2=pending
+  t+17.88s T2=pending
+  t+21.16s T2=pending
+  t+24.38s T2=pending
+  t+27.57s T2=pending
+  t+30.75s T2=pending
+  t+33.96s T2=pending
+  t+37.21s T2=declined
+  t+40.45s T2=declined
+  t+43.65s T2=declined
+consulta $T2 (t+46.39s) → {"ticketId":"tkt_ljpaeidkhrsb6cge","code":"LNVG2EAK","eventId":"evt_mjzatmamxgcjfek4","status":"declined","checkedIn":false}
+gestao evt_mjzatmamxgcjfek4 → 200
+Confirmados: 1
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 1
+Receita: R$ 100,00
+Estornados: 0
+vagas $E1 → 1
+buy T3 (0001) → {"ticketId":"tkt_dcduiyn2ja7g67uc","code":"XJ6WDD2P","status":"pending"} 202 
+  XJ6WDD2P → confirmed após 3.00s de espera
+  (T3 confirmed 3.41 s depois da resposta)
+gestao evt_mjzatmamxgcjfek4 → 200
+Confirmados: 2
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 200,00
+Estornados: 0
+editar lotação 1 → 422 
+  mensagem: 1
+Confirmados: 2
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 200,00
+Estornados: 0
+editar lotação 3 preço 150,00 → 303 http://localhost:3000/organizador/eventos/evt_mjzatmamxgcjfek4?aviso=salvo
+gestao evt_mjzatmamxgcjfek4 → 200
+Confirmados: 2
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 1
+Receita: R$ 200,00
+Estornados: 0
+buy T4 (0001) → {"ticketId":"tkt_4c7o5wvsm4kqiqec","code":"J8VMSTJ7","status":"pending"} 202 
+  J8VMSTJ7 → confirmed após 3.04s de espera
+  (T4 confirmed 3.46 s depois da resposta)
+gestao evt_mjzatmamxgcjfek4 → 200
+Confirmados: 3
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 350,00
+Estornados: 0
+receita 350,00 → 1 e 0
+web|confirmed|10000
+api|declined|10000
+api|confirmed|10000
+api|confirmed|15000
+
+===== s8b.sh =====
+[19:26:37.932] ### xf14-checkin-dashboard (E1=evt_mjzatmamxgcjfek4, C1=2UZ9H4DW, C2=LNVG2EAK)
+checkin $E1 C1 → 200 mensagem: Entrada liberada
+Confirmados: 3
+Pendentes: 0
+Check-ins: 1
+Vagas disponíveis: 0
+Receita: R$ 350,00
+Estornados: 0
+recarregar:
+gestao evt_mjzatmamxgcjfek4 → 200
+Confirmados: 3
+Pendentes: 0
+Check-ins: 1
+Vagas disponíveis: 0
+Receita: R$ 350,00
+Estornados: 0
+checkin $E1 C1 de novo → 200 mensagem: Ingresso já utilizado
+Confirmados: 3
+Pendentes: 0
+Check-ins: 1
+Vagas disponíveis: 0
+Receita: R$ 350,00
+Estornados: 0
+checkin $E1 C2 → 200 mensagem: Ingresso não confirmado
+Confirmados: 3
+Pendentes: 0
+Check-ins: 1
+Vagas disponíveis: 0
+Receita: R$ 350,00
+Estornados: 0
+checkin $E1 ZZZZZZZZ → 200 mensagem: Ingresso inválido para este evento
+Confirmados: 3
+Pendentes: 0
+Check-ins: 1
+Vagas disponíveis: 0
+Receita: R$ 350,00
+Estornados: 0
+psql count checked_in → 1
+
+===== s9.sh =====
+[19:26:51.489] ### xf13-api-burst-dashboard
+novo "E4 192651" 5 10,00 (a.jar) → 303 http://localhost:3000/organizador/eventos/evt_2o5f5vaj4giqxaok?aviso=criado
+publicar evt_2o5f5vaj4giqxaok (a.jar) → 303
+[19:26:51.787] rajada de 30 compras simultâneas em evt_2o5f5vaj4giqxaok
+      5 202
+     25 409
+[19:26:53.278] fim da rajada
+  t+0.36s painel: Confirmados: 0;Pendentes: 5;Check-ins: 0;Vagas disponíveis: 0;Receita: R$ 0,00;Estornados: 0;
+  t+1.73s painel: Confirmados: 2;Pendentes: 3;Check-ins: 0;Vagas disponíveis: 0;Receita: R$ 20,00;Estornados: 0;
+  t+3.07s painel: Confirmados: 5;Pendentes: 0;Check-ins: 0;Vagas disponíveis: 0;Receita: R$ 50,00;Estornados: 0;
+  → painel final em até 3.19 s
+Confirmados: 5
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 50,00
+Estornados: 0
+  status no banco: confirmed:5 
+novo "E5 192651" 5 10,00 (a.jar) → 303 http://localhost:3000/organizador/eventos/evt_f75te46cji3mxjlc?aviso=criado
+publicar evt_f75te46cji3mxjlc (a.jar) → 303
+[19:26:57.307] rajada de 30 compras simultâneas em evt_f75te46cji3mxjlc
+      5 202
+     25 409
+[19:26:58.666] fim da rajada
+  t+0.29s painel: Confirmados: 0;Pendentes: 5;Check-ins: 0;Vagas disponíveis: 0;Receita: R$ 0,00;Estornados: 0;
+  t+1.62s painel: Confirmados: 1;Pendentes: 4;Check-ins: 0;Vagas disponíveis: 0;Receita: R$ 10,00;Estornados: 0;
+  t+2.96s painel: Confirmados: 5;Pendentes: 0;Check-ins: 0;Vagas disponíveis: 0;Receita: R$ 50,00;Estornados: 0;
+  → painel final em até 3.09 s
+Confirmados: 5
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 0
+Receita: R$ 50,00
+Estornados: 0
+  status no banco: confirmed:5 
+TA=tkt_iizx7de5hr3bgjrn CA=53YQE2GE
+checkin $E4 CA → 200 mensagem: Entrada liberada
+Confirmados: 5
+Pendentes: 0
+Check-ins: 1
+Vagas disponíveis: 0
+Receita: R$ 50,00
+Estornados: 0
+consulta $TA → {"ticketId":"tkt_iizx7de5hr3bgjrn","code":"53YQE2GE","eventId":"evt_2o5f5vaj4giqxaok","status":"confirmed","checkedIn":true}
+novo "E6 192651" 2 20,00 (a.jar) → 303 http://localhost:3000/organizador/eventos/evt_oxsksxhg6twt57g7?aviso=criado
+publicar evt_oxsksxhg6twt57g7 (a.jar) → 303
+buy E6 (0002) → {"ticketId":"tkt_or3xtswftxkrnkqn","code":"NX7HFQNR","status":"pending"} 202 
+consulta $TD (t+3.53s) → {"ticketId":"tkt_or3xtswftxkrnkqn","code":"NX7HFQNR","eventId":"evt_oxsksxhg6twt57g7","status":"declined","checkedIn":false}
+checkin $E6 CD → 200 mensagem: Ingresso não confirmado
+Confirmados: 0
+Pendentes: 0
+Check-ins: 0
+Vagas disponíveis: 2
+Receita: R$ 0,00
+Estornados: 0
+

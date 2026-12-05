@@ -48,12 +48,12 @@
     },
     "F06": {
       "name": "Painel do evento",
-      "state": "PENDING_EVALUATION",
-      "status": "aguardando avaliação",
+      "state": "CLEAN",
+      "status": "concluída",
       "attempt": 0,
-      "lastEvaluationReport": null,
-      "lastEvaluatedCommit": null,
-      "updatedAt": "2026-12-05T22:16:18Z"
+      "lastEvaluationReport": "docs/F06-painel-do-evento/avaliacoes/2026-12-05T2217Z-d21d46b.md",
+      "lastEvaluatedCommit": "d21d46b4ea92e908cc0aec9bb5b7aa140c46fe43",
+      "updatedAt": "2026-12-05T22:30:01Z"
     },
     "F07": {
       "name": "Cancelamento de evento",

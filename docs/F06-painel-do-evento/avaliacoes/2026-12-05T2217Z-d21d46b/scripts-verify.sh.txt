@@ -1,0 +1,206 @@
+source "<scratch>/lib.sh"
+: > "$STATE"
+log "HORA=$HORA FUT=$FUT"
+echo "login A → $(login a.jar organizador.a@catraca.local)"
+echo "login B → $(login b.jar organizador.b@catraca.local)"
+echo "login P → $(login p.jar participante@catraca.local)"
+echo; log "### dashboard-labels"
+novo a.jar "Painel $HORA" 10 80,00; EV=$NEWID; publicar a.jar $EV; save EV_LABELS $EV
+novo a.jar "Rascunho $HORA" 10 80,00; EVD=$NEWID; save EVD $EVD
+echo "gestao \$EV → $(gestao $EV)"
+echo "<h2>Painel</h2> em g.html: $(grep -c '<h2>Painel</h2>' $W/g.html)"
+echo "ordem das seções:"; grep -o 'id="check-in"\|id="painel"' $W/g.html
+echo "painel g.html:"; painel $W/g.html; echo "(linhas: $(painel $W/g.html | wc -l))"
+cp $W/g.html $W/labels-publicado.html
+echo "gestao \$EVD → $(gestao $EVD)"; echo "painel g.html:"; painel $W/g.html
+grep -o 'Estado: <strong class="status">[^<]*' $W/g.html
+echo "checkin \$EV ZZZZZZZZ → $(checkin $EV ZZZZZZZZ) mensagem: $(msg_checkin)"; echo "painel ci.html:"; painel $W/ci.html
+echo "editar \$EV lotação abc → $(editar $EV "Painel $HORA" abc 80,00)"; echo "painel e.html:"; painel $W/e.html
+echo
+log "### dashboard-empty"
+novo a.jar "Vazio $HORA" 7 25,00; EV0=$NEWID; save EV0 $EV0
+echo "gestao \$EV0 → $(gestao $EV0)"; painel $W/g.html; receita $W/g.html "0,00"
+grep -o 'Estado: <strong class="status">[^<]*' $W/g.html
+publicar a.jar $EV0
+echo "gestao \$EV0 → $(gestao $EV0)"; painel $W/g.html; receita $W/g.html "0,00"
+grep -o 'Estado: <strong class="status">[^<]*' $W/g.html
+
+source "<scratch>/lib.sh"
+source "$STATE"
+log "### dashboard-labels — evento cancelado pelo banco"
+echo "psql update events set status='cancelled' → $(psql "update events set status = 'cancelled' where id = '$EV_LABELS'")"
+echo "gestao \$EV → $(gestao $EV_LABELS)"; grep -o 'Estado: <strong class="status">[^<]*' $W/g.html
+grep -o 'id="check-in"\|id="painel"' $W/g.html
+painel $W/g.html; echo "(linhas: $(painel $W/g.html | wc -l))"
+
+source "<scratch>/lib.sh"
+log "### dashboard-counts"
+novo a.jar "Contagem $HORA" 10 80,00; EV=$NEWID; publicar a.jar $EV; save EV_COUNTS $EV
+echo "P compra K1 (0001) → $(comprar p.jar $EV 4000000000000001)"; K1=$(ultimo_codigo $EV)
+echo "P compra K2 (0001) → $(comprar p.jar $EV 4000000000000001)"; K2=$(ultimo_codigo $EV)
+echo "P compra K3 (0001) → $(comprar p.jar $EV 4000000000000001)"; K3=$(ultimo_codigo $EV)
+echo "P compra K4 (0002) → $(comprar p.jar $EV 4000000000000002)"; K4=$(ultimo_codigo $EV)
+log "K1=$K1 K2=$K2 K3=$K3 K4=$K4"
+espera $K1 confirmed 6; espera $K2 confirmed 6; espera $K3 confirmed 6; espera $K4 declined 6
+echo "checkin \$EV K1 → $(checkin $EV $K1) mensagem: $(msg_checkin)"
+echo "P compra K5 (0003) → $(comprar p.jar $EV 4000000000000003)"; K5=$(ultimo_codigo $EV); T5=$(date +%s); log "K5=$K5 (compra respondida)"
+painel_de $EV
+psql "select status, checked_in, count(*) from tickets where event_id = '$EV' group by 1, 2 order by 1, 2"
+echo "psql refund K1 → $(psql "update tickets set status = 'refunded' where code = '$K1'")"
+painel_de $EV
+echo "status K5 agora: $(psql "select status from tickets where code = '$K5'") — $(( $(date +%s) - T5 )) s depois da compra de K5"
+echo
+log "### dashboard-revenue"
+novo a.jar "Receita $HORA" 10 100,00; EVR=$NEWID; publicar a.jar $EVR; save EVR $EVR
+echo "P compra R3 (0001) → $(comprar p.jar $EVR 4000000000000001)"; R3=$(ultimo_codigo $EVR)
+echo "P compra R4 (0001) → $(comprar p.jar $EVR 4000000000000001)"; R4=$(ultimo_codigo $EVR)
+echo "P compra R2 (0002) → $(comprar p.jar $EVR 4000000000000002)"; R2=$(ultimo_codigo $EVR)
+log "R3=$R3 R4=$R4 R2=$R2"
+espera $R3 confirmed 6; espera $R4 confirmed 6; espera $R2 declined 6
+echo "P compra R1 (0003) → $(comprar p.jar $EVR 4000000000000003)"; R1=$(ultimo_codigo $EVR); T1=$(date +%s); log "R1=$R1"
+painel_de $EVR; receita $W/g.html "200,00"
+echo "psql refund R3 → $(psql "update tickets set status = 'refunded' where code = '$R3'")"; painel_de $EVR
+echo "psql cancel R1 → $(psql "update tickets set status = 'cancelled' where code = '$R1'")"; painel_de $EVR
+echo "psql refund R4 → $(psql "update tickets set status = 'refunded' where code = '$R4'")"; painel_de $EVR; receita $W/g.html "0,00"
+echo "(R1 cancelado $(( $(date +%s) - T1 )) s depois da compra)"
+psql "select code, status, price_cents from tickets where event_id = '$EVR' order by created_at"
+
+source "<scratch>/lib.sh"
+log "### dashboard-price-history"
+novo a.jar "Preço $HORA" 3 100,00; EVP=$NEWID; publicar a.jar $EVP; save EVP $EVP
+echo "P compra P1 (0001) → $(comprar p.jar $EVP 4000000000000001)"; P1=$(ultimo_codigo $EVP)
+echo "P compra P2 (0001) → $(comprar p.jar $EVP 4000000000000001)"; P2=$(ultimo_codigo $EVP)
+espera $P1 confirmed 6; espera $P2 confirmed 6
+painel_de $EVP
+echo "editar \$EVP preço 150,00 → $(editar $EVP "Preço $HORA" 3 150,00)"
+painel_de $EVP
+echo "P compra P3 (0001) → $(comprar p.jar $EVP 4000000000000001)"; P3=$(ultimo_codigo $EVP)
+espera $P3 confirmed 6
+painel_de $EVP; receita $W/g.html "350,00"
+psql "select price_cents from tickets where event_id = '$EVP' order by created_at"
+echo
+log "### dashboard-cancelled-event"
+novo a.jar "Cancelado $HORA" 5 40,00; EVC=$NEWID; publicar a.jar $EVC; save EVC $EVC
+echo "P compra X1 (0001) → $(comprar p.jar $EVC 4000000000000001)"; X1=$(ultimo_codigo $EVC)
+echo "P compra X2 (0001) → $(comprar p.jar $EVC 4000000000000001)"; X2=$(ultimo_codigo $EVC)
+espera $X1 confirmed 6; espera $X2 confirmed 6
+echo "P compra X3 (0003) → $(comprar p.jar $EVC 4000000000000003)"; X3=$(ultimo_codigo $EVC); T3=$(date +%s); log "X3=$X3"
+echo "psql cancel event → $(psql "update events set status = 'cancelled' where id = '$EVC'")"
+echo "gestao \$EVC → $(gestao $EVC)"
+grep -o 'Estado: <strong class="status">Cancelado</strong>' $W/g.html; grep -o '<h2>Painel</h2>' $W/g.html
+painel $W/g.html
+echo "status X3: $(psql "select status from tickets where code = '$X3'") ($(( $(date +%s) - T3 )) s depois da compra)"
+echo "psql pendentes→cancelled → $(psql "update tickets set status = 'cancelled' where event_id = '$EVC' and status = 'pending'")"
+echo "psql confirmados→refunded → $(psql "update tickets set status = 'refunded' where event_id = '$EVC' and status = 'confirmed'")"
+painel_de $EVC
+psql "select code, status from tickets where event_id = '$EVC' order by created_at"
+
+source "<scratch>/lib.sh"
+log "### dashboard-isolation"
+NOME="Isolado $HORA"
+novo a.jar "$NOME" 4 30,00; EV=$NEWID; publicar a.jar $EV; save EV_ISO $EV
+echo "P compra (0001) → $(comprar p.jar $EV 4000000000000001)"; C=$(ultimo_codigo $EV); espera $C confirmed 6
+echo "painel (A):"; painel_de $EV
+semdados() { # semdados <arquivo>
+  for t in 'id="painel"' 'data-metric' 'Confirmados' 'Vagas disponíveis' 'Receita' 'Estornados' "$NOME"; do printf '   %-22s %s\n' "$t" "$(grep -c "$t" "$1")"; done
+}
+echo "gestao \$EV b.jar → $(gestao $EV b.jar)"
+echo "  'Evento não encontrado': $(grep -c 'Evento não encontrado' $W/g.html); ocorrências (devem ser 0):"; semdados $W/g.html
+echo "  painel g.html → [$(painel $W/g.html)]"
+echo "B checkin → $(curl -s -b $W/b.jar -o $W/x1.html -w "%{http_code}" --data-urlencode "codigo=ZZZZZZZZ" $WEB/organizador/eventos/$EV/checkin)"; echo "  data-metric=$(grep -c data-metric $W/x1.html) nome=$(grep -c "$NOME" $W/x1.html)"
+echo "B editar (válido) → $(curl -s -b $W/b.jar -o $W/x2.html -w "%{http_code}" --data-urlencode "nome=$NOME" --data-urlencode "inicio=$FUT" -d "local=Bar+do+Z%C3%A9" --data-urlencode "lotacao=9" --data-urlencode "preco=30,00" $WEB/organizador/eventos/$EV/editar)"; echo "  data-metric=$(grep -c data-metric $W/x2.html) nome=$(grep -c "$NOME" $W/x2.html)"
+echo "B publicar → $(curl -s -b $W/b.jar -o $W/x3.html -w "%{http_code}" -X POST $WEB/organizador/eventos/$EV/publicar)"; echo "  data-metric=$(grep -c data-metric $W/x3.html) nome=$(grep -c "$NOME" $W/x3.html)"
+echo "lotação no banco: $(psql "select capacity from events where id = '$EV'")"
+echo "lista de B contém o nome? $(curl -s -b $W/b.jar $WEB/organizador | grep -c "$NOME")"
+novo b.jar "Evento de B $HORA" 2 50,00; EVB=$NEWID; publicar b.jar $EVB; save EVB $EVB
+echo "painel (B, \$EVB):"; painel_de $EVB b.jar
+echo "gestao \$EV p.jar → $(gestao $EV p.jar)"; echo "  'Acesso restrito a organizadores': $(grep -c 'Acesso restrito a organizadores' $W/g.html) data-metric=$(grep -c data-metric $W/g.html) nome=$(grep -c "$NOME" $W/g.html)"
+echo "sem cookie → $(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" $WEB/organizador/eventos/$EV)"
+echo "painel (A) de novo:"; painel_de $EV
+
+source "<scratch>/lib.sh"
+log "### xf11-capacity-edit"
+NOME="Lotacao $HORA"
+novo a.jar "$NOME" 3 60,00; EVK=$NEWID; publicar a.jar $EVK; save EVK $EVK
+echo "P compra Q1 (0001) → $(comprar p.jar $EVK 4000000000000001)"; Q1=$(ultimo_codigo $EVK)
+echo "P compra Q2 (0001) → $(comprar p.jar $EVK 4000000000000001)"; Q2=$(ultimo_codigo $EVK)
+espera $Q1 confirmed 6; espera $Q2 confirmed 6
+painel_de $EVK; echo "vagas \$EVK → $(vagas $EVK)"
+echo "editar lotação 6 → $(editar $EVK "$NOME" 6 60,00)"; painel_de $EVK; echo "vagas \$EVK → $(vagas $EVK)"
+echo "editar lotação 1 → $(editar $EVK "$NOME" 1 60,00)"
+echo "  e.html contém a mensagem: $(grep -c 'A lotação não pode ficar menor que as vagas ocupadas (2)' $W/e.html)"
+echo "  painel e.html:"; painel $W/e.html
+echo "capacity no banco → $(psql "select capacity from events where id = '$EVK'")"; echo "vagas \$EVK → $(vagas $EVK)"
+echo "editar lotação 2 → $(editar $EVK "$NOME" 2 60,00)"; painel_de $EVK; echo "vagas \$EVK → $(vagas $EVK)"
+
+source "<scratch>/lib.sh"
+TAG="${1:-E1}"
+log "### xf12-edit-purchase-dashboard ($TAG)"
+NOME="$TAG $HORA"
+novo a.jar "$NOME" 2 100,00; E1=$NEWID; publicar a.jar $E1; save ${TAG}_ID $E1
+painel_de $E1
+echo "conta nova N → $(curl -s -c $W/n.jar -o /dev/null -w "%{http_code}" --data-urlencode "nome=Pessoa Nova" --data-urlencode "email=nova.$TAG.$HORA@example.com" --data-urlencode "senha=segredo1" $WEB/cadastro)"
+echo "N compra C1 (0001) → $(comprar n.jar $E1 4000000000000001)"; T0=$(agora); C1=$(ultimo_codigo $E1); save ${TAG}_C1 $C1; log "C1=$C1"
+espera $C1 confirmed 6; echo "  (C1 confirmed $(desde $T0) s depois da resposta da compra)"
+painel_de $E1
+OUT=$(buy $E1 t2@example.com 4000000000000004); TT2=$(agora); echo "buy T2 (0004) → $(echo "$OUT" | tr '\n' ' ')"
+T2=$(echo "$OUT" | head -1 | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).ticketId))'); C2=$(echo "$OUT" | head -1 | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).code))'); save ${TAG}_T2 $T2; save ${TAG}_C2 $C2
+painel_de $E1; echo "vagas \$E1 → $(vagas $E1)"; echo "  (lido $(desde $TT2) s depois da compra de T2; T2 no banco: $(psql "select status from tickets where code = '$C2'"))"
+log "esperando 45 s desde a compra de T2…"
+while node -e "process.exit(($(date +%s.%N)-$TT2) < 45 ? 0 : 1)"; do
+  st=$(psql "select status from tickets where code = '$C2'"); echo "  t+$(desde $TT2)s T2=$st"; sleep 2.5
+done
+echo "consulta \$T2 (t+$(desde $TT2)s) → $(ticket_api $T2)"
+painel_de $E1; echo "vagas \$E1 → $(vagas $E1)"
+OUT=$(buy $E1 t3@example.com 4000000000000001); TT3=$(agora); echo "buy T3 (0001) → $(echo "$OUT" | tr '\n' ' ')"
+C3=$(echo "$OUT" | head -1 | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).code))')
+espera $C3 confirmed 6; echo "  (T3 confirmed $(desde $TT3) s depois da resposta)"
+painel_de $E1
+echo "editar lotação 1 → $(editar $E1 "$NOME" 1 100,00)"; echo "  mensagem: $(grep -c 'A lotação não pode ficar menor que as vagas ocupadas (2)' $W/e.html)"; painel $W/e.html
+echo "editar lotação 3 preço 150,00 → $(editar $E1 "$NOME" 3 150,00)"; painel_de $E1
+OUT=$(buy $E1 t4@example.com 4000000000000001); TT4=$(agora); echo "buy T4 (0001) → $(echo "$OUT" | tr '\n' ' ')"
+C4=$(echo "$OUT" | head -1 | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).code))')
+espera $C4 confirmed 6; echo "  (T4 confirmed $(desde $TT4) s depois da resposta)"
+painel_de $E1; receita $W/g.html "350,00"
+psql "select channel, status, price_cents from tickets where event_id = '$E1' order by created_at"
+
+source "<scratch>/lib.sh"
+E1="$1"; C1="$2"; C2="$3"; MODE="$4"
+log "### xf14-checkin-dashboard (E1=$E1, C1=$C1, C2=$C2)"
+if [ "$MODE" = "curl" ]; then echo "checkin \$E1 C1 → $(checkin $E1 $C1) mensagem: $(msg_checkin)"; painel $W/ci.html; fi
+echo "recarregar:"; painel_de $E1
+echo "checkin \$E1 C1 de novo → $(checkin $E1 $C1) mensagem: $(msg_checkin)"; painel $W/ci.html
+echo "checkin \$E1 C2 → $(checkin $E1 $C2) mensagem: $(msg_checkin)"; painel $W/ci.html
+echo "checkin \$E1 ZZZZZZZZ → $(checkin $E1 ZZZZZZZZ) mensagem: $(msg_checkin)"; painel $W/ci.html
+echo "psql count checked_in → $(psql "select count(*) from tickets where event_id = '$E1' and checked_in")"
+
+source "<scratch>/lib.sh"
+rajada() { # rajada <tag>
+  local NOME="$1 $HORA"
+  novo a.jar "$NOME" 5 10,00; local EVX=$NEWID; publicar a.jar $EVX; save ${1}_ID $EVX
+  log "rajada de 30 compras simultâneas em $EVX"
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "$API/api/partner/events/$EVX/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000000000000001"}' | sort | uniq -c
+  local T0=$(agora); log "fim da rajada"
+  for i in $(seq 0 10); do
+    gestao $EVX >/dev/null
+    local P=$(painel $W/g.html | tr '\n' ';')
+    echo "  t+$(desde $T0)s painel: $P"
+    [ "$P" = "Confirmados: 5;Pendentes: 0;Check-ins: 0;Vagas disponíveis: 0;Receita: R\$ 50,00;Estornados: 0;" ] && { echo "  → painel final em até $(desde $T0) s"; painel $W/g.html; break; }
+    sleep 1
+  done
+  echo "  status no banco: $(psql "select status || ':' || count(*) from tickets where event_id = '$EVX' group by status" | tr '\n' ' ')"
+}
+log "### xf13-api-burst-dashboard"
+rajada E4
+rajada E5
+source "$STATE"
+TAROW=$(psql "select id || ' ' || code from tickets where event_id = '$E4_ID' and status = 'confirmed' order by created_at limit 1")
+TA=${TAROW% *}; CA=${TAROW#* }; echo "TA=$TA CA=$CA"
+echo "checkin \$E4 CA → $(checkin $E4_ID $CA) mensagem: $(msg_checkin)"; painel $W/ci.html
+echo "consulta \$TA → $(ticket_api $TA)"
+novo a.jar "E6 $HORA" 2 20,00; E6=$NEWID; publicar a.jar $E6; save E6_ID $E6
+OUT=$(buy $E6 recusa@example.com 4000000000000002); TT=$(agora); echo "buy E6 (0002) → $(echo "$OUT" | tr '\n' ' ')"
+TD=$(echo "$OUT" | head -1 | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).ticketId))'); CD=$(echo "$OUT" | head -1 | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).code))')
+while :; do R=$(ticket_api $TD); case "$R" in *declined*) echo "consulta \$TD (t+$(desde $TT)s) → $R"; break;; esac; node -e "process.exit(($(date +%s.%N)-$TT) > 6 ? 0 : 1)" && { echo "TD ainda: $R"; break; }; sleep 0.5; done
+echo "checkin \$E6 CD → $(checkin $E6 $CD) mensagem: $(msg_checkin)"; painel $W/ci.html
+
