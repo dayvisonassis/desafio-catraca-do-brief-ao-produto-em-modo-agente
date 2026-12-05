@@ -1,0 +1,171 @@
+﻿
+> catraca@1.0.0 gates
+> node scripts/runGate.mjs test-unit
+
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-47212_default Creating 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-47212_default Creating 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-47212_default Created 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-47212_default Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-47212-db-test-1 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-47212-db-test-1 Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-47212-db-test-1 Starting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-47212-db-test-1 Started 
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 793B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 103B 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 2.72kB 0.0s done
+#5 DONE 0.1s
+
+#6 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.1s done
+#6 DONE 0.1s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [4/5] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:081189e6c4b6e117a26366efc0de3021463cce726404e0ed18f8f71d6963c356 0.0s done
+#11 exporting config sha256:0c35212466c59db760c0c7acb76eb64592aa01a3c2632a3b0566f80ed073c28c 0.0s done
+#11 exporting attestation manifest sha256:ae4b4cce0f39145db46155ad5e8f5e7017b5e0b2bb2dbc135431c96f38b9b96d
+#11 exporting attestation manifest sha256:ae4b4cce0f39145db46155ad5e8f5e7017b5e0b2bb2dbc135431c96f38b9b96d 0.0s done
+#11 exporting manifest list sha256:639e5d7d2989fd52d9978c7b9927026fd78cf5444593e9689f6d577c837c1e87 0.0s done
+#11 naming to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local done
+#11 unpacking to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local 0.0s done
+#11 DONE 0.3s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Built 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-47212-db-test-1 Waiting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-47212-db-test-1 Healthy 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-47212-gates-run-6724a02ac4ab Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-47212-gates-run-6724a02ac4ab Created 
+
+=== [test-unit] Testes unitários (node:test) ===
+▶ hashPartnerKey
+  ✔ devolve o SHA-256 em hexadecimal da chave da seed (2.162336ms)
+✔ hashPartnerKey (4.549218ms)
+▶ isValidEmail
+  ✔ aceita um e-mail bem formado (2.56772ms)
+  ✔ recusa um e-mail sem domínio depois do @ (1.185151ms)
+  ✔ recusa um e-mail com espaço (0.270846ms)
+  ✔ recusa um e-mail cujo domínio não tem ponto (0.213996ms)
+  ✔ aceita um e-mail com exatamente 254 caracteres (0.288636ms)
+  ✔ recusa um e-mail com 255 caracteres (0.183038ms)
+  ✔ recusa um e-mail com caractere de controle (NUL, tabulação, U+001F, U+007F) (0.237166ms)
+✔ isValidEmail (13.091605ms)
+▶ parseSignup
+  ✔ devolve o nome sem espaços nas pontas, o e-mail sem espaços e em minúsculas e a senha como veio (7.214846ms)
+  ✔ ignora campos além de nome, e-mail e senha (2.571209ms)
+  ✔ recusa nome só com espaços com "Informe seu nome" (2.617428ms)
+  ✔ aceita nome com 100 caracteres depois do trim (0.382694ms)
+  ✔ recusa nome com 101 caracteres com "O nome pode ter até 100 caracteres" (0.520412ms)
+  ✔ recusa e-mail inválido com "Informe um e-mail válido" (0.940746ms)
+  ✔ recusa senha de 5 caracteres com "A senha precisa ter pelo menos 6 caracteres" (0.547151ms)
+  ✔ aceita senha de exatamente 6 caracteres (0.447823ms)
+  ✔ recusa nome vazio, e-mail inválido e senha curta com as três mensagens e devolve os valores digitados sem a senha (0.382124ms)
+  ✔ recusa campos ausentes ou que não são texto com a mensagem de cada campo e valores vazios (0.558391ms)
+  ✔ recusa nome com caractere de controle (NUL, tabulação, U+001F, U+007F) com "Informe seu nome" (0.68447ms)
+  ✔ aceita nome com tabulação só nas pontas, que o trim remove (0.199347ms)
+✔ parseSignup (18.33801ms)
+▶ parseLogin
+  ✔ devolve o e-mail sem espaços e em minúsculas e a senha como veio (0.323095ms)
+  ✔ devolve null quando falta o e-mail (0.147408ms)
+  ✔ devolve null quando o e-mail só tem espaços (0.140438ms)
+  ✔ devolve null quando a senha está vazia (0.147348ms)
+  ✔ devolve null quando os campos não são texto (0.133848ms)
+  ✔ devolve null quando o e-mail tem caractere de controle (NUL, tabulação, U+001F, U+007F) (0.184407ms)
+✔ parseLogin (1.432677ms)
+▶ hasControlChars
+  ✔ devolve true para NUL, tabulação, U+001F e U+007F (0.161128ms)
+  ✔ devolve false para texto comum e para os vizinhos da faixa (espaço U+0020, ~ U+007E, U+0080) (0.113429ms)
+✔ hasControlChars (0.403984ms)
+▶ html
+  ✔ escapa interpolações de texto (5.470243ms)
+  ✔ insere o conteúdo de raw() sem escapar (0.441813ms)
+  ✔ insere o resultado de outro html sem escapar de novo (0.262166ms)
+  ✔ junta uma lista de fragmentos html sem separador (0.484722ms)
+  ✔ escapa cada texto de uma lista (0.277356ms)
+  ✔ não escreve nada para null, undefined e false (0.382834ms)
+  ✔ escreve o número 0 e o booleano true como texto (0.314875ms)
+✔ html (11.32937ms)
+▶ escapeHtml
+  ✔ escapa os cinco caracteres especiais do HTML (0.694789ms)
+  ✔ mantém sem mudança um texto sem caracteres especiais (0.778758ms)
+✔ escapeHtml (2.643799ms)
+▶ newId
+  ✔ usa o prefixo e transforma os bytes 0..15 em abcdefghijklmnop (3.119061ms)
+  ✔ pede 16 bytes à fonte (3.322368ms)
+  ✔ usa os 5 bits baixos de cada byte (0.285066ms)
+  ✔ não repete em 10 000 chamadas com a fonte padrão (106.369932ms)
+✔ newId (119.255208ms)
+▶ verifyPassword
+  ✔ confere a senha do hash guardado (88.0975ms)
+  ✔ recusa uma senha diferente (75.782304ms)
+  ✔ recusa hash guardado que não tem seis partes (0.488602ms)
+  ✔ recusa hash guardado com outro algoritmo no prefixo (0.211506ms)
+  ✔ recusa hash guardado com N, r ou p que não é inteiro (0.237986ms)
+  ✔ recusa hash guardado com o sal vazio (4.228393ms)
+  ✔ recusa hash guardado com o hash vazio (0.526481ms)
+  ✔ recusa hash guardado cuja parte do hash decodifica para 0 bytes (8.156471ms)
+  ✔ recusa hash guardado cujo sal decodifica para 0 bytes (0.500942ms)
+  ✔ recusa hash guardado com N, r ou p igual a zero (1.32057ms)
+  ✔ recusa hash guardado com N vazio (0.294546ms)
+  ✔ recusa sem lançar hash guardado com N que não é potência de 2 (0.550442ms)
+  ✔ recusa sem lançar hash guardado com N grande demais para o limite de memória do scrypt (13.174541ms)
+✔ verifyPassword (211.520442ms)
+▶ hashPassword
+  ✔ gera scrypt$16384$8$1$<sal>$<hash> com o sal tirado da fonte (114.773699ms)
+  ✔ pede 16 bytes de sal à fonte (76.481065ms)
+  ✔ gera um hash que verifyPassword confere (149.445621ms)
+  ✔ usa um sal novo da fonte a cada chamada (144.295124ms)
+✔ hashPassword (486.162859ms)
+▶ safeNext
+  ✔ devolve sem mudança um caminho relativo (1.849691ms)
+  ✔ mantém a query string de um caminho relativo (0.390944ms)
+  ✔ troca por / um caminho que começa com // (0.203477ms)
+  ✔ troca por / uma URL absoluta (0.254826ms)
+  ✔ troca por / uma string vazia (0.246806ms)
+  ✔ troca por / um caminho com barra invertida (0.149637ms)
+  ✔ troca por / um valor que não é texto (0.466953ms)
+  ✔ troca por / um caminho com tabulação, quebra de linha ou retorno de carro (0.427503ms)
+  ✔ troca por / um caminho com caractere de controle nos limites da faixa (U+0000, U+001F, U+007F) (0.442783ms)
+✔ safeNext (8.370928ms)
+ℹ tests 67
+ℹ suites 11
+ℹ pass 67
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1169.353176
+
+Resumo dos gates:
+  ✓ test-unit
+
+[avaliador] código de saída de `npm run gates -- test-unit`: 0 (10 s)

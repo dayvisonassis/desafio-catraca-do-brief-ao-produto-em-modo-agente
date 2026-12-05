@@ -1,0 +1,95 @@
+﻿
+> catraca@1.0.0 up
+> node scripts/up.mjs
+
+ Image catraca-f01-clone-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 649B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B 0.0s done
+#2 DONE 0.1s
+
+#3 [auth] library/node:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/node:24-alpine
+#4 DONE 1.3s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 103B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 286.27kB 0.1s done
+#6 DONE 0.1s
+
+#7 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#7 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+#7 DONE 0.0s
+
+#8 [2/5] WORKDIR /app
+#8 CACHED
+
+#9 [3/5] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [4/5] RUN npm ci --no-audit --no-fund
+#10 CACHED
+
+#11 [5/5] COPY . .
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:cc1d29dbe7d86ac9711e06a0dbc557fdb75be2a8e4ac7429e651f950006c27e3 0.0s done
+#12 exporting config sha256:2b0d9303599ad90345e41e6085e8d600215049881b8e15e98c5050037f3f541c
+#12 exporting config sha256:2b0d9303599ad90345e41e6085e8d600215049881b8e15e98c5050037f3f541c 0.0s done
+#12 exporting attestation manifest sha256:30df5c9bb8c821624d4d8fef53a65bc287d3299d1e7c359655461b4a223d674d 0.0s done
+#12 exporting manifest list sha256:ce8af00d2c3cade1fc3d8273df932aa77050b22409be299ea3eaa8e39944b502 0.0s done
+#12 naming to docker.io/library/catraca-f01-clone-app:latest
+#12 naming to docker.io/library/catraca-f01-clone-app:latest done
+#12 unpacking to docker.io/library/catraca-f01-clone-app:latest 0.0s done
+#12 DONE 0.2s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.1s
+ Image catraca-f01-clone-app Built 
+ Network catraca-f01-clone_default Creating 
+ Network catraca-f01-clone_default Creating 
+ Volume catraca-f01-clone_pgdata Creating 
+ Volume catraca-f01-clone_pgdata Creating 
+ Volume catraca-f01-clone_pgdata Created 
+ Volume catraca-f01-clone_pgdata Created 
+ Network catraca-f01-clone_default Created 
+ Network catraca-f01-clone_default Created 
+ Container catraca-f01-clone-db-1 Creating 
+ Container catraca-f01-clone-db-1 Created 
+ Container catraca-f01-clone-app-1 Creating 
+ Container catraca-f01-clone-app-1 Created 
+ Container catraca-f01-clone-db-1 Starting 
+ Container catraca-f01-clone-db-1 Started 
+ Container catraca-f01-clone-db-1 Waiting 
+ Container catraca-f01-clone-db-1 Healthy 
+ Container catraca-f01-clone-app-1 Starting 
+ Container catraca-f01-clone-app-1 Started 
+ Container catraca-f01-clone-db-1 Waiting 
+ Container catraca-f01-clone-app-1 Waiting 
+ Container catraca-f01-clone-db-1 Healthy 
+ Container catraca-f01-clone-app-1 Healthy 
+
+Catraca no ar.
+  $WEB  http://localhost:3000
+  $API  http://localhost:3000
+
+Contas da seed (senha catraca123):
+  Organizador A  organizador.a@catraca.local
+  Organizador B  organizador.b@catraca.local
+  Participante   participante@catraca.local
+
+Chave de parceiro (X-Api-Key): catraca-parceiro-local
+
+Para derrubar: npm run down
+
+npm run up EXIT=0 SECONDS=17

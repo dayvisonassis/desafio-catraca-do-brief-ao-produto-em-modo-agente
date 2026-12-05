@@ -1,0 +1,9 @@
+﻿$ curl.exe -s -m 3 http://localhost:3000/healthz   (antes dos gates: stack parada)
+exit=7
+$ npm run gates  -> EXIT=0 (log: 17-clone-gates-stack-down.log)
+$ docker ps -a --format "{{.Names}}" | Select-String catraca
+linhas: 0
+$ docker compose ls -a | Select-String catraca
+linhas: 0
+$ git status --porcelain (clone)
+(vazio)

@@ -1,0 +1,43 @@
+﻿$ docker ps -a --format "{{.Names}}" | grep catraca   (depois de npm run gates com a stack no ar)
+catraca-f01-clone-app-1
+catraca-f01-clone-db-1
+$ npm run down
+
+> catraca@1.0.0 down
+> node scripts/down.mjs
+
+ Container catraca-f01-clone-app-1 Stopping 
+ Container catraca-f01-clone-app-1 Stopped 
+ Container catraca-f01-clone-app-1 Removing 
+ Container catraca-f01-clone-app-1 Removed 
+ Container catraca-f01-clone-db-1 Stopping 
+ Container catraca-f01-clone-db-1 Stopped 
+ Container catraca-f01-clone-db-1 Removing 
+ Container catraca-f01-clone-db-1 Removed 
+ Network catraca-f01-clone_default Removing 
+ Network catraca-f01-clone_default Removed 
+Catraca derrubada.
+exit=0
+$ curl.exe -s -m 3 http://localhost:3000/healthz
+exit=7  (7 = falha de conexão)
+$ curl.exe -s -m 3 -o NUL -w "%{http_code}" http://localhost:3000/
+000
+exit=7
+$ docker ps --format "{{.Names}}" | Select-String catraca-f01-clone
+linhas: 0
+$ docker ps -a --format "{{.Names}}" | Select-String catraca-f01-clone
+linhas: 0
+$ docker ps --format "{{.Names}}"  (lista completa: só containers de outros projetos da máquina)
+sleepy_meitner
+cc-test-mysql-test-1
+cc-dev-proxy-1
+cc-dev-backend-1
+cc-dev-mysql-1
+cc-local-prod-proxy-1
+cc-local-prod-backup-1
+cc-local-prod-backend-1
+cc-local-prod-mysql-1
+cc-dev-backup-1
+redis
+$ git status --porcelain (clone)
+(fim)

@@ -1,0 +1,9 @@
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}" -X POST -d "email=organizador.a%40catraca.local&senha=catraca123" http://localhost:3000/entrar
+303 http://localhost:3000/organizador
+exit=0
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}" -X POST -d "email=organizador.b%40catraca.local&senha=catraca123" http://localhost:3000/entrar
+303 http://localhost:3000/organizador
+exit=0
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}" -X POST -d "email=participante%40catraca.local&senha=catraca123" http://localhost:3000/entrar
+303 http://localhost:3000/
+exit=0

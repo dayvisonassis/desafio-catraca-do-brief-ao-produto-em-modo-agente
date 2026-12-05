@@ -1,0 +1,6 @@
+﻿$ docker compose exec -T db psql -U catraca -d catraca -tAc "select name, email, role from users where email = 'ana.aval.f01.0144@exemplo.test'"
+Ana Teste|ana.aval.f01.0144@exemplo.test|participant
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select count(*) from users where email like '%aval.f01.0144%'"
+1
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select count(*) from users where email in ('val1.aval.f01.0144@exemplo.test','val3.aval.f01.0144@exemplo.test') or name like '%Aval0144%' or name = 'Ana Repetida'"
+0

@@ -1,0 +1,13 @@
+== senha de exatamente 6 caracteres (limite do comportamento 'senha de 6 ou mais caracteres')
+$ curl -s -c seis.cookies -o /dev/null -w "%{http_code} %{redirect_url}" -X POST -d "nome=Seis+Aval&email=seis.aval.f01.0144@exemplo.test&senha=123456" http://localhost:3000/cadastro
+303 http://localhost:3000/
+exit=0
+== /meus-ingressos exige login (manifesto ACCESS-01)
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}" http://localhost:3000/meus-ingressos   (visitante)
+303 http://localhost:3000/entrar?next=%2Fmeus-ingressos
+$ curl -s -b seis.cookies -o /dev/null -w "%{http_code}" http://localhost:3000/meus-ingressos   (participante recém-cadastrado)
+200
+== organizador logado chega a Meus eventos por HTTP
+$ curl -s -b orgb.cookies -w "\nHTTP %{http_code}" http://localhost:3000/organizador | grep -E "<h1>|HTTP"
+<h1>Meus eventos</h1>
+HTTP 200

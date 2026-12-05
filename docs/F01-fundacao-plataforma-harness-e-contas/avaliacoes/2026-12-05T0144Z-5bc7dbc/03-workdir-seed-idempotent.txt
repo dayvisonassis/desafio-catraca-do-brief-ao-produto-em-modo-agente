@@ -1,0 +1,34 @@
+﻿$ docker compose exec -T db psql -U catraca -d catraca -tAc "select id, email, role, password_hash from users where email like '%@catraca.local' order by email"  (antes)
+usr_polfiwhzqxfvfd7n|organizador.a@catraca.local|organizer|scrypt$16384$8$1$lDOCj3moD9Q1rX82DCYDNg==$AeoofAbhHIlAmf/uVkVlhtMScUKRQwqneC/4rZ47BNNCXDicmk7jIfWvn2p8dAzB3WSbOap4QG5uX/AoJ0YMFA==
+usr_ps4ge3xcura24ok4|organizador.b@catraca.local|organizer|scrypt$16384$8$1$BYeliWFfrGtYhAXe6eyPCQ==$LXi0514tacxQdWcBSCOHvyUBB/RBKdWR9mQj7yx7hGfl7NuF8IjqqgBtc4a/eKHZRRO6+pnhmOcO46mB4pA1/w==
+usr_n7y7u3p4elbg5yyr|participante@catraca.local|participant|scrypt$16384$8$1$jtnHj/o9qfHC9k7bC7reWw==$y6XiGt46OfrfrBE5uYc36Nc/x21nIJfvzORhNNUR+h2lLkc51FrSUBETci5jvSDwc4TCg7fttZb9twW7+kIaBg==
+$ ... "select id, name, key_hash from partner_keys"  (antes)
+pk_kqefwuasmcu4xow5|Parceiro local|2cf111c6c74518adc4b3c000877340f33282c6a6479a0a0c3b51522d036112c8
+$ npm run seed  (1a vez)
+
+> catraca@1.0.0 seed
+> node scripts/seed.mjs
+
+Seed aplicada: 2 organizadores, 1 participante e a chave de parceiro.
+exit=0
+$ npm run seed  (2a vez)
+
+> catraca@1.0.0 seed
+> node scripts/seed.mjs
+
+Seed aplicada: 2 organizadores, 1 participante e a chave de parceiro.
+exit=0
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select count(*) from users where email like '%@catraca.local'"
+3
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select count(*) from partner_keys"
+1
+$ ... "select id, email, role, password_hash from users where email like '%@catraca.local' order by email"  (depois)
+usr_polfiwhzqxfvfd7n|organizador.a@catraca.local|organizer|scrypt$16384$8$1$lDOCj3moD9Q1rX82DCYDNg==$AeoofAbhHIlAmf/uVkVlhtMScUKRQwqneC/4rZ47BNNCXDicmk7jIfWvn2p8dAzB3WSbOap4QG5uX/AoJ0YMFA==
+usr_ps4ge3xcura24ok4|organizador.b@catraca.local|organizer|scrypt$16384$8$1$BYeliWFfrGtYhAXe6eyPCQ==$LXi0514tacxQdWcBSCOHvyUBB/RBKdWR9mQj7yx7hGfl7NuF8IjqqgBtc4a/eKHZRRO6+pnhmOcO46mB4pA1/w==
+usr_n7y7u3p4elbg5yyr|participante@catraca.local|participant|scrypt$16384$8$1$jtnHj/o9qfHC9k7bC7reWw==$y6XiGt46OfrfrBE5uYc36Nc/x21nIJfvzORhNNUR+h2lLkc51FrSUBETci5jvSDwc4TCg7fttZb9twW7+kIaBg==
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select key_hash from partner_keys"
+2cf111c6c74518adc4b3c000877340f33282c6a6479a0a0c3b51522d036112c8
+$ node -e "console.log(require('crypto').createHash('sha256').update('catraca-parceiro-local').digest('hex'))"
+2cf111c6c74518adc4b3c000877340f33282c6a6479a0a0c3b51522d036112c8
+$ ... "select id, name, key_hash from partner_keys"  (depois)
+pk_kqefwuasmcu4xow5|Parceiro local|2cf111c6c74518adc4b3c000877340f33282c6a6479a0a0c3b51522d036112c8

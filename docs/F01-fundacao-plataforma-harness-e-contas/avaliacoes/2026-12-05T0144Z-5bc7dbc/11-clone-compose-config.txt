@@ -1,0 +1,61 @@
+﻿$ docker compose config
+name: catraca-f01-clone
+services:
+  app:
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      PORT: "3000"
+    networks:
+      default: null
+    build:
+      context: C:\Users\dayvi\AppData\Local\Temp\claude\s\418106019772\scratchpad\catraca-f01-clone
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+        required: true
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://127.0.0.1:3000/healthz > /dev/null || exit 1
+      timeout: 3s
+      interval: 2s
+      retries: 60
+      start_period: 5s
+    ports:
+      - mode: ingress
+        target: 3000
+        published: "3000"
+        protocol: tcp
+  db:
+    environment:
+      POSTGRES_DB: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_USER: catraca
+    image: postgres:16-alpine
+    networks:
+      default: null
+    volumes:
+      - type: volume
+        source: pgdata
+        target: /var/lib/postgresql/data
+        volume: {}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U catraca -d catraca
+      timeout: 3s
+      interval: 2s
+      retries: 30
+networks:
+  default:
+    name: catraca-f01-clone_default
+volumes:
+  pgdata:
+    name: catraca-f01-clone_pgdata
+exit=0
+$ docker compose config | Select-String -Pattern "gateway|payment|pagamento|stripe|card|cartao|api_key|secret|token" (case-insensitive)
+matches: 0
+$ git grep -niE "gateway|payment|pagamento" -- docker-compose.yml Dockerfile .env* package.json
+(fim)

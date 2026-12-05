@@ -1,0 +1,73 @@
+﻿
+> catraca@1.0.0 gates
+> node scripts/runGate.mjs typecheck
+
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-52444_default Creating 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-52444_default Creating 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-52444_default Created 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-52444_default Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-52444-db-test-1 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-52444-db-test-1 Created 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-52444-db-test-1 Starting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-52444-db-test-1 Started 
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 793B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B 0.1s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 103B 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 2.72kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.2s done
+#6 DONE 0.2s
+
+#7 [3/5] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [4/5] RUN npm ci --no-audit --no-fund
+#8 CACHED
+
+#9 [2/5] WORKDIR /app
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:ad965f889a50bbefa6ef73d2b7d069649a0b51bf21cf630ec052a0cf20717b15 0.1s done
+#11 exporting config sha256:aa5441e15b506da328f32f650869d4fffa2989eb94b6ecccbd718a80109a34c2 0.1s done
+#11 exporting attestation manifest sha256:d717e92f6c2a2965a3573779b38bce8f9df064320543a41c65141765c76018d4 0.0s done
+#11 exporting manifest list sha256:84fee14c2e8d6f64b1b2b608091ddb14eff1025a436b75bd5b2a004e54b2500b
+#11 exporting manifest list sha256:84fee14c2e8d6f64b1b2b608091ddb14eff1025a436b75bd5b2a004e54b2500b 0.0s done
+#11 naming to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local done
+#11 unpacking to docker.io/library/desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local 0.0s done
+#11 DONE 0.5s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image desafio-catraca-do-brief-ao-produto-em-modo-agente-gates:local Built 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-52444-db-test-1 Waiting 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-52444-db-test-1 Healthy 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-52444-gates-run-f6cf06b04256 Creating 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-gates-52444-gates-run-f6cf06b04256 Created 
+
+=== [typecheck] Typecheck (tsc --noEmit) ===
+
+Resumo dos gates:
+  ✓ typecheck
+
+[avaliador] código de saída de `npm run gates -- typecheck`: 0 (20 s)

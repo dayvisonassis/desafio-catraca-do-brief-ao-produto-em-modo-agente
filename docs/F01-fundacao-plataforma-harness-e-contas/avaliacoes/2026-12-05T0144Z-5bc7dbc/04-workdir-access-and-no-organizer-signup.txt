@@ -1,0 +1,49 @@
+== no-organizer-signup
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}" -X POST -d "nome=X&email=aval-f01-org-1796435252@exemplo.test&senha=segredo1&role=organizer" http://localhost:3000/cadastro
+303 http://localhost:3000/
+exit=0
+$ GET /cadastro | grep -iE 'name="(role|papel)"|<select|<input'
+<input type="hidden" name="next" value="/">
+<input name="nome" value="" autocomplete="name">
+<input name="email" type="email" value="" autocomplete="email">
+<input name="senha" type="password" autocomplete="new-password">
+<button type="submit">Criar conta
+role/papel/select count: 0
+== organizer-area-visitor
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}" http://localhost:3000/organizador
+303 http://localhost:3000/entrar?next=%2Forganizador
+exit=0
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}" http://localhost:3000/organizador/eventos/evt_qualquer
+303 http://localhost:3000/entrar?next=%2Forganizador%2Feventos%2Fevt_qualquer
+exit=0
+== organizer-area-participant
+$ curl -s -c part.cookies -o /dev/null -w "%{http_code} %{redirect_url}" -X POST -d "email=participante%40catraca.local&senha=catraca123" http://localhost:3000/entrar
+303 http://localhost:3000/
+$ curl -s -b part.cookies -w "\nHTTP %{http_code}" http://localhost:3000/organizador
+<header>
+<strong>Catraca</strong>
+<nav><a href="/">Vitrine</a> <a href="/meus-ingressos">Meus ingressos</a> <form method="post" action="/sair" class="inline"><button type="submit">Sair</button></form></nav>
+<span class="user">Participante</span>
+</header>
+<main>
+<h1>Acesso restrito</h1>
+<p class="error">Acesso restrito a organizadores</p>
+</main>
+</body>
+</html>
+HTTP 403
+$ curl -s -b part.cookies -w "\nHTTP %{http_code}" http://localhost:3000/organizador/eventos/evt_qualquer
+<header>
+<strong>Catraca</strong>
+<nav><a href="/">Vitrine</a> <a href="/meus-ingressos">Meus ingressos</a> <form method="post" action="/sair" class="inline"><button type="submit">Sair</button></form></nav>
+<span class="user">Participante</span>
+</header>
+<main>
+<h1>Acesso restrito</h1>
+<p class="error">Acesso restrito a organizadores</p>
+</main>
+</body>
+</html>
+HTTP 403
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select email, role from users where email = 'aval-f01-org-1796435252@exemplo.test'"
+aval-f01-org-1796435252@exemplo.test|participant

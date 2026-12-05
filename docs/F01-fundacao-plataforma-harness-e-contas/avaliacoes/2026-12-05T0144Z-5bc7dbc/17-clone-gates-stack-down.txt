@@ -1,0 +1,304 @@
+﻿
+> catraca@1.0.0 gates
+> node scripts/runGate.mjs
+
+ Network catraca-f01-clone-gates-42940_default Creating 
+ Network catraca-f01-clone-gates-42940_default Creating 
+ Network catraca-f01-clone-gates-42940_default Created 
+ Network catraca-f01-clone-gates-42940_default Created 
+ Container catraca-f01-clone-gates-42940-db-test-1 Creating 
+ Container catraca-f01-clone-gates-42940-db-test-1 Created 
+ Container catraca-f01-clone-gates-42940-db-test-1 Starting 
+ Container catraca-f01-clone-gates-42940-db-test-1 Started 
+ Image catraca-f01-clone-gates:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 675B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 286B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 103B 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 2.72kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.1s done
+#6 DONE 0.1s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [4/5] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:eac1710b769be634967052370e7b31352370d2a0be1673f08d3f045bc8f0aab5 0.1s done
+#11 exporting config sha256:1e955e3ab0b81a212e168f2c3aacaa226be77af7956ec60f0bd4a8398de79c09
+#11 exporting config sha256:1e955e3ab0b81a212e168f2c3aacaa226be77af7956ec60f0bd4a8398de79c09 0.0s done
+#11 exporting attestation manifest sha256:8bb8ea687aaf0acf4717150a1ae4a97d0aa1ee68110c206bb7478e12302d11ec 0.0s done
+#11 exporting manifest list sha256:2b18e02399358a9ad1eefa4c002bde0013dbbfceadeea2a9b247425f7e90022b 0.0s done
+#11 naming to docker.io/library/catraca-f01-clone-gates:local
+#11 naming to docker.io/library/catraca-f01-clone-gates:local done
+#11 unpacking to docker.io/library/catraca-f01-clone-gates:local 0.0s done
+#11 DONE 0.3s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.1s
+ Image catraca-f01-clone-gates:local Built 
+ Container catraca-f01-clone-gates-42940-db-test-1 Waiting 
+ Container catraca-f01-clone-gates-42940-db-test-1 Healthy 
+ Container catraca-f01-clone-gates-42940-gates-run-b0e903e11ca5 Creating 
+ Container catraca-f01-clone-gates-42940-gates-run-b0e903e11ca5 Created 
+
+=== [lint] Lint (ESLint, zero warnings) ===
+
+=== [typecheck] Typecheck (tsc --noEmit) ===
+
+=== [test-unit] Testes unitários (node:test) ===
+▶ hashPartnerKey
+  ✔ devolve o SHA-256 em hexadecimal da chave da seed (4.833952ms)
+✔ hashPartnerKey (6.858371ms)
+▶ isValidEmail
+  ✔ aceita um e-mail bem formado (2.5586ms)
+  ✔ recusa um e-mail sem domínio depois do @ (0.686499ms)
+  ✔ recusa um e-mail com espaço (0.656289ms)
+  ✔ recusa um e-mail cujo domínio não tem ponto (2.202435ms)
+  ✔ aceita um e-mail com exatamente 254 caracteres (0.466722ms)
+  ✔ recusa um e-mail com 255 caracteres (0.279576ms)
+  ✔ recusa um e-mail com caractere de controle (NUL, tabulação, U+001F, U+007F) (0.232267ms)
+✔ isValidEmail (15.262708ms)
+▶ parseSignup
+  ✔ devolve o nome sem espaços nas pontas, o e-mail sem espaços e em minúsculas e a senha como veio (6.22827ms)
+  ✔ ignora campos além de nome, e-mail e senha (0.767867ms)
+  ✔ recusa nome só com espaços com "Informe seu nome" (6.231981ms)
+  ✔ aceita nome com 100 caracteres depois do trim (1.25605ms)
+  ✔ recusa nome com 101 caracteres com "O nome pode ter até 100 caracteres" (2.130205ms)
+  ✔ recusa e-mail inválido com "Informe um e-mail válido" (0.65181ms)
+  ✔ recusa senha de 5 caracteres com "A senha precisa ter pelo menos 6 caracteres" (0.367324ms)
+  ✔ aceita senha de exatamente 6 caracteres (0.506062ms)
+  ✔ recusa nome vazio, e-mail inválido e senha curta com as três mensagens e devolve os valores digitados sem a senha (0.283626ms)
+  ✔ recusa campos ausentes ou que não são texto com a mensagem de cada campo e valores vazios (0.448763ms)
+  ✔ recusa nome com caractere de controle (NUL, tabulação, U+001F, U+007F) com "Informe seu nome" (0.728579ms)
+  ✔ aceita nome com tabulação só nas pontas, que o trim remove (0.209417ms)
+✔ parseSignup (21.252102ms)
+▶ parseLogin
+  ✔ devolve o e-mail sem espaços e em minúsculas e a senha como veio (0.340495ms)
+  ✔ devolve null quando falta o e-mail (0.150537ms)
+  ✔ devolve null quando o e-mail só tem espaços (0.168527ms)
+  ✔ devolve null quando a senha está vazia (0.143798ms)
+  ✔ devolve null quando os campos não são texto (0.140328ms)
+  ✔ devolve null quando o e-mail tem caractere de controle (NUL, tabulação, U+001F, U+007F) (0.207196ms)
+✔ parseLogin (1.584645ms)
+▶ hasControlChars
+  ✔ devolve true para NUL, tabulação, U+001F e U+007F (0.203107ms)
+  ✔ devolve false para texto comum e para os vizinhos da faixa (espaço U+0020, ~ U+007E, U+0080) (0.144378ms)
+✔ hasControlChars (0.504642ms)
+▶ html
+  ✔ escapa interpolações de texto (4.699465ms)
+  ✔ insere o conteúdo de raw() sem escapar (0.680709ms)
+  ✔ insere o resultado de outro html sem escapar de novo (0.228856ms)
+  ✔ junta uma lista de fragmentos html sem separador (0.283536ms)
+  ✔ escapa cada texto de uma lista (0.293275ms)
+  ✔ não escreve nada para null, undefined e false (0.248456ms)
+  ✔ escreve o número 0 e o booleano true como texto (0.393694ms)
+✔ html (23.858228ms)
+▶ escapeHtml
+  ✔ escapa os cinco caracteres especiais do HTML (0.402933ms)
+  ✔ mantém sem mudança um texto sem caracteres especiais (0.236497ms)
+✔ escapeHtml (1.047334ms)
+▶ newId
+  ✔ usa o prefixo e transforma os bytes 0..15 em abcdefghijklmnop (1.629775ms)
+  ✔ pede 16 bytes à fonte (2.361213ms)
+  ✔ usa os 5 bits baixos de cada byte (0.420443ms)
+  ✔ não repete em 10 000 chamadas com a fonte padrão (120.001106ms)
+✔ newId (131.931278ms)
+▶ verifyPassword
+  ✔ confere a senha do hash guardado (107.79477ms)
+  ✔ recusa uma senha diferente (79.031819ms)
+  ✔ recusa hash guardado que não tem seis partes (0.495722ms)
+  ✔ recusa hash guardado com outro algoritmo no prefixo (0.247927ms)
+  ✔ recusa hash guardado com N, r ou p que não é inteiro (0.237467ms)
+  ✔ recusa hash guardado com o sal vazio (0.305725ms)
+  ✔ recusa hash guardado com o hash vazio (0.344785ms)
+  ✔ recusa hash guardado cuja parte do hash decodifica para 0 bytes (0.294455ms)
+  ✔ recusa hash guardado cujo sal decodifica para 0 bytes (0.372064ms)
+  ✔ recusa hash guardado com N, r ou p igual a zero (0.470603ms)
+  ✔ recusa hash guardado com N vazio (0.252676ms)
+  ✔ recusa sem lançar hash guardado com N que não é potência de 2 (0.439043ms)
+  ✔ recusa sem lançar hash guardado com N grande demais para o limite de memória do scrypt (0.226496ms)
+✔ verifyPassword (194.231632ms)
+▶ hashPassword
+  ✔ gera scrypt$16384$8$1$<sal>$<hash> com o sal tirado da fonte (85.611103ms)
+  ✔ pede 16 bytes de sal à fonte (81.338422ms)
+  ✔ gera um hash que verifyPassword confere (121.115991ms)
+  ✔ usa um sal novo da fonte a cada chamada (136.495609ms)
+✔ hashPassword (425.457321ms)
+▶ safeNext
+  ✔ devolve sem mudança um caminho relativo (1.517806ms)
+  ✔ mantém a query string de um caminho relativo (0.400033ms)
+  ✔ troca por / um caminho que começa com // (0.158937ms)
+  ✔ troca por / uma URL absoluta (0.143668ms)
+  ✔ troca por / uma string vazia (0.285295ms)
+  ✔ troca por / um caminho com barra invertida (0.138078ms)
+  ✔ troca por / um valor que não é texto (0.385234ms)
+  ✔ troca por / um caminho com tabulação, quebra de linha ou retorno de carro (4.452909ms)
+  ✔ troca por / um caminho com caractere de controle nos limites da faixa (U+0000, U+001F, U+007F) (0.668669ms)
+✔ safeNext (10.910687ms)
+ℹ tests 67
+ℹ suites 11
+ℹ pass 67
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 976.663096
+
+=== [test-integration] Testes de integração (node:test, Postgres real) ===
+▶ guarda da área de organizador
+  ✔ visitante em GET /organizador vai para /entrar?next=%2Forganizador (19.417712ms)
+  ✔ visitante em GET /organizador/eventos/evt_x vai para /entrar com o caminho codificado em next (8.604194ms)
+  ✔ visitante em POST numa ação da área vai para /entrar (a guarda vale para qualquer método) (9.994762ms)
+  ✔ participante em GET /organizador recebe 403 "Acesso restrito a organizadores" sem dados de evento (14.149607ms)
+  ✔ participante em GET /organizador/eventos/evt_x recebe 403 "Acesso restrito a organizadores" sem o id pedido (10.380775ms)
+  ✔ participante em POST numa ação da área recebe 403 "Acesso restrito a organizadores" (8.86082ms)
+  ✔ organizador em GET /organizador recebe 200 com o título "Meus eventos" e o cabeçalho de organizador (12.151769ms)
+  ✔ organizador passa pela guarda: rota inexistente da área responde 404 "Página não encontrada" (14.918325ms)
+✔ guarda da área de organizador (775.76541ms)
+▶ GET /meus-ingressos
+  ✔ visitante vai para /entrar?next=%2Fmeus-ingressos (7.665488ms)
+  ✔ participante recebe 200 com o título "Meus ingressos" e "Você ainda não tem ingressos." (5.316507ms)
+  ✔ organizador recebe 200 com a lista vazia (9.178844ms)
+  ✔ visitante levado ao login volta à página pedida depois de entrar (148.543755ms)
+✔ GET /meus-ingressos (171.555031ms)
+▶ sessão
+  ✔ sessão expirada vale como visitante (69.343854ms)
+  ✔ cookie de sessão desconhecido vale como visitante (5.499432ms)
+✔ sessão (75.347638ms)
+▶ rota inexistente
+  ✔ GET /api/nada responde 404 {"error":"not_found"} em JSON (6.302371ms)
+  ✔ GET fora de /api responde 404 com a página "Página não encontrada" (2.472411ms)
+  ✔ POST /api/nada com JSON malformado responde 404 {"error":"not_found"} (17.787179ms)
+✔ rota inexistente (27.482735ms)
+▶ GET /cadastro
+  ✔ mostra o formulário com nome, e-mail e senha e sem campo de papel (166.770696ms)
+✔ GET /cadastro (652.225099ms)
+▶ POST /cadastro
+  ✔ com nome, e-mail e senha válidos cria participante e responde 303 / com o cookie de sessão (158.301599ms)
+  ✔ deixa o participante logado: o cabeçalho mostra "Meus ingressos" e "Sair" (107.5806ms)
+  ✔ guarda o e-mail sem espaços e em minúsculas (82.189644ms)
+  ✔ ignora role=organizer e cria participante (89.232249ms)
+  ✔ com o mesmo e-mail em maiúsculas responde 409 "Este e-mail já está cadastrado" e não cria outra conta (161.004958ms)
+  ✔ com nome vazio responde 422 "Informe seu nome" e não cria a conta (12.299155ms)
+  ✔ com e-mail "ana@" responde 422 "Informe um e-mail válido" e não cria a conta (8.450538ms)
+  ✔ com senha "12345" responde 422 "A senha precisa ter pelo menos 6 caracteres" e não cria a conta (5.332366ms)
+  ✔ aceita senha de exatamente 6 caracteres (79.257427ms)
+  ✔ com nome só de espaços responde 422 "Informe seu nome" e não cria a conta (7.087018ms)
+  ✔ sem os campos nome, e-mail e senha responde 422 com as três mensagens (9.593737ms)
+  ✔ com o campo email repetido (tipo errado) responde 422 "Informe um e-mail válido" e não cria a conta (7.245875ms)
+  ✔ aceita nome de 100 caracteres (95.443684ms)
+  ✔ recusa nome de 101 caracteres com 422 "O nome pode ter até 100 caracteres" (diverge da spec) (10.967267ms)
+  ✔ aceita e-mail de 254 caracteres (87.177684ms)
+  ✔ recusa e-mail de 255 caracteres com 422 "Informe um e-mail válido" (6.422999ms)
+  ✔ ao recusar mantém o nome e o e-mail digitados e não devolve a senha (4.679777ms)
+  ✔ guarda HTML do nome como texto e o exibe escapado (92.51667ms)
+  ✔ com next=/meus-ingressos redireciona para /meus-ingressos (107.704417ms)
+  ✔ com next externo (//evil.example e https://evil.example) redireciona para / (235.243704ms)
+  ✔ com next contendo caractere de controle (tabulação, CR/LF) cria a conta e redireciona para / (209.259015ms)
+  ✔ com JSON malformado responde 400 com a página HTML "Requisição inválida" (18.048394ms)
+  ✔ com byte NUL no nome responde 422 "Informe seu nome" e não cria a conta (7.522023ms)
+  ✔ com byte NUL no e-mail responde 422 "Informe um e-mail válido" e não cria a conta (13.387828ms)
+✔ POST /cadastro (1621.681235ms)
+▶ POST /entrar
+  ✔ com senha errada para participante@catraca.local responde 401 "E-mail ou senha inválidos" sem sessão (85.43787ms)
+  ✔ com e-mail inexistente (ninguem@catraca.local) responde 401 "E-mail ou senha inválidos" sem sessão (154.860755ms)
+  ✔ com e-mail vazio responde 401 "E-mail ou senha inválidos" (4.192993ms)
+  ✔ com senha vazia responde 401 "E-mail ou senha inválidos" (92.970422ms)
+  ✔ com o campo email repetido (tipo errado) responde 401 "E-mail ou senha inválidos" (93.04365ms)
+  ✔ com SQL no e-mail e na senha responde 401 "E-mail ou senha inválidos" (125.866314ms)
+  ✔ com byte NUL no e-mail responde 401 "E-mail ou senha inválidos" sem criar sessão (111.608515ms)
+  ✔ aceita o e-mail com maiúsculas e espaços (186.225651ms)
+  ✔ organizador.a@catraca.local vai para /organizador, que mostra o título "Meus eventos" (93.277175ms)
+  ✔ organizador com next=/meus-ingressos vai para /organizador (187.239015ms)
+  ✔ participante com next=/meus-ingressos vai para /meus-ingressos (181.494043ms)
+  ✔ participante com next externo (//evil.example e https://evil.example) vai para / (222.062681ms)
+  ✔ participante com next contendo caractere de controle (tabulação, CR/LF, NUL) vai para / (364.186089ms)
+  ✔ cria sessão de 7 dias ligada à conta, com cookie HttpOnly, SameSite=Lax e Path=/ (185.055717ms)
+✔ POST /entrar (2089.390732ms)
+▶ GET /entrar
+  ✔ guarda o next seguro no campo oculto do formulário (3.13947ms)
+  ✔ troca next externo por / no campo oculto do formulário (13.055853ms)
+✔ GET /entrar (16.650997ms)
+▶ POST /sair
+  ✔ encerra a sessão: 303 /, cookie expirado, sessão apagada e cabeçalho de visitante (116.988653ms)
+  ✔ depois de sair, entrar com o e-mail e a senha do cadastro volta logado (179.452677ms)
+  ✔ sem sessão responde 303 / (7.705919ms)
+  ✔ GET /sair responde 404 e não encerra a sessão (207.932424ms)
+✔ POST /sair (512.746872ms)
+✔ harness: o app sobe contra o banco de teste e responde em /healthz (400.391897ms)
+▶ GET /healthz
+  ✔ responde 503 {"status":"unavailable"} quando o banco não responde (332.487934ms)
+✔ GET /healthz (336.008499ms)
+▶ migrate
+  ✔ num banco vazio aplica as migrações em ordem e, rodado de novo, não aplica nada (70.142789ms)
+  ✔ num banco já migrado não aplica nada e não duplica o registro da 001 (14.53285ms)
+  ✔ duas execuções simultâneas terminam sem erro e sem aplicar nada (28.967341ms)
+✔ migrate (180.666359ms)
+▶ esquema da migração 001
+  ✔ users recusa e-mail com maiúsculas (ck_users_email_lower) (10.019361ms)
+  ✔ users recusa papel fora de organizer e participant (ck_users_role) (4.268873ms)
+  ✔ sessions recusa usuário inexistente (fk_sessions_user) (23.192282ms)
+  ✔ apagar a conta apaga as sessões dela (ON DELETE CASCADE) (81.53098ms)
+✔ esquema da migração 001 (120.129659ms)
+▶ requirePartnerKey
+  ✔ sem o cabeçalho X-Api-Key responde 401 {"error":"unauthorized"} (93.730346ms)
+  ✔ com X-Api-Key vazio responde 401 {"error":"unauthorized"} (8.91325ms)
+  ✔ com chave errada responde 401 {"error":"unauthorized"} (6.917321ms)
+  ✔ com a chave da seed em outra caixa responde 401 (comparação exata) (10.8388ms)
+  ✔ com SQL na chave (' OR '1'='1) responde 401 (6.396419ms)
+  ✔ com sessão de organizador e sem chave responde 401 (a sessão não substitui a chave) (152.918559ms)
+  ✔ com a chave catraca-parceiro-local deixa a requisição seguir até a rota (6.558136ms)
+✔ requirePartnerKey (497.406945ms)
+▶ seed
+  ✔ cria os dois organizadores e o participante com nomes, e-mails e papéis fixos (5.500543ms)
+  ✔ guarda a chave catraca-parceiro-local só como SHA-256 hex (4.846694ms)
+  ✔ rodada mais duas vezes continua com 3 contas @catraca.local e 1 chave de parceiro (14.780806ms)
+  ✔ rodada de novo não altera ids, hashes de senha nem a chave (11.883632ms)
+✔ seed (282.241531ms)
+▶ POST /entrar com as contas da seed
+  ✔ organizador.a@catraca.local entra com catraca123 e vai para /organizador (169.260521ms)
+  ✔ organizador.b@catraca.local entra com catraca123 e vai para /organizador (79.136656ms)
+  ✔ participante@catraca.local entra com catraca123 e vai para / (76.43237ms)
+✔ POST /entrar com as contas da seed (326.118856ms)
+ℹ tests 85
+ℹ suites 15
+ℹ pass 85
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13254.421844
+
+Resumo dos gates:
+  ✓ lint
+  ✓ typecheck
+  ✓ test-unit
+  ✓ test-integration
+
+[avaliador] código de saída de `npm run gates` (clone, stack parada): 0 (39 s)

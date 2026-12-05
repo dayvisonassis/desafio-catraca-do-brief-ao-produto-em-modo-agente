@@ -1,0 +1,37 @@
+﻿$ $env:CATRACA_PORT = "3100"; npm run up
+
+Catraca no ar.
+  $WEB  http://localhost:3100
+  $API  http://localhost:3100
+
+Contas da seed (senha catraca123):
+  Organizador A  organizador.a@catraca.local
+  Organizador B  organizador.b@catraca.local
+  Participante   participante@catraca.local
+
+Chave de parceiro (X-Api-Key): catraca-parceiro-local
+
+Para derrubar: npm run down
+
+exit=0
+$ curl.exe -s http://localhost:3100/healthz
+{"status":"ok"}
+exit=0
+$ curl.exe -s -m 3 http://localhost:3000/healthz   (porta padrão, agora sem o app)
+exit=7
+$ docker ps --format "{{.Names}} {{.Ports}}" | Select-String catraca-f01-clone
+catraca-f01-clone-app-1 0.0.0.0:3100->3000/tcp, [::]:3100->3000/tcp
+catraca-f01-clone-db-1 5432/tcp
+$ npm run down   (CATRACA_PORT=3100 ainda definida)
+ Network catraca-f01-clone_default Removing 
+ Network catraca-f01-clone_default Removed 
+Catraca derrubada.
+exit=0
+$ curl.exe -s -m 3 http://localhost:3100/healthz
+exit=7
+$ curl.exe -s -m 3 http://localhost:3000/healthz
+exit=7
+$ docker ps -a --format "{{.Names}}" | Select-String catraca
+linhas: 0
+$ git status --porcelain (clone, ao final de todos os comandos do harness)
+(fim; linhas: 0)

@@ -1,0 +1,21 @@
+﻿$ curl.exe -s -o NUL -w "%{http_code}" http://localhost:3000/healthz
+200
+exit=0
+$ curl.exe -s http://localhost:3000/healthz
+{"status":"ok"}
+exit=0
+$ git status --porcelain   (no clone, depois do up)
+(fim; linhas: 0)
+$ git status --porcelain --ignored   (o que o up gerou, se algo)
+(fim)
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select role, count(*) from users group by role order by role"
+organizer|2
+participant|1
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select email, role from users order by email"
+organizador.a@catraca.local|organizer
+organizador.b@catraca.local|organizer
+participante@catraca.local|participant
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select count(*) from partner_keys"
+1
+$ docker volume ls --filter name=catraca-f01-clone
+template parsing error: template: :1:12: executing "" at <.CreatedAt>: can't evaluate field CreatedAt in type *formatter.volumeContext

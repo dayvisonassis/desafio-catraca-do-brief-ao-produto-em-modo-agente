@@ -1,0 +1,15 @@
+﻿
+> catraca@1.0.0 down
+> node scripts/down.mjs
+
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Stopping 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Stopped 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Removing 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-app-1 Removed 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Stopping 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Stopped 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Removing 
+ Container desafio-catraca-do-brief-ao-produto-em-modo-agente-db-1 Removed 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente_default Removing 
+ Network desafio-catraca-do-brief-ao-produto-em-modo-agente_default Removed 
+Catraca derrubada.

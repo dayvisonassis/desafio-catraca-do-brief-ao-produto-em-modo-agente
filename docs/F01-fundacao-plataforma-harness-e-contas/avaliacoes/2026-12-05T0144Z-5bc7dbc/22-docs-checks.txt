@@ -1,0 +1,51 @@
+$ git show HEAD:README.md | grep -nE "Pré-requisitos|Docker|Node.js LTS|npm run (up|down|gates)|\$WEB|\$API|localhost:3000|catraca.local|catraca123|catraca-parceiro-local"
+14:**Pré-requisitos:** Docker (com Docker Compose v2 ou superior), Git e Node.js LTS. Nada mais
+19:| `npm run up` | Sobe tudo (Postgres, migrações, seed e app) e só termina com o produto respondendo |
+20:| `npm run down` | Derruba tudo que o `up` iniciou (os dados do banco ficam guardados para a próxima subida) |
+21:| `npm run gates` | Roda os gates — lint, typecheck, testes unitários e de integração — num ambiente Docker isolado, que se desfaz ao terminar |
+24:A partir de um clone limpo, `npm run up` é o único passo. Para usar outra porta no host:
+25:`CATRACA_PORT=3100 npm run up`.
+31:| `$WEB` | `http://localhost:3000` | O produto (vitrine, contas, área do organizador) |
+32:| `$API` | `http://localhost:3000` | A API de parceiros (rotas em `/api/partner/...`) |
+35:`curl -s -H "X-Api-Key: $KEY" "$API/api/partner/events"`.
+39:Criadas pela seed; continuam valendo depois de `npm run down` e `npm run up`.
+43:| Organizador A | `organizador.a@catraca.local` | `catraca123` |
+44:| Organizador B | `organizador.b@catraca.local` | `catraca123` |
+45:| Participante | `participante@catraca.local` | `catraca123` |
+47:**Chave de parceiro** (`$KEY`, cabeçalho `X-Api-Key`): `catraca-parceiro-local`
+$ git show HEAD:README.md | grep -c "localhost:3000/api"
+0
+$ git show HEAD:AGENTS.md | grep -nE "^\| \`npm run (up|down|gates|seed)\`|Status:|ainda não implementados"
+34:| `npm run up` | sobe tudo (containers, banco, migrações, seed) | funciona a partir de um clone limpo, sem nenhum outro passo (sem `npm install` manual, sem criar `.env`); termina só quando o produto responde; roda de novo sem erro depois de um `down`; não altera nenhum arquivo versionado |
+35:| `npm run down` | derruba tudo que o `up` iniciou | depois dele, nenhuma porta do produto responde e nenhum container do projeto aparece em `docker ps` |
+36:| `npm run gates` | roda os gates do projeto (`scripts/runGate.mjs`), testes automatizados incluídos | passa na `main`; funciona a partir de um clone limpo só com Node LTS e Docker (instala sozinho o que precisa, com `npm ci`); passa com a stack no ar **e** com ela parada; não usa as portas do host que o `up` usa; encerra todo container que iniciar, mesmo quando falha; não altera arquivo versionado; inclui o teste de concorrência da R07 |
+37:| `npm run seed` | roda a seed de novo | idempotente: rodar duas vezes não dá erro nem duplica dados; o `up` já a executa |
+39:Status: implementados na F01. Os gates (`lint`, `typecheck`, `test-unit`, `test-integration`), o
+100:      arquivo (remova "ainda não implementados", preencha endereços e credenciais na seção 11, liste
+526:- [ ] `AGENTS.md` atualizado: sem "ainda não implementados", com endereços, credenciais e as pastas reais das features.
+$ git show HEAD:AGENTS.md | sed -n "/^## 11/,/^\*\*Ambiente/p"
+## 11. Checklist de entrega (100%)
+
+Endereços e credenciais (definidos na F01, iguais aos do README):
+
+- `$WEB`: `http://localhost:3000` · `$API`: `http://localhost:3000` (mesma origem; `CATRACA_PORT` muda a porta)
+- Organizador A: `organizador.a@catraca.local` · Organizador B: `organizador.b@catraca.local` ·
+  Participante: `participante@catraca.local` — senha `catraca123` para os três
+- Chave de parceiro (`X-Api-Key`): `catraca-parceiro-local`
+
+**Ambiente e harness**
+$ git show HEAD:CLAUDE.md
+# CLAUDE.md
+
+As instruções deste projeto estão no [AGENTS.md](AGENTS.md), a porta de entrada de todos os agentes.
+Leia-o inteiro antes de agir. Em conflito, vale o `AGENTS.md`.
+
+@AGENTS.md
+$ git show HEAD:.gitattributes
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+$ git log --format="%h %ad %s" --date=iso -- .gitattributes
+af71aa3 2026-12-04 21:45:52 -0300 feat(F01): estágio 1 — projeto e harness
+$ git ls-files --eol | grep -v "i/lf" | grep -v "i/-text"  (arquivos versionados que não estão em LF no índice)
+(fim)

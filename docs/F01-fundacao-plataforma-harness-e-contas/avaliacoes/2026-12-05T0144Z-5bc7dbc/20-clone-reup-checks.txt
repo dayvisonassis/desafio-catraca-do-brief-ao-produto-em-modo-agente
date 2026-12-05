@@ -1,0 +1,19 @@
+$ curl -s http://localhost:3000/healthz
+{"status":"ok"}
+exit=0
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}" -X POST -d "email=organizador.a%40catraca.local&senha=catraca123" http://localhost:3000/entrar
+303 http://localhost:3000/organizador
+exit=0
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}" -X POST -d "email=organizador.b%40catraca.local&senha=catraca123" http://localhost:3000/entrar
+303 http://localhost:3000/organizador
+exit=0
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}" -X POST -d "email=participante%40catraca.local&senha=catraca123" http://localhost:3000/entrar
+303 http://localhost:3000/
+exit=0
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select count(*) from partner_keys"
+1
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select key_hash from partner_keys"
+2cf111c6c74518adc4b3c000877340f33282c6a6479a0a0c3b51522d036112c8
+$ docker compose exec -T db psql -U catraca -d catraca -tAc "select role, count(*) from users group by role order by role"
+organizer|2
+participant|1

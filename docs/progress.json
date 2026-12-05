@@ -3,12 +3,12 @@
   "features": {
     "F01": {
       "name": "Fundação: plataforma, harness e contas",
-      "state": "PENDING_EVALUATION",
-      "status": "aguardando avaliação",
+      "state": "CLEAN",
+      "status": "concluída",
       "attempt": 0,
-      "lastEvaluationReport": null,
-      "lastEvaluatedCommit": null,
-      "updatedAt": "2026-12-05T01:32:23Z"
+      "lastEvaluationReport": "docs/F01-fundacao-plataforma-harness-e-contas/avaliacoes/2026-12-05T0144Z-5bc7dbc.md",
+      "lastEvaluatedCommit": "5bc7dbc07bab1ae4aad1c339ecdc36981d5cabf2",
+      "updatedAt": "2026-12-05T02:00:53Z"
     },
     "F02": {
       "name": "Eventos e vitrine",

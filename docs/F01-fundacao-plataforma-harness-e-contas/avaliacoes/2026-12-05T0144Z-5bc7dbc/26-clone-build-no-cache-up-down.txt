@@ -1,0 +1,42 @@
+﻿$ docker compose build --no-cache --progress plain app   (prova extra: imagem sem cache de camadas, npm ci dentro do build)
+#1 reading from stdin 673B 0.0s done
+#1 DONE 0.0s
+#2 transferring dockerfile: 286B 0.0s done
+#2 DONE 0.0s
+#3 DONE 0.8s
+#4 transferring context: 103B 0.0s done
+#4 DONE 0.0s
+#5 transferring context: 2.72kB 0.0s done
+#5 DONE 0.0s
+#6 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+#6 DONE 0.0s
+#8 DONE 0.1s
+#9 [4/5] RUN npm ci --no-audit --no-fund
+#9 8.791 added 164 packages in 8s
+#9 DONE 9.1s
+#10 DONE 0.2s
+#11 exporting layers 5.0s done
+#11 exporting manifest sha256:0cea2c4885c1d2d3add55cc3dc50d3dd6a707a0ae367a50ee37011955520fe78 0.0s done
+#11 exporting config sha256:cf1c45c2365feaaeb30ebd186c02567d338408332c6c4eed1780ad2477aaf457 0.0s done
+#11 exporting attestation manifest sha256:aea9e9f2d5d64087eb2220a261bac2f206f9e4cc6e526f31efeb83e5c47950ec 0.1s done
+#11 exporting manifest list sha256:d5491ac90c06cf21dfc9d43a201ebedd2938ac6b4118990e625842271b0f5b23 0.0s done
+#11 naming to docker.io/library/catraca-f01-clone-app:latest done
+#11 unpacking to docker.io/library/catraca-f01-clone-app:latest 3.9s done
+#11 DONE 9.3s
+#12 DONE 0.0s
+exit=0 SECONDS=21
+$ npm run up
+Chave de parceiro (X-Api-Key): catraca-parceiro-local
+
+Para derrubar: npm run down
+
+exit=0
+$ curl.exe -s http://localhost:3000/healthz
+{"status":"ok"}
+exit=0
+$ npm run down
+Catraca derrubada.
+exit=0
+$ git status --porcelain (clone)
+(fim; linhas: 0)
+catraca containers: 0
