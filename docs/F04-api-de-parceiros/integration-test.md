@@ -15,6 +15,10 @@ Superfícies `API-AUTH-01` (`api-auth-missing-or-wrong-key`, `api-auth-before-bo
 `test/integration/partnerAuth.test.ts`, `partnerEvents.test.ts`, `partnerPurchase.test.ts` e
 `partnerTickets.test.ts`. A prova da R07 pela API (`partnerConcurrency.test.ts`) é do estágio 3.
 
+**Despacho 2 (estágio 3, 2026-12-05):** a compra pela API sob concorrência — superfície
+`API-CONCURRENCY-01`, critério `api-r07-concurrency-test` (AC-F04-08, R07). Arquivo:
+`test/integration/partnerConcurrency.test.ts`. As linhas do despacho 1 ficaram como estavam.
+
 ## 1. Tests
 
 ### `partnerAuth.test.ts` — `X-Api-Key` nas três rotas (lote 1)
@@ -62,6 +66,13 @@ Superfícies `API-AUTH-01` (`api-auth-missing-or-wrong-key`, `api-auth-before-bo
 | a recusa do gateway aparece na consulta como declined | `api-ticket-reflects-db` (recusa) / R08 | compra pela API com `…0002` | `declined` depois que o worker responde |
 | ticketId inexistente, mal formado ou com SQL responde 404 {"error":"ticket_not_found"} | `api-ticket-not-found` / AC-F04-07 + entrada hostil | `tkt_aaaaaaaaaaaaaaaa`, `qualquer`, `tkt_' OR '1'='1` | `404`, `application/json; charset=utf-8`, `{"error":"ticket_not_found"}` nos três |
 | 0004 da API fica pendente depois do prazo rápido e vira declined, a vaga volta e um 0001 seguinte fica confirmed (XF-08) | `api-ticket-xf08` / XF-08 | lotação 2; vitrine `…0001`; API `…0004`; depois API `…0001` | vitrine `confirmed` com o `…0004` ainda `pending`; `…0004` `declined`; `availableSeats` 1; o `…0001` seguinte `confirmed` |
+
+### `partnerConcurrency.test.ts` — `POST /api/partner/events/:eventId/purchases` sob concorrência (despacho 2, lote 5)
+
+| Teste | Objetivo | Entrada | Status e resposta esperados |
+|---|---|---|---|
+| rodada 1: 30 compras simultâneas pela API num evento novo de lotação 5 → exatamente 5 202 pending e 25 409 sold_out | `api-r07-concurrency-test` / AC-F04-08, R07 | evento novo publicado de lotação 5 e preço `10,00`; 30 `POST` em paralelo (`Promise.all`) com `X-Api-Key`, `carga<n>@example.com` e `4000000000000001` | exatamente 5 × `202` com `"status":"pending"`, 25 × `409` com `{"error":"sold_out"}`, nenhuma outra resposta (nem `5xx` nem `429`); no banco, 5 ingressos do evento, todos `api` e ocupando vaga (`pending`/`confirmed`); na listagem, `availableSeats` 0 |
+| rodada 2 … rodada 5 (mesmo título) | o mesmo, repetido em eventos novos (≥ 3 exigidos; 5 rodadas) | idem, um evento novo por rodada | idem |
 
 ## 2. Query growth
 
@@ -116,6 +127,11 @@ nenhum teste de crescimento e nenhum resultado registrado.
   (falha inesperada, como banco fora do ar) não é alcançada por nenhuma requisição no ambiente de teste
   sem trocar a camada de dados (F6). Os `413` (corpo acima de 1 MiB) e `415` do framework caem no mesmo
   ramo `4xx → 422` que o JSON mal formado e o `text/plain` cobrem.
+- **Despacho 2 — rajada:** um só comprador por e-mail distinto (`carga<n>@example.com`), como a rajada
+  do contrato; nada limita compras por e-mail. A contagem do banco agrupa por canal e por "ocupa vaga",
+  só no evento da rodada (V4). Verificação extra feita pelo implementador (não é parte do teste): com o
+  `FOR UPDATE` removido de `lockEventById` temporariamente, as 5 rodadas ficaram vermelhas (de 8 a 20
+  compras aceitas por rodada em vez de 5, todas as outras `409`); o código voltou ao original antes de qualquer commit.
 
 ## 4. Execution
 
@@ -144,3 +160,10 @@ nenhum teste de crescimento e nenhum resultado registrado.
   inteira abaixo: os 6 passaram.
 - Suíte inteira: `npm run gates` → lint ✓, typecheck ✓, `test-unit` 164 executados, 164 passaram;
   `test-integration` 200 executados, 200 passaram, 0 falharam (`duration_ms` 39155).
+- Despacho 2, lote 5 (5 testes, `partnerConcurrency`): `npm run gates -- test-integration test/integration/partnerConcurrency.test.ts`
+  → 5 executados, 5 passaram, 0 falharam (rodadas de 107 a 598 ms, `duration_ms` 2923). Vermelho (a
+  asserção da contagem `deepEqual` → `notDeepEqual`): 5 executados, 5 falharam, 5 `ERR_ASSERTION` na
+  linha 52; nenhum container `catraca-f04-gates-*` sobrando. Restaurado da cópia fora do repositório e
+  rodado na suíte inteira abaixo.
+- Suíte inteira depois do despacho 2: `npm run gates` → lint ✓, typecheck ✓, `test-unit` 164 executados,
+  164 passaram; `test-integration` 205 executados, 205 passaram, 0 falharam (`duration_ms` 39801).

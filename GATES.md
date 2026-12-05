@@ -132,7 +132,10 @@ Teste-semente do harness: `test/integration/harness.test.ts` (infraestrutura, n�
   (`test/integration/purchaseConcurrency.test.ts`): 30 compras simultâneas por HTTP num evento de
   lotação 5 → exatamente 5 aceitas e 25 recusadas por falta de vaga, repetido em vários eventos
   novos, contra o mesmo motor de banco (Postgres 16) e a mesma configuração de transação do `up`.
-  Ele roda em todo `npm run gates` (gate `test-integration`).
+  Ele roda em todo `npm run gates` (gate `test-integration`). A partir da F04, a mesma prova também
+  passa pela API de parceiros (`test/integration/partnerConcurrency.test.ts`): 30
+  `POST /api/partner/events/{id}/purchases` simultâneos com `X-Api-Key` num evento novo de lotação 5 →
+  exatamente 5 `202` e 25 `409` `sold_out`, sem `5xx` nem `429`, em 5 eventos novos.
 
 ### Contador de consultas
 
