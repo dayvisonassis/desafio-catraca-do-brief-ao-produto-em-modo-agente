@@ -502,53 +502,53 @@ Endereços e credenciais (definidos na F01, iguais aos do README):
 - Chave de parceiro (`X-Api-Key`): `catraca-parceiro-local`
 
 **Ambiente e harness**
-- [ ] Clone limpo + `npm run up` → produto acessível com a seed, sem outro passo.
-- [ ] `npm run down` e `npm run up` de novo → sobe sem erro, seed inclusive; credenciais e chave funcionam.
-- [ ] Depois do `down`: nenhuma porta do produto responde; nenhum container do projeto em `docker ps` (inclusive depois de rodar os gates).
-- [ ] `npm run gates` passa na `main` e roda testes automatizados (o de concorrência incluído).
-- [ ] Sobe e vende no modo simulado, sem chave de pagamento.
-- [ ] `AGENTS.md` com os comandos e o mapa; `CLAUDE.md` aponta para ele.
+- [x] Clone limpo + `npm run up` → produto acessível com a seed, sem outro passo.
+- [x] `npm run down` e `npm run up` de novo → sobe sem erro, seed inclusive; credenciais e chave funcionam.
+- [x] Depois do `down`: nenhuma porta do produto responde; nenhum container do projeto em `docker ps` (inclusive depois de rodar os gates).
+- [x] `npm run gates` passa na `main` e roda testes automatizados (o de concorrência incluído).
+- [x] Sobe e vende no modo simulado, sem chave de pagamento.
+- [x] `AGENTS.md` com os comandos e o mapa; `CLAUDE.md` aponta para ele.
 
 **Produto** (cada item conferido pelo Fluxo do avaliador)
-- [ ] Rascunho fora da vitrine e da API; publicado aparece (R02).
-- [ ] Data no passado rejeitada (R01).
-- [ ] Reduzir lotação abaixo das ocupadas é rejeitado; aumentar é aceito (R03).
-- [ ] Compra na vitrine nasce pendente, confirma em até 5 s com final 0001 e aparece em "Meus ingressos" com evento, status e código (R06, R08, R09).
-- [ ] Pendente ocupa vaga até o gateway; recusa libera (R05, R06, R08).
-- [ ] Sem vaga: "Ingressos esgotados" na vitrine e `409` `sold_out` na API; o evento continua listado com `availableSeats: 0` (R07).
-- [ ] Duas rodadas, cada uma em evento novo com lotação 5: 30 compras simultâneas → exatamente 5 `202` e 25 `409` (R07).
-- [ ] Depois de cada rajada, em até 10 s, o painel mostra Confirmados 5 e Vagas disponíveis 0 (passo 15).
-- [ ] Receita com o preço vigente em cada compra (R03, R12).
-- [ ] Check-in com a mensagem exata de cada situação da R10.
-- [ ] Evento cancelado sai da vitrine e da API, compra pela API dá `404` `event_not_available`, não pode ser editado (R11).
-- [ ] Após cancelar: confirmados → estornados e pendentes → cancelados em até 10 s, e continuam assim depois da resposta do gateway (R11).
-- [ ] Cada número do painel, com os rótulos exatos, bate com o estado dos ingressos (R12).
-- [ ] Organizador não vê dados de evento alheio, nem pela lista nem pelo endereço direto; participante e visitante não acessam a área (R13).
+- [x] Rascunho fora da vitrine e da API; publicado aparece (R02).
+- [x] Data no passado rejeitada (R01).
+- [x] Reduzir lotação abaixo das ocupadas é rejeitado; aumentar é aceito (R03).
+- [x] Compra na vitrine nasce pendente, confirma em até 5 s com final 0001 e aparece em "Meus ingressos" com evento, status e código (R06, R08, R09).
+- [x] Pendente ocupa vaga até o gateway; recusa libera (R05, R06, R08).
+- [x] Sem vaga: "Ingressos esgotados" na vitrine e `409` `sold_out` na API; o evento continua listado com `availableSeats: 0` (R07).
+- [x] Duas rodadas, cada uma em evento novo com lotação 5: 30 compras simultâneas → exatamente 5 `202` e 25 `409` (R07).
+- [x] Depois de cada rajada, em até 10 s, o painel mostra Confirmados 5 e Vagas disponíveis 0 (passo 15).
+- [x] Receita com o preço vigente em cada compra (R03, R12).
+- [x] Check-in com a mensagem exata de cada situação da R10.
+- [x] Evento cancelado sai da vitrine e da API, compra pela API dá `404` `event_not_available`, não pode ser editado (R11).
+- [x] Após cancelar: confirmados → estornados e pendentes → cancelados em até 10 s, e continuam assim depois da resposta do gateway (R11).
+- [x] Cada número do painel, com os rótulos exatos, bate com o estado dos ingressos (R12).
+- [x] Organizador não vê dados de evento alheio, nem pela lista nem pelo endereço direto; participante e visitante não acessam a área (R13).
 
 **API de parceiros**
-- [ ] As três rotas seguem o contrato fixo (campos, status HTTP, códigos de erro).
-- [ ] Sem chave ou com chave errada: `401` `unauthorized` nas três rotas.
-- [ ] Compras pela API contam na lotação, no painel, no check-in e no cancelamento.
+- [x] As três rotas seguem o contrato fixo (campos, status HTTP, códigos de erro).
+- [x] Sem chave ou com chave errada: `401` `unauthorized` nas três rotas.
+- [x] Compras pela API contam na lotação, no painel, no check-in e no cancelamento.
 
 **Especificação**
-- [ ] PRD: ≥ 5 features com ID, Provides/Consumes em todas, grafo, waves (uma com ≥ 2 features), fora de escopo.
-- [ ] Cada dependência do grafo tem ≥ 1 critério cross-feature.
-- [ ] R01 a R13, cada uma citada em ≥ 1 critério.
-- [ ] Cada feature tem spec, plano e contrato; o contrato mapeia cada critério da feature a ≥ 1 item.
-- [ ] Cada critério cross-feature aparece no mapeamento de ≥ 1 contrato.
+- [x] PRD: ≥ 5 features com ID, Provides/Consumes em todas, grafo, waves (uma com ≥ 2 features), fora de escopo.
+- [x] Cada dependência do grafo tem ≥ 1 critério cross-feature.
+- [x] R01 a R13, cada uma citada em ≥ 1 critério.
+- [x] Cada feature tem spec, plano e contrato; o contrato mapeia cada critério da feature a ≥ 1 item.
+- [x] Cada critério cross-feature aparece no mapeamento de ≥ 1 contrato.
 
 **Avaliação e estado**
-- [ ] Cada feature tem ≥ 1 relatório com data, commit avaliado, ferramenta, modelo e veredito por item com evidência.
-- [ ] O relatório mais recente de cada feature aprova todos os itens.
-- [ ] Nenhum relatório foi alterado depois do commit que o criou (cada um aparece num único commit no `git log`).
-- [ ] `docs/progress.json` lista todas as features como concluídas, com o caminho do relatório mais recente, e todos os caminhos existem.
+- [x] Cada feature tem ≥ 1 relatório com data, commit avaliado, ferramenta, modelo e veredito por item com evidência.
+- [x] O relatório mais recente de cada feature aprova todos os itens.
+- [x] Nenhum relatório foi alterado depois do commit que o criou (cada um aparece num único commit no `git log`).
+- [x] `docs/progress.json` lista todas as features como concluídas, com o caminho do relatório mais recente, e todos os caminhos existem.
 
 **Paralelismo e entrega**
-- [ ] Uma wave de ≥ 2 features implementada em branches separadas ao mesmo tempo; PRs mergeados e listados no README; o primeiro commit de cada PR é anterior ao último commit dos outros.
-- [ ] README com todas as seções da seção 12.
-- [ ] `AGENTS.md` atualizado: sem avisos de comandos pendentes, com endereços, credenciais e as pastas reais das features.
-- [ ] Tudo na `main` de um repositório público no GitHub.
-- [ ] Fluxo do avaliador (passos 1 a 18) executado contra a `main` a partir de um `git clone` do GitHub numa pasta vazia, seguindo só o README, sem falhas, depois do último commit; a rajada do passo 15 repetida várias vezes em eventos novos.
+- [x] Uma wave de ≥ 2 features implementada em branches separadas ao mesmo tempo; PRs mergeados e listados no README; o primeiro commit de cada PR é anterior ao último commit dos outros.
+- [x] README com todas as seções da seção 12.
+- [x] `AGENTS.md` atualizado: sem avisos de comandos pendentes, com endereços, credenciais e as pastas reais das features.
+- [x] Tudo na `main` de um repositório público no GitHub.
+- [x] Fluxo do avaliador (passos 1 a 18) executado contra a `main` a partir de um `git clone` do GitHub numa pasta vazia, seguindo só o README, sem falhas, depois do último commit; a rajada do passo 15 repetida várias vezes em eventos novos.
 
 ## 12. README final (seções obrigatórias)
 

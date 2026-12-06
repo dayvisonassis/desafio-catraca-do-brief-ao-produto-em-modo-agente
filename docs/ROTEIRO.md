@@ -86,9 +86,9 @@ Legenda: `[x]` concluído · `[ ]` pendente · (commit) quando houver.
 - [x] README completo: como rodar, endereços, credenciais, mapa dos artefatos, links dos PRs da wave paralela (#1, #2), decisões (stack, R07, gateway assíncrono, isolamento da avaliação), regras de entrega (`950b1ca`); script do Fluxo do avaliador `npm run fluxo` (passos 2 a 16 por HTTP, 100 verificações; `f024e33`)
 - [x] `AGENTS.md` atualizado (pastas reais das features, endereços e credenciais) (`0c3304e`)
 - [x] Commit e push
-- [ ] `git clone` do GitHub numa pasta vazia e Fluxo do avaliador inteiro (passos 1 a 18), seguindo só o README — **dentro do WSL (Ubuntu)**, porque a máquina do avaliador é Linux ou macOS e as avaliações das features rodam no Windows
-- [ ] Rajada do passo 15 repetida várias vezes em eventos novos
+- [x] `git clone` do GitHub numa pasta vazia e Fluxo do avaliador inteiro (passos 1 a 18), seguindo só o README, contra `82236c7` — **18 de 18 PASS**, sem falhas (navegador real, `curl`, prazos medidos, gates com a stack no ar e parada, `down`/`up`); feita no Windows, porque o WSL desta máquina não tem Docker; `npm run fluxo` 100/100
+- [x] Rajada do passo 15 repetida 5 vezes em eventos novos (E4 a E8): sempre 5 × 202 e 25 × 409, painel com Confirmados 5 e Vagas disponíveis 0 em ~7 s; mais 2 no `npm run fluxo`
 - [x] Relatórios imutáveis: os 10 arquivos de avaliação (9 relatórios + 1 JSON de correção) aparecem cada um num único commit
 - [x] `docs/progress.json`: as 7 features "concluída", com o caminho do relatório mais recente existente
-- [ ] Checklist de entrega da seção 11 do `AGENTS.md` inteiro marcado
+- [x] Checklist de entrega da seção 11 do `AGENTS.md` inteiro marcado (37 itens, conferidos pela rodada final)
 - [ ] Qualquer commit depois da rodada final → nova rodada a partir de clone limpo
